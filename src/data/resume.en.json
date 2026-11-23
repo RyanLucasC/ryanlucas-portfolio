@@ -251,11 +251,16 @@
       "company": "Transportadora Modesto LTDA",
       "location": "Comodoro, Brazil",
       "period": "Dec 2022 – Feb 2026",
-      "summary": "Reviewed CT-e, MDF-e and delivery receipts for billing, managed fleet entries and exits and provided IT support to the office: the routine I later automated in the RR Transportes ERP.",
       "highlights": [
         "Reviewed CT-e, MDF-e and delivery receipts for daily closing, billing and internal audits",
         "Managed fleet entries and exits, logging times, routes and incidents for logistics management",
         "Maintained and organized the office equipment (computers, printers and peripherals)"
+      ],
+      "details": [
+        "Logistics control: logged vehicle entries and exits, with times, routes and incidents, to support fleet management",
+        "Tax documents: checked and organized CT-e, MDF-e and delivery receipts for daily closing, billing and internal audits",
+        "IT support: kept the office computers, printers and equipment running for the team",
+        "This manual routine became the basis for the fleet management ERP I later built at RR Transportes"
       ]
     },
     {
@@ -263,11 +268,15 @@
       "company": "Modesto Comércio de Bebidas LTDA",
       "location": "Comodoro, Brazil",
       "period": "Jul 2021 – Jul 2022",
-      "summary": "Built order-tracking spreadsheets between sales and the warehouse, reviewed invoices before billing and kept customer and supplier records.",
       "highlights": [
         "Built order-tracking spreadsheets connecting the sales team and the warehouse",
         "Reviewed invoices, sales orders and amounts before billing",
         "Kept customer and supplier records accurate and up to date for sales documents"
+      ],
+      "details": [
+        "Sales support: built order-tracking spreadsheets that organized the flow of information between sales and the warehouse",
+        "Data management: kept customer and supplier records up to date in the system, with correct data for sales documents",
+        "Billing: checked invoices, sales orders and amounts before billing"
       ]
     }
   ],

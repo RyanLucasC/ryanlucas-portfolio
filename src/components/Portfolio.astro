@@ -121,14 +121,17 @@ const nav = [
                   <span class="mt-1 block font-normal text-body">{job.company}</span>
                 </th>
                 <td>
-                  {/* Cargos antigos aparecem resumidos no site; os detalhes ficam no PDF. */}
-                  {'summary' in job ? (
-                    <p class="text-body">{job.summary}</p>
-                  ) : (
-                    <ul class="list-disc space-y-1 pl-4 text-body marker:text-accent">
-                      {job.highlights.map((item) => <li>{item}</li>)}
-                    </ul>
-                  )}
+                  {/* "details" é a versão detalhada para o site; "highlights" segue para o PDF. */}
+                  <ul class="max-w-[70ch] list-disc space-y-1.5 pl-4 text-body marker:text-accent">
+                    {('details' in job ? job.details : job.highlights).map((item: string) => {
+                      const i = item.indexOf(': ');
+                      return i > 0 && i < 30 ? (
+                        <li><span class="font-medium text-ink">{item.slice(0, i)}:</span> {item.slice(i + 2)}</li>
+                      ) : (
+                        <li>{item}</li>
+                      );
+                    })}
+                  </ul>
                 </td>
               </tr>
             ))
