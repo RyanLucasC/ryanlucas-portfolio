@@ -19,9 +19,19 @@ const chip = 'border border-edge px-3 py-1.5 text-left text-small text-body hove
     data-chat-toggle
     aria-expanded="false"
     aria-controls="chat-panel"
-    class="group fixed right-4 bottom-4 z-20 flex items-center gap-2.5 border border-accent bg-canvas px-4 py-3 text-small font-medium text-ink shadow-lg hover:bg-accent hover:text-canvas active:translate-y-px md:right-6 md:bottom-6"
+    class="vega-trigger group fixed right-4 bottom-4 z-20 flex items-center gap-2.5 border border-accent bg-canvas px-4 py-3 text-small font-medium text-ink shadow-lg hover:bg-accent hover:text-canvas active:translate-y-px md:right-6 md:bottom-6"
   >
-    <span aria-hidden="true" class="font-mono text-accent group-hover:text-canvas">&gt;_</span>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      width="18"
+      height="18"
+      fill="none"
+      class="vega-mark shrink-0 text-accent group-hover:text-canvas"
+    >
+      <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 3.5" class="vega-ring" />
+      <path d="M12 3.5L13.9 10.1L20.5 12L13.9 13.9L12 20.5L10.1 13.9L3.5 12L10.1 10.1Z" fill="currentColor" class="vega-star" />
+    </svg>
     {c.open}
   </button>
 
@@ -32,8 +42,11 @@ const chip = 'border border-edge px-3 py-1.5 text-left text-small text-body hove
     class="chat-panel fixed right-4 bottom-20 z-20 flex h-[min(38rem,calc(100svh-7rem))] w-[min(26rem,calc(100vw-2rem))] flex-col border border-edge bg-surface shadow-2xl md:right-6 md:bottom-24"
   >
     <header class="flex items-center gap-3 border-b border-edge px-4 py-3">
-      <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center border border-edge bg-canvas font-mono text-accent">
-        <span>&gt;<span class="chat-caret">_</span></span>
+      <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center border border-edge bg-canvas text-accent">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" class="vega-mark">
+          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2.5 3.5" class="vega-ring" />
+          <path d="M12 3.5L13.9 10.1L20.5 12L13.9 13.9L12 20.5L10.1 13.9L3.5 12L10.1 10.1Z" fill="currentColor" class="vega-star" />
+        </svg>
       </span>
       <div class="min-w-0 flex-1">
         <h2 id="chat-title" class="text-[1.0625rem]! leading-tight! font-medium tracking-tight!">{c.title}</h2>
@@ -117,6 +130,7 @@ const chip = 'border border-edge px-3 py-1.5 text-left text-small text-body hove
     let busy = false;
 
     const setStatus = (state: keyof Texts['status']) => {
+      root.dataset.state = state;
       statusText.textContent = texts.status[state];
       dot.className = `size-1.5 ${state === 'offline' ? 'bg-muted' : 'bg-accent'} ${state === 'thinking' || state === 'writing' ? 'chat-pulse' : ''}`;
     };

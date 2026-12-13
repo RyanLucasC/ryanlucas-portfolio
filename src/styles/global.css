@@ -118,6 +118,73 @@
     color: var(--color-accent);
   }
 
+  .nav-link {
+    position: relative;
+    color: var(--color-ink);
+    padding-bottom: 0.15em;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 220ms var(--ease-out-strong);
+  }
+
+  .nav-link:hover,
+  .nav-link:focus-visible {
+    color: var(--color-accent);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+
+  .contact-handle {
+    transition:
+      transform 220ms var(--ease-out-strong),
+      color 160ms ease;
+  }
+
+  .contact-row:hover .contact-handle {
+    transform: translateX(-0.35rem);
+    color: var(--color-ink);
+  }
+
+  .vega-ring,
+  .vega-star {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .vega-star {
+    transition: transform 320ms var(--ease-out-strong);
+  }
+
+  .vega-trigger:hover .vega-star {
+    transform: rotate(45deg) scale(1.08);
+  }
+
   .data-table {
     width: 100%;
     border-collapse: collapse;
@@ -302,6 +369,27 @@
   }
 }
 
+@keyframes vega-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes vega-breathe {
+  50% {
+    transform: scale(0.9);
+  }
+}
+
+@keyframes read-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Com o assistente no ar, o botão flutuante não cobre o botão de download do topo. */
 body:has(#chat:not([hidden])) .hero-foot {
   padding-bottom: 4.5rem;
@@ -328,6 +416,33 @@ body:has(#chat:not([hidden])) .hero-foot {
     animation: dot-pulse 1s ease-in-out infinite;
   }
 
+  .vega-ring {
+    animation: vega-orbit 26s linear infinite;
+  }
+
+  .vega-star {
+    animation: vega-breathe 4.2s ease-in-out infinite;
+  }
+
+  .vega-trigger:hover .vega-star {
+    animation: none;
+    transform: rotate(45deg) scale(1.08);
+  }
+
+  #chat[data-state='thinking'] .vega-ring,
+  #chat[data-state='writing'] .vega-ring {
+    animation-duration: 2.6s;
+  }
+
+  #chat[data-state='thinking'] .vega-star,
+  #chat[data-state='writing'] .vega-star {
+    animation: vega-orbit 2.2s var(--ease-out-strong) infinite;
+  }
+
+  .hero-nav {
+    animation: fade-up 520ms var(--ease-out-strong) 80ms both;
+  }
+
   .line > span {
     animation: line-up 900ms var(--ease-out-strong) both;
   }
@@ -338,6 +453,18 @@ body:has(#chat:not([hidden])) .hero-foot {
 
   .hero-foot {
     animation: fade-up 600ms var(--ease-out-strong) 420ms both;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .read-progress {
+      animation-name: read-bar;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+
+    .read-progress:not(#_) {
+      animation-timeline: scroll(root);
+    }
   }
 
   .ascii-track {
