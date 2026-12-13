@@ -49,7 +49,7 @@ npm test        # testes do assistente (validação, limites, streaming, roteame
 
 ### Assistente com IA
 
-O assistente precisa de um binding do Workers AI no projeto do Cloudflare Pages: **Settings → Bindings → Add → Workers AI**, com o nome `AI`. Sem ele, `/api/chat` responde 503 e o botão do assistente não aparece. No `astro dev` a função não roda, então o botão também fica escondido.
+O assistente usa o binding do Workers AI `AI`, declarado no `wrangler.toml` (o build do Cloudflare Pages lê esse arquivo, então não há nada a configurar no painel). Sem ele, `/api/chat` responde 503 e o botão do assistente não aparece. No `astro dev` a função não roda, então o botão também fica escondido.
 
 O modelo fica em `src/lib/assistant.mjs` (`MODEL`). No plano gratuito do Workers, a cota diária de neurons é o teto: quando acaba, o assistente responde com a mensagem de erro até o dia seguinte, sem gerar cobrança.
 

@@ -1,0 +1,9 @@
+# Configuração do Cloudflare Pages (o build pela integração com o GitHub lê este arquivo).
+# Com ele presente, os bindings deixam de ser editados no painel: valem os daqui.
+name = "ryanlucascardoso"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"
+
+# Workers AI usado por functions/api/chat.js (env.AI). Sem ele, /api/chat responde 503.
+[ai]
+binding = "AI"
