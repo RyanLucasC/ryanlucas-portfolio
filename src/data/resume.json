@@ -167,7 +167,7 @@
         "Bloqueia a publicação se encontrar telefone, endereço, senha, HTML ou link sem HTTPS nos dados",
         "Gera o currículo em PDF no estilo LaTeX, com prévia sempre atualizada no site",
         "Desenha as nuvens em ASCII por código, com volume 3D e cor por caractere",
-        "Funciona sem JavaScript, com política de segurança rígida (CSP) e foto sem metadados",
+        "Assistente com IA (Workers AI, da Cloudflare) que responde sobre o currículo a partir dos mesmos dados; o resto do site funciona sem JavaScript, sob CSP rígida",
         "Nota 100 no Lighthouse em desempenho, acessibilidade, boas práticas e SEO"
       ],
       "tags": [
@@ -214,12 +214,14 @@
       }
     }
   ],
+  "experienceIntro": "Estudante de Engenharia de Software desde 2026, já com um sistema próprio em produção: o ERP da RR Transportes. Antes, mais de quatro anos no administrativo de empresas de transporte e de bebidas, a rotina manual que depois virou software.",
   "experience": [
     {
       "role": "Assistente Administrativo de Operações",
       "company": "RR Transportes e Terraplanagem LTDA",
       "location": "Comodoro, MT (remoto)",
       "period": "ago. 2026 – atual",
+      "area": "tech",
       "highlights": [
         "Desenvolvi e implantei o ERP que deu à empresa controle real das receitas e despesas da frota (9 caminhões, cerca de 85 viagens por mês), antes espalhadas em planilhas, papel e WhatsApp",
         "Reduzi de 8 h para 3 h a conferência do financeiro no dia do pagamento, ou seja, 62,5% menos tempo, com comissões e despesas já calculadas",
@@ -231,6 +233,7 @@
       "company": "Main - Soluções em Software (estágio)",
       "location": "Maringá, PR",
       "period": "set. 2026 – atual",
+      "area": "tech",
       "highlights": [
         "Prospecto clientes e negocio contratos de projetos de software",
         "Levanto requisitos com os clientes no início de cada projeto",
@@ -242,6 +245,7 @@
       "company": "Universidade Estadual de Maringá (UEM)",
       "location": "Maringá, PR",
       "period": "em andamento",
+      "area": "research",
       "highlights": [
         "Pesquisa com Teoria de Resposta ao Item (TRI), o modelo estatístico usado no ENEM, e Inteligência Artificial"
       ]
@@ -251,6 +255,7 @@
       "company": "Transportadora Modesto LTDA",
       "location": "Comodoro, MT",
       "period": "dez. 2022 – fev. 2026",
+      "area": "before",
       "highlights": [
         "Conferi CT-e, MDF-e e canhotos de entrega para o fechamento diário, o faturamento e as auditorias internas",
         "Controlei a entrada e a saída da frota, com registro de horários, rotas e ocorrências para a gestão logística",
@@ -268,6 +273,7 @@
       "company": "Modesto Comércio de Bebidas LTDA",
       "location": "Comodoro, MT",
       "period": "jul. 2021 – jul. 2022",
+      "area": "before",
       "highlights": [
         "Montei planilhas de controle de pedidos para integrar o setor comercial e o depósito",
         "Conferi notas fiscais, pedidos de venda e valores antes do faturamento",

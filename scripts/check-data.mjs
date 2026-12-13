@@ -4,6 +4,8 @@ import { STATUS } from '../src/lib/status.mjs';
 import { LANGS, dataFile } from '../src/lib/i18n.mjs';
 
 const errors = [];
+// Grupos da seção Experiência, na ordem em que aparecem no site.
+const AREAS = ['tech', 'research', 'before'];
 
 const PHONE = /(?:\+?55[\s-]?)?\(?\d{2}\)?[\s-]?9?\d{4}[\s-]?\d{4}\b/;
 const EMAIL = /[\w.+-]+@[\w-]+\.[\w.]+/;
@@ -26,6 +28,7 @@ function walk(value, path, report) {
     if (new URL(value).protocol !== 'https:') report(`${path}: só https é permitido`);
   }
   if (path.endsWith('.status') && !STATUS[value]) report(`${path}: status desconhecido "${value}"`);
+  if (/^\$\.experience\[\d+\]\.area$/.test(path) && !AREAS.includes(value)) report(`${path}: área desconhecida "${value}"`);
 }
 
 // Os idiomas precisam ter a mesma estrutura: nada some de uma versão sem o build avisar.

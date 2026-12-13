@@ -13,3 +13,6 @@ public/*.pdf
 .DS_Store
 Thumbs.db
 skills-lock.json
+
+# Passagem de bastão entre agentes (Claude Code / Antigravity): não publicar
+CONTINUACAO.md

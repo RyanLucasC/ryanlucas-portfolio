@@ -167,7 +167,7 @@
         "Blocks publishing if it finds a phone number, address, password, HTML or non-HTTPS link in the data",
         "Generates the LaTeX-style PDF resume, with an always up-to-date preview on the site",
         "Draws the ASCII clouds with code, with 3D volume and per-character color",
-        "Runs without JavaScript, with a strict security policy (CSP) and a metadata-free photo",
+        "AI assistant (Cloudflare Workers AI) that answers questions about the resume from the same data; the rest of the site runs without JavaScript, under a strict CSP",
         "Lighthouse score of 100 for performance, accessibility, best practices and SEO"
       ],
       "architectureTitle": "How the site is generated",
@@ -214,12 +214,14 @@
       }
     }
   ],
+  "experienceIntro": "Software Engineering student since 2026, already running a system of his own in production: the RR Transportes ERP. Before that, over four years in administrative roles at transport and beverage companies, the manual routine that later became software.",
   "experience": [
     {
       "role": "Operations Administrative Assistant",
       "company": "RR Transportes e Terraplanagem LTDA",
       "location": "Comodoro, Brazil (remote)",
       "period": "Aug 2026 – present",
+      "area": "tech",
       "highlights": [
         "Built and deployed the ERP that gave the company real control over fleet revenue and expenses (9 trucks, about 85 trips a month), previously scattered across spreadsheets, paper and WhatsApp",
         "Cut the finance team's payday review from 8 to 3 hours, or 62.5% less time, with commissions and expenses already calculated",
@@ -231,6 +233,7 @@
       "company": "Main - Soluções em Software (internship)",
       "location": "Maringá, Brazil",
       "period": "Sep 2026 – present",
+      "area": "tech",
       "highlights": [
         "Prospect clients and negotiate software project contracts",
         "Gather requirements with clients at the start of each project",
@@ -242,6 +245,7 @@
       "company": "State University of Maringá (UEM)",
       "location": "Maringá, Brazil",
       "period": "ongoing",
+      "area": "research",
       "highlights": [
         "Research on Item Response Theory (IRT), the statistical model behind Brazil's ENEM exam, and AI"
       ]
@@ -251,6 +255,7 @@
       "company": "Transportadora Modesto LTDA",
       "location": "Comodoro, Brazil",
       "period": "Dec 2022 – Feb 2026",
+      "area": "before",
       "highlights": [
         "Reviewed CT-e, MDF-e and delivery receipts for daily closing, billing and internal audits",
         "Managed fleet entries and exits, logging times, routes and incidents for logistics management",
@@ -268,6 +273,7 @@
       "company": "Modesto Comércio de Bebidas LTDA",
       "location": "Comodoro, Brazil",
       "period": "Jul 2021 – Jul 2022",
+      "area": "before",
       "highlights": [
         "Built order-tracking spreadsheets connecting the sales team and the warehouse",
         "Reviewed invoices, sales orders and amounts before billing",
