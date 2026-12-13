@@ -1,7 +1,8 @@
 // Assistente do portfólio: prompt, validação, limite de uso e tradução do streaming do Workers AI.
 // Usado pela função em functions/api/chat.js (Cloudflare Pages) e testado em scripts/test-assistant.mjs.
-import pt from '../data/resume.json' with { type: 'json' };
-import en from '../data/resume.en.json' with { type: 'json' };
+// Os dados vêm de um módulo JS gerado no build (npm run assistant:data), não do JSON direto:
+// o esbuild do Cloudflare Pages pode não aceitar `import ... with { type: 'json' }`.
+import { en, pt } from './resume-data.generated.mjs';
 
 // Principal e reserva: se o primeiro falhar antes de começar a responder, o segundo assume.
 export const MODELS = ['@cf/google/gemma-4-26b-a4b-it', '@cf/zai-org/glm-4.7-flash'];

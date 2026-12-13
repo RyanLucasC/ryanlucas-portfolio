@@ -4,6 +4,7 @@ dist/
 .claude/
 .taste-skill/
 public/generated/
+src/lib/*.generated.mjs
 public/*.pdf
 .env
 .env.*
