@@ -9,7 +9,7 @@ const { tags } = Astro.props as { tags: string[] };
     tags.map((tag) => {
       const icon = iconFor(tag);
       return (
-        <li class="flex items-center gap-1.5 bg-edge px-2 py-0.5 text-small text-ink">
+        <li class="flex items-center gap-1.5 rounded-full bg-canvas px-3 py-1 text-small text-ink">
           {/* Decorativo: o nome ao lado já diz qual é a tecnologia. */}
           {icon && <img src={icon} alt="" width="16" height="16" loading="lazy" decoding="async" class="size-4 shrink-0" />}
           {tag}

@@ -8,6 +8,7 @@
   --color-body: #c9d1d9;
   --color-muted: #8b949e;
   --color-accent: #ab7df8;
+  --color-online: #3ddc84;
 
   --font-sans: 'Hanken Grotesk', system-ui, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace; /* taste-skill-ignore: só em código real */

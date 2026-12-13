@@ -63,9 +63,9 @@ const nav = [
   <div class="read-progress" aria-hidden="true"></div>
   <header class="frame relative isolate flex flex-col overflow-x-clip pt-5 pb-6 lg:min-h-svh">
     <HeroPipeline />
-    <nav class="hero-nav flex items-baseline justify-between text-small" aria-label={t.navLabel}>
-      <span class="font-medium">Ryan Lucas</span>
-      <ul class="flex gap-4 sm:gap-6">
+    <nav class="hero-nav flex items-baseline justify-between gap-4 text-small" aria-label={t.navLabel}>
+      <span class="shrink-0 font-medium whitespace-nowrap">Ryan Lucas</span>
+      <ul class="flex gap-3.5 sm:gap-6">
         {nav.map((item) => <li class:list={[item.wide && 'hidden sm:block']}><a class="nav-link" href={item.href}>{item.label}</a></li>)}
         {/* Atalhos para recrutador: só em telas largas, para não apertar a navegação no celular. */}
         {
@@ -95,7 +95,7 @@ const nav = [
       <a
         href={pdfHref}
         download
-        class="bg-accent px-6 py-4 text-center font-medium whitespace-nowrap text-canvas hover:bg-ink active:translate-y-px md:ml-auto"
+        class="rounded-xl bg-accent px-6 py-4 text-center font-medium whitespace-nowrap text-canvas hover:bg-ink active:translate-y-px md:ml-auto"
       >
         {t.download} (PDF, {pdfSize})
       </a>
@@ -105,7 +105,7 @@ const nav = [
   <main id="conteudo">
     <section id="sobre" class="frame section grid items-stretch gap-10 md:grid-cols-[2fr_3fr] lg:gap-16" aria-labelledby="sobre-titulo">
       <img
-        class="rise h-auto w-full object-cover object-top md:h-full"
+        class="rise h-auto w-full rounded-2xl object-cover object-top md:h-full"
         src="/foto/ryan-lucas-800.webp"
         srcset="/foto/ryan-lucas-480.webp 480w, /foto/ryan-lucas-800.webp 800w"
         sizes="(min-width: 48rem) 40vw, 100vw"
@@ -140,10 +140,10 @@ const nav = [
 
     <section id="experiencia" class="frame section pt-0!" aria-labelledby="experiencia-titulo">
       <h2 id="experiencia-titulo" class="rise">{t.experience}</h2>
-      <p class="rise mt-8 mb-14 max-w-[52ch] text-lead leading-snug">{experienceIntro}</p>
+      <p class="rise mt-6 mb-10 max-w-[52ch] text-lead leading-snug">{experienceIntro}</p>
       {
         experienceGroups.map((group) => (
-          <div class="rise mt-16 first-of-type:mt-0">
+          <div class="rise mt-10 first-of-type:mt-0">
             <DataTable caption={group.title} headers={t.experienceHeaders}>
               {group.rows.map((row) => (
                 <tr>
@@ -170,7 +170,7 @@ const nav = [
           </div>
         ))
       }
-      <div class="mt-16 grid gap-12 lg:grid-cols-[2fr_1fr]">
+      <div class="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
         <div class="rise">
           <DataTable caption={t.education} headers={t.educationHeaders}>
             {
@@ -257,7 +257,7 @@ const nav = [
       </div>
       {
         laterCount > 0 && (
-          <details class="group rise mt-12 bg-surface">
+          <details class="group rise mt-12 rounded-2xl bg-surface">
             <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 px-5 py-4 hover:text-accent md:px-7 md:py-5 [&::-webkit-details-marker]:hidden">
               <span class="text-lead leading-none font-medium tracking-tight">{t.queued}</span>
               <span class="flex items-baseline gap-4 text-small text-muted">
@@ -304,7 +304,7 @@ const nav = [
         <a
           href={pdfHref}
           download
-          class="rise mt-8 inline-block bg-accent px-6 py-4 font-medium text-canvas hover:bg-ink active:translate-y-px"
+          class="rise mt-8 inline-block rounded-xl bg-accent px-6 py-4 font-medium text-canvas hover:bg-ink active:translate-y-px"
         >
           {t.download} (PDF, {pdfSize})
         </a>
@@ -316,7 +316,7 @@ const nav = [
           height={preview.height}
           loading="lazy"
           decoding="async"
-          class="h-auto w-full"
+          class="h-auto w-full rounded-2xl"
           alt={t.resumeAlt}
         />
       </a>
@@ -328,14 +328,14 @@ const nav = [
   <footer id="contato" class="overflow-hidden bg-accent text-canvas">
     <div class="frame pt-[clamp(4.5rem,11vw,10rem)]">
       <h2 class="max-w-[17em] text-[clamp(1.75rem,6vw,5.5rem)]!">{contact.availability}</h2>
-      <ul class="mt-10 space-y-1">
+      <ul class="mt-10 space-y-2.5">
         {
           contactRows.map((link) => (
             <li>
               <a
                 href={link.url}
                 {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                class="contact-row flex flex-wrap items-baseline justify-between gap-x-6 bg-canvas px-5 py-4 text-ink hover:bg-surface hover:text-accent active:translate-y-px md:px-7 md:py-6"
+                class="contact-row flex flex-wrap items-baseline justify-between gap-x-6 rounded-2xl bg-canvas px-5 py-4 text-ink hover:bg-surface hover:text-accent active:translate-y-px md:px-7 md:py-6"
               >
                 <span class="text-[clamp(1.75rem,4.4vw,4rem)] leading-none font-medium tracking-tight">{link.label}</span>
                 <span class="contact-handle text-body">{link.handle}</span>
