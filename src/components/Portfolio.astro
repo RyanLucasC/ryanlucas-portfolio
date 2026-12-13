@@ -147,6 +147,20 @@ const nav = [
       </div>
     </section>
 
+    <div class="frame rise pb-4" role="region" aria-label={t.metricsLabel}>
+      <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {
+          t.metrics.map((metric) => (
+            <div class="flex flex-col rounded-2xl bg-surface p-5 md:p-6">
+              <dd class="text-[clamp(2rem,3.6vw,3.25rem)] leading-none font-medium tracking-tight text-accent">{metric.value}</dd>
+              <dt class="mt-3 font-medium text-ink">{metric.label}</dt>
+              <dd class="mt-1 text-small text-muted">{metric.note}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
     <section id="projetos" class="frame section" aria-labelledby="projetos-titulo">
       <h2 id="projetos-titulo" class="rise mb-10">{t.projects}</h2>
       <div class="grid gap-12 lg:grid-cols-2 lg:gap-3">
