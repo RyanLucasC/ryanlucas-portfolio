@@ -36,12 +36,12 @@ export const UI = {
     email: 'E-mail',
     updated: 'Atualizado em',
     chat: {
-      open: 'Pergunte sobre o Ryan',
+      open: 'Pergunte à Vega',
       close: 'Fechar',
-      closeLabel: 'Fechar o assistente',
-      title: 'Assistente do portfólio',
+      closeLabel: 'Fechar a assistente Vega',
+      title: 'Vega',
       status: { online: 'online', thinking: 'pensando…', writing: 'escrevendo…', offline: 'respostas prontas' },
-      greeting: 'Oi! Sou o assistente do portfólio do Ryan. Respondo com base no currículo dele: experiência, projetos, estudos e como falar com ele.',
+      greeting: 'Oi! Sou Vega, assistente do portfólio do Ryan. Respondo com base no currículo dele: experiência, projetos, estudos e como falar com ele.',
       start: ['who', 'erp', 'internship', 'contact'],
       questions: {
         who: 'Quem é o Ryan?',
@@ -70,35 +70,47 @@ export const UI = {
       send: 'Enviar',
       canned: 'Resposta pronta: a IA não respondeu agora.',
       rateLimited: 'Resposta pronta: foram muitas perguntas seguidas. Em um minuto a IA volta a responder.',
-      notice: 'Respostas geradas por IA podem ter erros.',
+      notice: 'Não envie dados pessoais. Respostas geradas por IA podem ter erros.',
       privacy: 'Privacidade',
     },
     privacy: {
       path: '/privacidade/',
       title: 'Privacidade',
       updated: 'Atualizada em 13 de dezembro de 2026',
-      intro: 'Este é o portfólio do Ryan Lucas, com um assistente com IA que responde perguntas sobre ele. Aqui está o que acontece com os seus dados quando você usa o site.',
+      intro:
+        'Este é o portfólio de Ryan Lucas Cardoso Mudesto Oliveira, que inclui a assistente com IA Vega. Aqui está o que acontece com os seus dados quando você usa o site, em conformidade com a LGPD (Lei nº 13.709/2018).',
       back: 'Voltar para o início',
       sections: [
         {
-          title: 'O site',
-          text: ['Este site não usa cookies e não tem scripts de analytics ou de rastreamento.'],
+          title: 'Cookies e rastreamento',
+          text: ['Este site não usa cookies, não grava dados em localStorage ou sessionStorage e não tem scripts de analytics ou de rastreamento.'],
         },
         {
-          title: 'O assistente com IA',
+          title: 'A assistente com IA (Vega)',
           text: [
-            'Quando você faz uma pergunta ao assistente, o texto da conversa é enviado a uma função deste site e processado pelo Workers AI, da Cloudflare, que gera a resposta com um modelo aberto (hoje o Gemma, do Google; se ele falhar, o GLM, da Z.ai). Os dois rodam dentro da Cloudflare, que informa não reter os dados desse modelo principal.',
-            'O site não guarda as conversas nem as escreve em log: elas somem quando você fecha ou recarrega a página.',
-            'Para limitar o número de perguntas por minuto e por dia, o seu IP vira um código embaralhado, que só existe na memória do servidor e muda quando ele reinicia. O IP em si não é guardado.',
-            'Não escreva dados pessoais, senhas ou dados de outras pessoas nas perguntas.',
+            'Quando você envia uma pergunta à Vega, o texto da conversa é encaminhado por uma função deste site ao Workers AI, da Cloudflare, que gera a resposta com modelos abertos (hoje o Gemma 4, do Google; em caso de falha, o GLM 4.7 Flash, da Z.ai).',
+            'Na inferência direta, a Cloudflare informa política de retenção zero e afirma não usar prompts ou respostas para treinar modelos. O site não armazena conversas nem grava o conteúdo em log: o histórico fica apenas na memória da aba e some quando você fecha ou recarrega a página.',
+            'Para limitar o número de perguntas por minuto e por dia, o seu endereço IP é convertido em um código embaralhado (hash SHA-256 com sal temporário), mantido apenas na memória do servidor e descartado quando ele reinicia. O IP em si não é guardado.',
+            'Não escreva dados pessoais, senhas ou dados de terceiros nas perguntas.',
           ],
         },
         {
-          title: 'Hospedagem',
-          text: ['O site é hospedado no Cloudflare Pages, que pode registrar dados técnicos de acesso, como o endereço IP, por segurança.'],
+          title: 'Hospedagem e transferência internacional',
+          text: [
+            'O site é hospedado no Cloudflare Pages. A infraestrutura da Cloudflare pode registrar dados técnicos de acesso, como endereço IP, por segurança e estabilidade.',
+            'O processamento pelo Cloudflare Pages e pelo Workers AI pode envolver transferência internacional de dados para servidores da Cloudflare fora do Brasil.',
+          ],
+          link: { label: 'Política de Privacidade da Cloudflare', url: 'https://www.cloudflare.com/privacypolicy/' },
+        },
+        {
+          title: 'Bases legais e direitos (LGPD)',
+          text: [
+            'O tratamento do texto enviado à Vega ocorre mediante solicitação voluntária do visitante para gerar a resposta (art. 7º, I e V da LGPD). O hash temporário de IP para controle de abuso e os registros técnicos da hospedagem apoiam-se no legítimo interesse voltado à segurança e disponibilidade do site (art. 7º, IX).',
+            'Controlador: Ryan Lucas Cardoso Mudesto Oliveira. Você pode exercer os direitos previstos no art. 18 da LGPD (confirmação de tratamento, acesso, correção, eliminação e informações sobre compartilhamento) pelo canal abaixo. Como o site não mantém cadastro nem banco de conversas, não há histórico pessoal guardado para exclusão.',
+          ],
         },
       ],
-      contact: 'Dúvidas sobre privacidade:',
+      contact: 'Canal de privacidade e direitos do titular (controlador):',
     },
     notFound: {
       title: 'Página não encontrada',
@@ -151,12 +163,12 @@ export const UI = {
     email: 'Email',
     updated: 'Updated',
     chat: {
-      open: 'Ask about Ryan',
+      open: 'Ask Vega',
       close: 'Close',
-      closeLabel: 'Close the assistant',
-      title: 'Portfolio assistant',
+      closeLabel: 'Close Vega assistant',
+      title: 'Vega',
       status: { online: 'online', thinking: 'thinking…', writing: 'writing…', offline: 'ready-made answers' },
-      greeting: "Hi! I'm the assistant on Ryan's portfolio. I answer from his resume: experience, projects, studies and how to reach him.",
+      greeting: "Hi! I'm Vega, the assistant on Ryan's portfolio. I answer from his resume: experience, projects, studies and how to reach him.",
       start: ['who', 'erp', 'internship', 'contact'],
       questions: {
         who: 'Who is Ryan?',
@@ -185,35 +197,47 @@ export const UI = {
       send: 'Send',
       canned: "Ready-made answer: the AI didn't respond just now.",
       rateLimited: 'Ready-made answer: too many questions in a row. The AI will be back in a minute.',
-      notice: 'AI-generated answers can contain mistakes.',
+      notice: 'Do not share personal data. AI-generated answers can contain mistakes.',
       privacy: 'Privacy',
     },
     privacy: {
       path: '/en/privacy/',
       title: 'Privacy',
       updated: 'Updated December 13, 2026',
-      intro: "This is Ryan Lucas's portfolio, with an AI assistant that answers questions about him. Here is what happens to your data when you use the site.",
+      intro:
+        "This is the portfolio of Ryan Lucas Cardoso Mudesto Oliveira, which includes the AI assistant Vega. Here is what happens to your data when you use the site, in compliance with Brazil's LGPD (Law No. 13.709/2018).",
       back: 'Back to the home page',
       sections: [
         {
-          title: 'The site',
-          text: ['This site uses no cookies and has no analytics or tracking scripts.'],
+          title: 'Cookies and tracking',
+          text: ['This site uses no cookies, stores nothing in localStorage or sessionStorage, and has no analytics or tracking scripts.'],
         },
         {
-          title: 'The AI assistant',
+          title: 'The AI assistant (Vega)',
           text: [
-            "When you ask the assistant a question, the conversation text is sent to a function on this site and processed by Cloudflare's Workers AI, which generates the answer with an open model (currently Google's Gemma; if it fails, Z.ai's GLM). Both run inside Cloudflare, which states that it does not retain data for the main model.",
-            'The site does not store or log conversations: they are gone when you close or reload the page.',
-            'To limit questions per minute and per day, your IP address becomes a scrambled code that only exists in the server memory and changes when it restarts. The IP itself is not stored.',
-            'Please do not include personal data, passwords or other people\'s data in your questions.',
+            "When you send a question to Vega, the conversation text is forwarded by a function on this site to Cloudflare's Workers AI, which generates the answer with open models (currently Google's Gemma 4; if it fails, Z.ai's GLM 4.7 Flash).",
+            'For direct inference, Cloudflare states a zero data retention policy and says it does not use prompts or responses to train models. This site does not store or log conversations: history stays only in the tab memory and is gone when you close or reload the page.',
+            'To limit questions per minute and per day, your IP address is turned into a scrambled code (SHA-256 hash with a temporary salt) kept only in server memory and discarded when it restarts. The IP itself is not stored.',
+            "Please do not include personal data, passwords or other people's data in your questions.",
           ],
         },
         {
-          title: 'Hosting',
-          text: ['The site is hosted on Cloudflare Pages, which may log technical access data, such as IP addresses, for security.'],
+          title: 'Hosting and international transfer',
+          text: [
+            'The site is hosted on Cloudflare Pages. Cloudflare infrastructure may log technical access data, such as IP addresses, for security and stability.',
+            'Processing through Cloudflare Pages and Workers AI may involve international data transfers to Cloudflare servers outside Brazil.',
+          ],
+          link: { label: 'Cloudflare Privacy Policy', url: 'https://www.cloudflare.com/privacypolicy/' },
+        },
+        {
+          title: 'Legal bases and rights (LGPD)',
+          text: [
+            'Text sent to Vega is processed upon your voluntary request to generate an answer (LGPD Art. 7, I and V). Temporary IP hashing for abuse prevention and hosting security logs rely on legitimate interest for site protection and availability (LGPD Art. 7, IX).',
+            'Data controller: Ryan Lucas Cardoso Mudesto Oliveira. You may exercise your rights under LGPD Art. 18 (confirmation of processing, access, correction, deletion and sharing information) through the contact below. Because this site keeps no accounts or conversation database, no personal chat history is stored.',
+          ],
         },
       ],
-      contact: 'Privacy questions:',
+      contact: 'Privacy and data subject rights contact (controller):',
     },
     notFound: {
       title: 'Page not found',

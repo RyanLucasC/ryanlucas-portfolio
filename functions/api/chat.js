@@ -3,7 +3,13 @@
 // Sem o binding, o GET responde 503 e o site simplesmente não mostra o assistente.
 import { LIMITS, MODELS, buildMessages, createLimiter, parseBody, tokenOf, translateStream, visitorKey } from '../../src/lib/assistant.mjs';
 
-const BASE_HEADERS = { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' };
+const BASE_HEADERS = {
+  'Cache-Control': 'no-store',
+  'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+  'Referrer-Policy': 'no-referrer',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+};
 
 const json = (data, status = 200, extra = {}) =>
   new Response(JSON.stringify(data), {

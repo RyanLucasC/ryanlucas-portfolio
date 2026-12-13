@@ -167,7 +167,7 @@
         "Bloqueia a publicação se encontrar telefone, endereço, senha, HTML ou link sem HTTPS nos dados",
         "Gera o currículo em PDF no estilo LaTeX, com prévia sempre atualizada no site",
         "Desenha as nuvens em ASCII por código, com volume 3D e cor por caractere",
-        "Assistente com IA (Workers AI, da Cloudflare) que responde sobre o currículo a partir dos mesmos dados; o resto do site funciona sem JavaScript, sob CSP rígida",
+        "Assistente com IA (Vega, no Workers AI da Cloudflare) que responde sobre o currículo a partir dos mesmos dados; o resto do site funciona sem JavaScript, sob CSP rígida",
         "Nota 100 no Lighthouse em desempenho, acessibilidade, boas práticas e SEO"
       ],
       "tags": [

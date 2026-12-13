@@ -66,6 +66,7 @@ test('parseBody recusa papéis, formatos e conversas inválidas', () => {
 test('o prompt leva os dados e as regras, sem o meta do site', () => {
   for (const lang of ['pt', 'en']) {
     const prompt = systemPrompt(lang, new Date('2026-12-13T12:00:00Z'));
+    assert.match(prompt, /Vega/);
     assert.match(prompt, /2026-12-13/);
     assert.match(prompt, /ERP/);
     assert.doesNotMatch(prompt, /pdfFile|siteUrl/);
@@ -95,7 +96,8 @@ test('a chave do visitante é estável e não contém o IP', async () => {
   const a = await visitorKey('198.51.100.7');
   assert.equal(a, await visitorKey('198.51.100.7'));
   assert.notEqual(a, await visitorKey('198.51.100.8'));
-  assert.doesNotMatch(a, /198/);
+  assert.match(a, /^[0-9a-f]{24}$/);
+  assert.doesNotMatch(a, /198\.51|198511007/);
 });
 
 test('translateStream junta eventos quebrados, ignora raciocínio e fecha com end', async () => {
@@ -175,9 +177,15 @@ test('respostas prontas existem para todo assunto, na terceira pessoa', () => {
   }
 });
 
-test('GET responde se o binding existe', async () => {
+test('GET responde se o binding existe e aplica headers de segurança', async () => {
   assert.equal((await onRequestGet({ env: {} })).status, 503);
-  assert.equal((await onRequestGet({ env: { AI: {} } })).status, 200);
+  const ok = await onRequestGet({ env: { AI: {} } });
+  assert.equal(ok.status, 200);
+  assert.equal(ok.headers.get('Cache-Control'), 'no-store');
+  assert.equal(ok.headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.equal(ok.headers.get('X-Frame-Options'), 'DENY');
+  assert.equal(ok.headers.get('Referrer-Policy'), 'no-referrer');
+  assert.match(ok.headers.get('Content-Security-Policy') ?? '', /default-src 'none'/);
 });
 
 test('POST: origem, tipo, tamanho e formato', async () => {
