@@ -68,6 +68,7 @@
       "group": "Data and backend",
       "items": [
         "FastAPI",
+        "Node.js",
         "SQLite",
         "Alembic"
       ]
@@ -79,6 +80,7 @@
         "nginx",
         "Git",
         "pytest",
+        "Playwright",
         "GitHub Actions"
       ]
     },
@@ -87,6 +89,7 @@
       "items": [
         "HTML",
         "CSS",
+        "React",
         "Astro",
         "Tailwind CSS"
       ]
@@ -106,7 +109,7 @@
     {
       "name": "Logistics ERP",
       "context": "RR Transportes e Terraplanagem",
-      "summary": "A system I built and put into production at RR Transportes. The company had no real control over the money coming in and going out: trips, costs and freight for 9 trucks, about 85 trips a month, lived in spreadsheets, paper and WhatsApp. Now the manager follows everything on a dashboard and drivers submit data from their phones, even without signal. As a result, the finance team's payday review dropped from 8 to 3 hours, or 62.5% less time.",
+      "summary": "A system I built and put into production at RR Transportes. The company had no real control over the money coming in and going out: trips, costs and freight for 9 trucks, about 85 trips a month, lived in spreadsheets, paper and WhatsApp. Now the manager follows everything on a dashboard and drivers submit data from their phones, even without signal.",
       "metrics": [
         {
           "value": "62.5%",
@@ -191,8 +194,7 @@
         "Blocks publishing if it finds a phone number, address, password, HTML or non-HTTPS link in the data",
         "Generates the LaTeX-style PDF resume, with an always up-to-date preview on the site",
         "Draws the ASCII clouds with code, with 3D volume and per-character color",
-        "AI assistant (Vega, on Cloudflare Workers AI) that answers questions about the resume from the same data; the rest of the site runs without JavaScript, under a strict CSP",
-        "Lighthouse score of 100 for performance, accessibility, best practices and SEO"
+        "AI assistant (Vega, on Cloudflare Workers AI) that answers questions about the resume from the same data; the rest of the site runs without JavaScript, under a strict CSP"
       ],
       "architectureTitle": "How the site is generated",
       "architecture": [
@@ -238,7 +240,7 @@
       }
     }
   ],
-  "experienceIntro": "Software Engineering student since 2026, already running a system of his own in production: the RR Transportes ERP. Before that, over four years in administrative roles at transport and beverage companies, the manual routine that later became software.",
+  "experienceIntro": "Software Engineering student since 2026, with a system of my own already in production: the RR Transportes ERP. Before that, over four years in administrative roles at transport and beverage companies, the manual routine that later became software.",
   "experience": [
     {
       "role": "Operations Administrative Assistant",
@@ -336,7 +338,7 @@
     },
     {
       "name": "English",
-      "level": "advanced (technical reading)"
+      "level": "advanced technical reading"
     },
     {
       "name": "Spanish",
@@ -407,7 +409,8 @@
       "phase": "Phase 2",
       "topic": "AWS fundamentals",
       "courses": [
-        "Cloud Essentials Knowledge Badge"
+        "Cloud Essentials Knowledge Badge",
+        "Cloud Quest Cloud Practitioner"
       ],
       "status": "queued"
     },
@@ -427,7 +430,8 @@
       "courses": [
         "SimuLearn AI Practitioner",
         "Databricks Generative AI",
-        "Databricks AI Agent"
+        "Databricks AI Agent",
+        "Cloud Quest Gen AI Practitioner"
       ],
       "status": "queued"
     },
@@ -438,15 +442,6 @@
         "LFS158 Kubernetes",
         "LFS162 DevOps and SRE",
         "Cisco Cybersecurity"
-      ],
-      "status": "queued"
-    },
-    {
-      "phase": "Phase 6",
-      "topic": "AWS practice",
-      "courses": [
-        "Cloud Quest Cloud Practitioner",
-        "Cloud Quest Gen AI Practitioner"
       ],
       "status": "queued"
     }

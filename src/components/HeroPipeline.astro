@@ -216,7 +216,12 @@
         raf = 0;
         return;
       }
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+      // No máximo 30 quadros por segundo: o movimento é lento, e a metade dos quadros poupa CPU e bateria.
+      if (last && now - last < 32) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0.033;
       last = now;
       draw(dt);
       raf = requestAnimationFrame(frame);
