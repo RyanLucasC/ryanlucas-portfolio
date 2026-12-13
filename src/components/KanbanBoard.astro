@@ -21,7 +21,7 @@ const columns = statuses.map((status) => ({
   {
     columns.map((column, i) => (
       <section
-        class:list={['rise rounded-2xl bg-canvas p-5 md:p-6', stagger[i]]}
+        class:list={['rise bg-canvas p-5 md:p-6', stagger[i]]}
         aria-label={`${UI[lang].goalsLabel}: ${STATUS[column.status as keyof typeof STATUS].label[lang]}`}
       >
         <div class="flex items-center justify-between">
@@ -29,7 +29,7 @@ const columns = statuses.map((status) => ({
           <span class="text-small text-muted">{column.items.length}</span>
         </div>
         <ul class="mt-5 space-y-2.5">
-          {column.items.map((item) => <li class="rounded-xl bg-surface px-4 py-3 text-ink">{item.title}</li>)}
+          {column.items.map((item) => <li class="bg-surface px-4 py-3 text-ink">{item.title}</li>)}
         </ul>
       </section>
     ))

@@ -107,6 +107,20 @@
       "name": "Logistics ERP",
       "context": "RR Transportes e Terraplanagem",
       "summary": "A system I built and put into production at RR Transportes. The company had no real control over the money coming in and going out: trips, costs and freight for 9 trucks, about 85 trips a month, lived in spreadsheets, paper and WhatsApp. Now the manager follows everything on a dashboard and drivers submit data from their phones, even without signal. As a result, the finance team's payday review dropped from 8 to 3 hours, or 62.5% less time.",
+      "metrics": [
+        {
+          "value": "62.5%",
+          "label": "less time closing the books, from 8 h down to 3 h"
+        },
+        {
+          "value": "~85",
+          "label": "trips a month logged in the system"
+        },
+        {
+          "value": "9",
+          "label": "fleet trucks tracked"
+        }
+      ],
       "highlights": [
         "Shows each trip's and each truck's results in dashboards and charts, with receipt photos",
         "Compares each freight against the ANTT legal minimum rate, using the table in force on the trip date",
@@ -163,6 +177,16 @@
       "name": "This portfolio",
       "context": "Resume as Code",
       "summary": "Bilingual site and PDF resume generated from a single data file per language. To update the portfolio I only edit that file: the build checks the content and generates the rest.",
+      "metrics": [
+        {
+          "value": "100",
+          "label": "Lighthouse score in performance, accessibility, best practices and SEO"
+        },
+        {
+          "value": "2",
+          "label": "languages and a PDF resume built from the same data"
+        }
+      ],
       "highlights": [
         "Blocks publishing if it finds a phone number, address, password, HTML or non-HTTPS link in the data",
         "Generates the LaTeX-style PDF resume, with an always up-to-date preview on the site",

@@ -7,7 +7,7 @@ const { project, lang = 'pt' } = Astro.props;
 const home = UI[lang as 'pt' | 'en'].path;
 ---
 
-<article class="rise flex h-full flex-col gap-5 rounded-2xl bg-surface p-6 md:p-8">
+<article class="rise flex h-full flex-col gap-6 bg-surface p-6 md:p-8">
   <div class="flex items-start justify-between gap-4">
     <div>
       <h3 class="text-[clamp(2rem,3.6vw,3.25rem)] leading-none tracking-tight">{project.name}</h3>
@@ -16,15 +16,28 @@ const home = UI[lang as 'pt' | 'en'].path;
     <StatusBadge status={project.status} lang={lang} />
   </div>
   <p class="max-w-[62ch] text-ink">{project.summary}</p>
+  {
+    /* Os números do projeto ficam junto da história que os explica, não soltos na página. */
+    project.metrics?.length > 0 && (
+      <dl class:list={['grid gap-x-6 gap-y-5 py-2', project.metrics.length > 2 ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-2']}>
+        {project.metrics.map((metric: { value: string; label: string }) => (
+          <div class="flex flex-col-reverse justify-end gap-2">
+            <dt class="max-w-[24ch] text-small text-body">{metric.label}</dt>
+            <dd class="text-[clamp(2.25rem,3.4vw,3.25rem)] leading-none font-medium tracking-[-0.03em] text-ink tabular-nums">{metric.value}</dd>
+          </div>
+        ))}
+      </dl>
+    )
+  }
   <ul class="list-disc space-y-1.5 pl-5 text-body marker:text-accent">
     {project.highlights.map((item: string) => <li>{item}</li>)}
   </ul>
-  <figure data-ui class="mt-auto rounded-xl border border-edge/50 bg-canvas p-4 text-small">
+  <figure data-ui class="mt-auto bg-canvas p-4 text-small md:p-5">
     <figcaption class="mb-3 text-muted">{project.architectureTitle}</figcaption>
-    <ol class="space-y-1.5">
+    <ol>
       {
         project.architecture.map((tier: { layer: string; items: string[] }) => (
-          <li class="grid grid-cols-[6rem_1fr] items-baseline gap-3 rounded-lg bg-surface px-3 py-2">
+          <li class="grid grid-cols-[6rem_1fr] items-baseline gap-3 py-1.5">
             <span class="text-muted">{tier.layer}</span>
             <span class="text-ink">{tier.items.join(' · ')}</span>
           </li>

@@ -49,7 +49,7 @@ const eager = () => {
       <div class="grid gap-3 sm:grid-cols-2">
         {
           c.decisions.map((item) => (
-            <div class="rounded-2xl bg-surface p-5 md:p-6">
+            <div class="bg-surface p-5 md:p-6">
               <h3 class="text-[clamp(1.25rem,1.8vw,1.5rem)] leading-tight tracking-tight">{item.title}</h3>
               <p class="mt-3 text-small text-body">{item.text}</p>
             </div>
@@ -77,7 +77,7 @@ const eager = () => {
     <nav class="mt-10 grid gap-2 sm:max-w-2xl sm:grid-cols-2" aria-label={g.jump}>
       {
         sections.map((section) => (
-          <a href={`#${section.id}`} class="flex items-baseline justify-between gap-4 rounded-xl bg-surface px-5 py-4 hover:text-accent">
+          <a href={`#${section.id}`} class="flex items-baseline justify-between gap-4 bg-surface px-5 py-4 hover:text-accent">
             <span class="text-lead leading-none font-medium tracking-tight">{section.title}</span>
             <span class="text-small text-muted">
               {count(section)} {g.screens}
@@ -103,9 +103,9 @@ const eager = () => {
                     const [width, height] = sizes[item.slug];
                     return (
                       <figure class:list={['flex flex-col gap-4', wide(group, i) && 'lg:col-span-2']}>
-                        <a href={src(item.slug, 1568)} class="block rounded-2xl bg-surface p-2" aria-label={`${g.open}: ${item.title}`}>
+                        <a href={src(item.slug, 1568)} class="block bg-surface p-2" aria-label={`${g.open}: ${item.title}`}>
                           {/* Proporção fixa: as prints têm 726 ou 772 px de altura e ficariam desiguais lado a lado. */}
-                          <span class="block aspect-[1568/726] overflow-hidden rounded-xl">
+                          <span class="block aspect-[1568/726] overflow-hidden">
                             <img
                               src={src(item.slug, 1568)}
                               srcset={`${src(item.slug, 800)} 800w, ${src(item.slug, 1568)} 1568w`}
@@ -136,8 +136,8 @@ const eager = () => {
                   const [width, height] = sizes[item.slug];
                   return (
                     <figure class="flex flex-col gap-4">
-                      <a href={src(item.slug, width)} class="block rounded-2xl bg-surface p-2" aria-label={`${g.open}: ${item.title}`}>
-                        <span class="block aspect-[455/726] overflow-hidden rounded-xl">
+                      <a href={src(item.slug, width)} class="block bg-surface p-2" aria-label={`${g.open}: ${item.title}`}>
+                        <span class="block aspect-[455/726] overflow-hidden">
                           <img
                             src={src(item.slug, width)}
                             width={width}

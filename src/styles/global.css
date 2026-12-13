@@ -148,19 +148,6 @@
     transform: scaleX(1);
   }
 
-  .read-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 30;
-    height: 2px;
-    background: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: left center;
-    pointer-events: none;
-  }
-
   .contact-handle {
     transition:
       transform 220ms var(--ease-out-strong),
@@ -382,15 +369,6 @@
   }
 }
 
-@keyframes read-bar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 /* Com o assistente no ar, o botão flutuante não cobre o botão de download do topo. */
 body:has(#chat:not([hidden])) .hero-foot {
   padding-bottom: 4.5rem;
@@ -454,18 +432,6 @@ body:has(#chat:not([hidden])) .hero-foot {
 
   .hero-foot {
     animation: fade-up 600ms var(--ease-out-strong) 420ms both;
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .read-progress {
-      animation-name: read-bar;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-    }
-
-    .read-progress:not(#_) {
-      animation-timeline: scroll(root);
-    }
   }
 
   .ascii-track {

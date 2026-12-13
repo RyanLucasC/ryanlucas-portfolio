@@ -3,7 +3,6 @@ import Base from '../layouts/Base.astro';
 import AsciiSky from './AsciiSky.astro';
 import Chat from './Chat.astro';
 import DataTable from './DataTable.astro';
-import HeroPipeline from './HeroPipeline.astro';
 import KanbanBoard from './KanbanBoard.astro';
 import ProjectCard from './ProjectCard.astro';
 import StatusBadge from './StatusBadge.astro';
@@ -28,28 +27,12 @@ const toRow = (job: { period: string; role: string; company: string; highlights:
   items: job.details ?? job.highlights,
 });
 const byArea = (area: string) => experience.filter((job) => job.area === area).map(toRow);
-const techRows = byArea('tech');
-const beforeRows = byArea('before');
-const highlightCards = [
-  ...experience
-    .filter((job) => job.area === 'research')
-    .map((job) => ({
-      title: job.role,
-      subtitle: job.company,
-      tag: t.experienceAreas.research,
-      period: job.period,
-      location: job.location,
-      items: job.details ?? job.highlights,
-    })),
-  ...leadership.map((job) => ({
-    title: job.company,
-    subtitle: job.role,
-    tag: t.leadership,
-    period: job.period,
-    location: job.location,
-    items: job.highlights,
-  })),
-];
+// Todos os grupos usam a mesma tabela e as mesmas colunas, para as bordas se alinharem de cima a baixo.
+const experienceGroups = [
+  { caption: t.experienceAreas.tech, rows: byArea('tech') },
+  { caption: t.researchCommunity, rows: [...byArea('research'), ...leadership.map(toRow)] },
+  { caption: t.experienceAreas.before, rows: byArea('before') },
+].filter((group) => group.rows.length > 0);
 const [firstLine, secondLine] = ['RYAN LUCAS', 'CARDOSO'];
 const pdfHref = `/${meta.pdfFile}`;
 const pdfSize = `${Math.round(manifest[lang].pdfBytes / 1024)} KB`;
@@ -76,9 +59,7 @@ const nav = [
 ---
 
 <Base lang={lang}>
-  <div class="read-progress" aria-hidden="true"></div>
   <header class="frame relative isolate flex flex-col overflow-x-clip pt-5 pb-6 lg:min-h-svh">
-    <HeroPipeline />
     <nav class="hero-nav flex items-baseline justify-between gap-4 text-small" aria-label={t.navLabel}>
       <span class="shrink-0 font-medium whitespace-nowrap">Ryan Lucas</span>
       <ul class="flex gap-3.5 sm:gap-6">
@@ -111,7 +92,7 @@ const nav = [
       <a
         href={pdfHref}
         download
-        class="rounded-xl bg-accent px-6 py-4 text-center font-medium whitespace-nowrap text-canvas hover:bg-ink active:translate-y-px md:ml-auto"
+        class="bg-accent px-6 py-4 text-center font-medium whitespace-nowrap text-canvas hover:bg-ink active:translate-y-px md:ml-auto"
       >
         {t.download} (PDF, {pdfSize})
       </a>
@@ -121,7 +102,7 @@ const nav = [
   <main id="conteudo">
     <section id="sobre" class="frame section grid items-stretch gap-10 md:grid-cols-[2fr_3fr] lg:gap-16" aria-labelledby="sobre-titulo">
       <img
-        class="rise h-auto w-full rounded-2xl object-cover object-top md:h-full"
+        class="rise h-auto w-full object-cover object-top md:h-full"
         src="/foto/ryan-lucas-800.webp"
         srcset="/foto/ryan-lucas-480.webp 480w, /foto/ryan-lucas-800.webp 800w"
         sizes="(min-width: 48rem) 40vw, 100vw"
@@ -147,20 +128,6 @@ const nav = [
       </div>
     </section>
 
-    <div class="frame rise pb-4" role="region" aria-label={t.metricsLabel}>
-      <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {
-          t.metrics.map((metric) => (
-            <div class="flex flex-col rounded-2xl bg-surface p-5 md:p-6">
-              <dd class="text-[clamp(2rem,3.6vw,3.25rem)] leading-none font-medium tracking-tight text-accent">{metric.value}</dd>
-              <dt class="mt-3 font-medium text-ink">{metric.label}</dt>
-              <dd class="mt-1 text-small text-muted">{metric.note}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
-
     <section id="projetos" class="frame section" aria-labelledby="projetos-titulo">
       <h2 id="projetos-titulo" class="rise mb-10">{t.projects}</h2>
       <div class="grid gap-12 lg:grid-cols-2 lg:gap-3">
@@ -172,10 +139,10 @@ const nav = [
       <h2 id="experiencia-titulo" class="rise">{t.experience}</h2>
       <p class="rise mt-6 mb-10 max-w-[52ch] text-lead leading-snug">{experienceIntro}</p>
       {
-        techRows.length > 0 && (
-          <div class="rise">
-            <DataTable caption={t.experienceAreas.tech} headers={t.experienceHeaders}>
-              {techRows.map((row) => (
+        experienceGroups.map((group, i) => (
+          <div class:list={['rise', i > 0 && 'mt-16']}>
+            <DataTable caption={group.caption} headers={t.experienceHeaders}>
+              {group.rows.map((row) => (
                 <tr>
                   <td class="whitespace-nowrap md:w-44">{row.period}</td>
                   <th scope="row" class="md:w-80">
@@ -184,91 +151,27 @@ const nav = [
                   </th>
                   <td>
                     <ul class="max-w-[70ch] list-disc space-y-1.5 pl-4 text-body marker:text-accent">
-                      {row.items.map((item) => {
-                        const i = item.indexOf(': ');
-                        return i > 0 && i < 30 ? (
-                          <li><span class="font-medium text-ink">{item.slice(0, i)}:</span> {item.slice(i + 2)}</li>
-                        ) : (
-                          <li>{item}</li>
-                        );
-                      })}
+                      {row.items.map((item) => <li>{item}</li>)}
                     </ul>
                   </td>
                 </tr>
               ))}
             </DataTable>
           </div>
-        )
+        ))
       }
-      {
-        highlightCards.length > 0 && (
-          <div class="rise mt-10">
-            <h3 class="mb-4 text-lead! font-medium tracking-tight!">{t.researchCommunity}</h3>
-            <div class="grid gap-4 md:grid-cols-2">
-              {highlightCards.map((card) => (
-                <article class="flex h-full flex-col gap-4 rounded-2xl bg-surface p-6 md:p-7">
-                  <div class="flex items-start justify-between gap-4">
-                    <div>
-                      <h4 class="text-[clamp(1.375rem,2.2vw,1.75rem)] leading-tight font-medium tracking-tight text-ink">{card.title}</h4>
-                      <p class="mt-1 text-small text-body">{card.subtitle}</p>
-                    </div>
-                    <span class="shrink-0 rounded-full bg-canvas px-3 py-1 text-[0.8125rem] whitespace-nowrap text-muted">{card.period}</span>
-                  </div>
-                  <div class="space-y-2 text-body">
-                    {card.items.map((item) => <p class="leading-relaxed">{item}</p>)}
-                  </div>
-                  <p class="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-2 text-small text-muted">
-                    <span class="font-medium text-accent">{card.tag}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{card.location}</span>
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        )
-      }
-      {
-        beforeRows.length > 0 && (
-          <div class="rise mt-10">
-            <DataTable caption={t.experienceAreas.before} headers={t.experienceHeaders}>
-              {beforeRows.map((row) => (
-                <tr>
-                  <td class="whitespace-nowrap md:w-44">{row.period}</td>
-                  <th scope="row" class="md:w-80">
-                    {row.role}
-                    <span class="mt-1 block font-normal text-body">{row.company}</span>
-                  </th>
-                  <td>
-                    <ul class="max-w-[70ch] list-disc space-y-1.5 pl-4 text-body marker:text-accent">
-                      {row.items.map((item) => {
-                        const i = item.indexOf(': ');
-                        return i > 0 && i < 30 ? (
-                          <li><span class="font-medium text-ink">{item.slice(0, i)}:</span> {item.slice(i + 2)}</li>
-                        ) : (
-                          <li>{item}</li>
-                        );
-                      })}
-                    </ul>
-                  </td>
-                </tr>
-              ))}
-            </DataTable>
-          </div>
-        )
-      }
-      <div class="mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]">
+      {/* Formação ocupa as duas primeiras colunas da grade acima; Idiomas começa onde começa "Atuação". */}
+      <div class="mt-16 grid gap-16 md:grid-cols-[31rem_1fr] md:gap-0">
         <div class="rise">
           <DataTable caption={t.education} headers={t.educationHeaders}>
             {
               education.map((item) => (
                 <tr>
-                  <td class="whitespace-nowrap">{item.period}</td>
+                  <td class="whitespace-nowrap md:w-44">{item.period}</td>
                   <th scope="row">
                     {item.course}
                     <span class="mt-1 block font-normal text-body">{item.school}</span>
                   </th>
-                  <td>{item.place}</td>
                 </tr>
               ))
             }
@@ -279,7 +182,7 @@ const nav = [
             {
               languages.map((item) => (
                 <tr>
-                  <th scope="row">{item.name}</th>
+                  <th scope="row" class="md:w-44">{item.name}</th>
                   <td>{item.level}</td>
                 </tr>
               ))
@@ -344,7 +247,7 @@ const nav = [
       </div>
       {
         laterCount > 0 && (
-          <details class="group rise mt-12 rounded-2xl bg-surface">
+          <details class="group rise mt-12 bg-surface">
             <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 px-5 py-4 hover:text-accent md:px-7 md:py-5 [&::-webkit-details-marker]:hidden">
               <span class="text-lead leading-none font-medium tracking-tight">{t.queued}</span>
               <span class="flex items-baseline gap-4 text-small text-muted">
@@ -391,7 +294,7 @@ const nav = [
         <a
           href={pdfHref}
           download
-          class="rise mt-8 inline-block rounded-xl bg-accent px-6 py-4 font-medium text-canvas hover:bg-ink active:translate-y-px"
+          class="rise mt-8 inline-block bg-accent px-6 py-4 font-medium text-canvas hover:bg-ink active:translate-y-px"
         >
           {t.download} (PDF, {pdfSize})
         </a>
@@ -403,7 +306,7 @@ const nav = [
           height={preview.height}
           loading="lazy"
           decoding="async"
-          class="h-auto w-full rounded-2xl"
+          class="h-auto w-full"
           alt={t.resumeAlt}
         />
       </a>
@@ -415,14 +318,14 @@ const nav = [
   <footer id="contato" class="overflow-hidden bg-accent text-canvas">
     <div class="frame pt-[clamp(4.5rem,11vw,10rem)]">
       <h2 class="max-w-[17em] text-[clamp(1.75rem,6vw,5.5rem)]!">{contact.availability}</h2>
-      <ul class="mt-10 space-y-2.5">
+      <ul class="mt-10 space-y-1">
         {
           contactRows.map((link) => (
             <li>
               <a
                 href={link.url}
                 {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                class="contact-row flex flex-wrap items-baseline justify-between gap-x-6 rounded-2xl bg-canvas px-5 py-4 text-ink hover:bg-surface hover:text-accent active:translate-y-px md:px-7 md:py-6"
+                class="contact-row flex flex-wrap items-baseline justify-between gap-x-6 bg-canvas px-5 py-4 text-ink hover:bg-surface hover:text-accent active:translate-y-px md:px-7 md:py-6"
               >
                 <span class="text-[clamp(1.75rem,4.4vw,4rem)] leading-none font-medium tracking-tight">{link.label}</span>
                 <span class="contact-handle text-body">{link.handle}</span>

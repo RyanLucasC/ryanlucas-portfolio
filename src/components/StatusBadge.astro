@@ -3,6 +3,8 @@ import { STATUS } from '../lib/status.mjs';
 
 const { status, lang = 'pt' } = Astro.props as { status: string; lang?: 'pt' | 'en' };
 const { label, tone } = STATUS[status as keyof typeof STATUS];
+// Os rótulos vêm em caixa alta (o PDF usa assim); no site ficam em caixa de frase.
+const text = label[lang].charAt(0) + label[lang].slice(1).toLowerCase();
 const tones = {
   accent: 'bg-accent text-canvas',
   light: 'bg-body text-canvas',
@@ -10,6 +12,6 @@ const tones = {
 };
 ---
 
-<span class:list={['inline-block rounded-full px-2.5 py-0.5 text-[0.8125rem] font-medium tracking-wide whitespace-nowrap', tones[tone as keyof typeof tones]]}>
-  {label[lang]}
+<span class:list={['inline-block px-2 py-0.5 text-small font-medium whitespace-nowrap', tones[tone as keyof typeof tones]]}>
+  {text}
 </span>

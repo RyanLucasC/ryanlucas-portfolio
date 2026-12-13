@@ -107,6 +107,20 @@
       "name": "ERP Logístico",
       "context": "RR Transportes e Terraplanagem",
       "summary": "Sistema que desenvolvi e coloquei em produção na RR Transportes. A empresa não tinha controle real do dinheiro que entrava e saía: viagens, custos e fretes de 9 caminhões, cerca de 85 viagens por mês, ficavam em planilhas, papel e WhatsApp. Hoje o gestor acompanha tudo num painel e os motoristas lançam os dados pelo celular, mesmo sem sinal. Com isso, a conferência do financeiro no dia do pagamento caiu de 8 para 3 horas, ou seja, 62,5% menos tempo.",
+      "metrics": [
+        {
+          "value": "62,5%",
+          "label": "menos tempo no fechamento do financeiro, de 8 h para 3 h"
+        },
+        {
+          "value": "~85",
+          "label": "viagens por mês registradas no sistema"
+        },
+        {
+          "value": "9",
+          "label": "caminhões da frota controlados"
+        }
+      ],
       "highlights": [
         "Mostra em painéis e gráficos o resultado de cada viagem e de cada caminhão, com foto dos comprovantes",
         "Compara cada frete com o piso mínimo legal da ANTT, usando a tabela vigente na data da viagem",
@@ -163,6 +177,16 @@
       "name": "Este portfólio",
       "context": "Resume as Code",
       "summary": "Site bilíngue e currículo em PDF gerados a partir de um único arquivo de dados por idioma. Para atualizar o portfólio, basta editar esse arquivo: o build confere o conteúdo e gera o resto.",
+      "metrics": [
+        {
+          "value": "100",
+          "label": "no Lighthouse em desempenho, acessibilidade, boas práticas e SEO"
+        },
+        {
+          "value": "2",
+          "label": "idiomas e um currículo em PDF gerados dos mesmos dados"
+        }
+      ],
       "highlights": [
         "Bloqueia a publicação se encontrar telefone, endereço, senha, HTML ou link sem HTTPS nos dados",
         "Gera o currículo em PDF no estilo LaTeX, com prévia sempre atualizada no site",
