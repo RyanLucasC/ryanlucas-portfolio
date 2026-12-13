@@ -27,6 +27,38 @@ function asStream(result) {
   });
 }
 
+// Lê o stream já traduzido até o primeiro trecho de resposta. Cada chunk é um evento inteiro.
+// Se o modelo terminar sem texto (por exemplo, gastou tudo raciocinando), devolve null e o próximo modelo tenta.
+async function withFirstToken(stream) {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  const pending = [];
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) return null;
+    const event = decoder.decode(value);
+    if (event.includes('"type":"end"')) {
+      await reader.cancel();
+      return null;
+    }
+    pending.push(value);
+    if (event.includes('"type":"token"')) break;
+  }
+  return new ReadableStream({
+    start(controller) {
+      for (const chunk of pending) controller.enqueue(chunk);
+    },
+    async pull(controller) {
+      const { value, done } = await reader.read();
+      if (done) controller.close();
+      else controller.enqueue(value);
+    },
+    cancel(reason) {
+      return reader.cancel(reason);
+    },
+  });
+}
+
 // O widget consulta isto antes de aparecer.
 export const onRequestGet = ({ env }) => (env.AI ? json({ ok: true }) : json({ ok: false }, 503));
 
@@ -54,11 +86,19 @@ export async function onRequestPost({ request, env }) {
   const key = await visitorKey(request.headers.get('CF-Connecting-IP'));
   if (!allow(key)) return json({ error: 'rate_limited' }, 429, { 'Retry-After': '60' });
 
-  const input = { messages: buildMessages(chat), stream: true, max_completion_tokens: LIMITS.outputTokens, temperature: 0.3 };
+  const input = {
+    messages: buildMessages(chat),
+    stream: true,
+    max_completion_tokens: LIMITS.outputTokens,
+    temperature: 0.3,
+    // Gemma 4 e GLM 4.7 raciocinam antes de responder; aqui isso só gasta tokens e pode deixar a resposta vazia.
+    chat_template_kwargs: { enable_thinking: false },
+  };
   for (const model of MODELS) {
     try {
-      const upstream = asStream(await env.AI.run(model, input));
-      return new Response(upstream.pipeThrough(translateStream()), {
+      const answer = await withFirstToken(asStream(await env.AI.run(model, input)).pipeThrough(translateStream()));
+      if (!answer) throw new Error('terminou sem texto');
+      return new Response(answer, {
         headers: { ...BASE_HEADERS, 'Content-Type': 'text/event-stream; charset=utf-8' },
       });
     } catch (error) {

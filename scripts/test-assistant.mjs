@@ -240,6 +240,29 @@ test('POST: cai no modelo reserva e, se os dois falharem, responde 502', async (
   assert.equal((await onRequestPost({ request: post(ask('oi'), { ip: '192.0.2.23' }), env: empty })).status, 502);
 });
 
+test('POST: stream só com raciocínio (sem texto) passa para o reserva; sem thinking no pedido', async () => {
+  const inputs = [];
+  const thinking = `data: ${JSON.stringify({ choices: [{ delta: { reasoning_content: 'pensando...' } }] })}\n\n`;
+  const env = {
+    AI: {
+      run: async (model, input) => {
+        inputs.push(input);
+        return model === MODELS[0] ? sse(thinking, 'data: [DONE]\n\n') : sse(delta('resposta '), delta('do reserva'));
+      },
+    },
+  };
+  const response = await onRequestPost({ request: post(ask('oi'), { ip: '192.0.2.24' }), env });
+  assert.equal(response.status, 200);
+  const events = await readEvents(response);
+  assert.equal(events.filter((e) => e.type === 'token').map((e) => e.text).join(''), 'resposta do reserva');
+  assert.equal(events.at(-1).type, 'end');
+  assert.ok(!JSON.stringify(events).includes('pensando'), 'raciocínio não vaza');
+  assert.equal(inputs[0].chat_template_kwargs.enable_thinking, false);
+
+  const silent = { AI: { run: async () => sse(thinking) } };
+  assert.equal((await onRequestPost({ request: post(ask('oi'), { ip: '192.0.2.25' }), env: silent })).status, 502);
+});
+
 test('POST: o limite por visitante devolve 429', async () => {
   const env = { AI: { run: async () => sse(delta('ok')) } };
   const statuses = [];
