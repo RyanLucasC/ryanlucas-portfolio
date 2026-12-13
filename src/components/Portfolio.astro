@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import AsciiSky from './AsciiSky.astro';
 import Chat from './Chat.astro';
 import DataTable from './DataTable.astro';
+import HeroPipeline from './HeroPipeline.astro';
 import KanbanBoard from './KanbanBoard.astro';
 import ProjectCard from './ProjectCard.astro';
 import StatusBadge from './StatusBadge.astro';
@@ -60,6 +61,7 @@ const nav = [
 
 <Base lang={lang}>
   <header class="frame relative isolate flex flex-col overflow-x-clip pt-5 pb-6 lg:min-h-svh">
+    <HeroPipeline />
     <nav class="hero-nav flex items-baseline justify-between gap-4 text-small" aria-label={t.navLabel}>
       <span class="shrink-0 font-medium whitespace-nowrap">Ryan Lucas</span>
       <ul class="flex gap-3.5 sm:gap-6">
