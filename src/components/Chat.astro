@@ -310,6 +310,11 @@ const chip =
 
     toggle.addEventListener('click', () => setOpen(panel.hidden));
     root.querySelector('[data-chat-close]')!.addEventListener('click', () => setOpen(false));
+    // Botões fora do widget, como o do cartão da Vega em Projetos, também abrem a conversa.
+    document.querySelectorAll<HTMLButtonElement>('[data-open-chat]').forEach((button) => {
+      button.hidden = false;
+      button.addEventListener('click', () => setOpen(true));
+    });
     window.addEventListener('keydown', (event) => {
       if (event.key === 'Escape' && !panel.hidden) setOpen(false);
     });

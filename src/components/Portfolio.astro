@@ -133,7 +133,8 @@ const nav = [
     <section id="projetos" class="frame section" aria-labelledby="projetos-titulo">
       <h2 id="projetos-titulo" class="rise mb-10">{t.projects}</h2>
       <div class="grid gap-12 lg:grid-cols-2 lg:gap-3">
-        {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+        {/* Com número ímpar de projetos, o último ocupa a linha inteira. */}
+        {projects.map((project, i) => <ProjectCard project={project} lang={lang} wide={projects.length % 2 === 1 && i === projects.length - 1} />)}
       </div>
     </section>
 

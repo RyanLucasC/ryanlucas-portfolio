@@ -194,7 +194,7 @@
         "Bloqueia a publicação se encontrar telefone, endereço, senha, HTML ou link sem HTTPS nos dados",
         "Gera o currículo em PDF no estilo LaTeX, com prévia sempre atualizada no site",
         "Desenha as nuvens em ASCII por código, com volume 3D e cor por caractere",
-        "Assistente com IA (Vega, no Workers AI da Cloudflare) que responde sobre o currículo a partir dos mesmos dados; o resto do site funciona sem JavaScript, sob CSP rígida"
+        "O conteúdo funciona sem JavaScript, sob CSP rígida; os scripts só acrescentam a animação do topo e a Vega"
       ],
       "tags": [
         "Astro",
@@ -237,6 +237,80 @@
       "link": {
         "label": "Código no GitHub",
         "url": "https://github.com/RyanLucasC/ryanlucas-portfolio"
+      }
+    },
+    {
+      "name": "Vega, assistente com IA",
+      "context": "Cloudflare Workers AI · Pages Functions",
+      "summary": "Assistente que responde, direto no site, perguntas sobre minha carreira, meus projetos e meus estudos, em português ou em inglês. Ela lê os mesmos dados do currículo, então nunca fica desatualizada, e foi instruída a responder só com o que está neles: o que não estiver vira um convite para falar comigo.",
+      "metrics": [
+        {
+          "value": "2",
+          "label": "modelos: o Gemma 4 responde e o GLM 4.7 Flash assume se ele falhar"
+        },
+        {
+          "value": "0",
+          "label": "conversas guardadas, nem em log nem em banco de dados"
+        },
+        {
+          "value": "18",
+          "label": "testes automatizados, rodando no CI antes de cada publicação"
+        }
+      ],
+      "highlights": [
+        "Responde em streaming e, depois de cada resposta, mostra botões que levam à parte certa do site",
+        "Monta o prompt no build a partir do resume.json, com regras contra assuntos fora do tema e contra pedidos para revelar ou mudar as instruções",
+        "Só aceita pedidos vindos do próprio site, com limite de 6 perguntas por minuto e 60 por dia por visitante; o IP fica só como hash, em memória",
+        "Se a IA não responder ou o limite estourar, usa respostas prontas montadas dos mesmos dados, em vez de mostrar erro"
+      ],
+      "architectureTitle": "Caminho de uma pergunta",
+      "architecture": [
+        {
+          "layer": "Navegador",
+          "items": [
+            "widget do site",
+            "streaming"
+          ]
+        },
+        {
+          "layer": "Borda",
+          "items": [
+            "Pages Function",
+            "origem, tamanho e limite"
+          ]
+        },
+        {
+          "layer": "Modelo",
+          "items": [
+            "Workers AI",
+            "Gemma 4 · GLM 4.7 Flash"
+          ]
+        },
+        {
+          "layer": "Dados",
+          "items": [
+            "resume.json",
+            "gerado no build"
+          ]
+        }
+      ],
+      "tags": [
+        "JavaScript",
+        "Node.js",
+        "Workers AI",
+        "Integração com LLMs"
+      ],
+      "status": "active",
+      "chat": {
+        "label": "Perguntar à Vega"
+      },
+      "gallery": {
+        "label": "Como a Vega trata seus dados",
+        "page": "privacidade/"
+      },
+      "link": {
+        "label": "Código no GitHub",
+        "url": "https://github.com/RyanLucasC/ryanlucas-portfolio/blob/main/functions/api/chat.js"
       }
     }
   ],
