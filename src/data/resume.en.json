@@ -179,7 +179,7 @@
     {
       "name": "This portfolio",
       "context": "Resume as Code",
-      "summary": "Bilingual site and PDF resume generated from a single data file per language. To update the portfolio I only edit that file: the build checks the content and generates the rest.",
+      "summary": "My portfolio treated as software: the bilingual site and the PDF resume come from a single data file per language, and the build validates, generates and publishes everything on its own. It includes Vega, an AI assistant that answers questions about the resume.",
       "metrics": [
         {
           "value": "100",
@@ -187,14 +187,14 @@
         },
         {
           "value": "2",
-          "label": "languages and a PDF resume built from the same data"
+          "label": "languages, with site and PDF built from the same data"
         }
       ],
       "highlights": [
-        "Blocks publishing if it finds a phone number, address, password, HTML or non-HTTPS link in the data",
-        "Generates the LaTeX-style PDF resume, with an always up-to-date preview on the site",
-        "Draws the ASCII clouds with code, with 3D volume and per-character color",
-        "All content works without JavaScript, under a strict CSP; scripts only add the hero animation and Vega"
+        "Blocks publishing if the data contains sensitive information, HTML or a non-HTTPS link",
+        "Generates the LaTeX-style PDF resume on every build, with a preview on the site",
+        "Vega runs on Cloudflare Workers AI with Gemma 4 (GLM 4.7 Flash as a fallback), streams answers from the resume data, accepts requests only from the site itself and stores no conversations",
+        "Draws the ASCII clouds with code and runs under a strict CSP: all content works even without JavaScript"
       ],
       "architectureTitle": "How the site is generated",
       "architecture": [
@@ -223,7 +223,8 @@
           "layer": "Output",
           "items": [
             "Static site",
-            "PDF"
+            "PDF",
+            "Vega (Workers AI)"
           ]
         }
       ],
@@ -231,74 +232,8 @@
         "Astro",
         "Tailwind CSS",
         "Node.js",
-        "React"
-      ],
-      "status": "active",
-      "link": {
-        "label": "Source on GitHub",
-        "url": "https://github.com/RyanLucasC/ryanlucas-portfolio"
-      }
-    },
-    {
-      "name": "Vega, AI assistant",
-      "context": "Cloudflare Workers AI · Pages Functions",
-      "summary": "An assistant that answers questions about my career, projects and studies right on the site, in Portuguese or English. It reads the same data as the resume, so it never goes out of date, and it is instructed to answer only from that data: anything missing becomes an invitation to contact me.",
-      "metrics": [
-        {
-          "value": "2",
-          "label": "models: Gemma 4 answers and GLM 4.7 Flash takes over if it fails"
-        },
-        {
-          "value": "0",
-          "label": "conversations stored, neither in logs nor in a database"
-        },
-        {
-          "value": "18",
-          "label": "automated tests, run in CI before every release"
-        }
-      ],
-      "highlights": [
-        "Streams its answers and, after each one, shows buttons that lead to the right part of the site",
-        "Builds the prompt at build time from resume.json, with rules against off-topic requests and against attempts to reveal or change its instructions",
-        "Accepts requests only from the site itself, limited to 6 questions a minute and 60 a day per visitor; the IP is kept only as a hash, in memory",
-        "If the AI does not answer or the limit is hit, it falls back to ready-made answers built from the same data instead of showing an error"
-      ],
-      "architectureTitle": "How a question travels",
-      "architecture": [
-        {
-          "layer": "Browser",
-          "items": [
-            "site widget",
-            "streaming"
-          ]
-        },
-        {
-          "layer": "Edge",
-          "items": [
-            "Pages Function",
-            "origin, size and rate limit"
-          ]
-        },
-        {
-          "layer": "Model",
-          "items": [
-            "Workers AI",
-            "Gemma 4 · GLM 4.7 Flash"
-          ]
-        },
-        {
-          "layer": "Data",
-          "items": [
-            "resume.json",
-            "generated at build"
-          ]
-        }
-      ],
-      "tags": [
-        "JavaScript",
-        "Node.js",
-        "Workers AI",
-        "LLM integration"
+        "React",
+        "Workers AI"
       ],
       "status": "active",
       "chat": {
@@ -309,8 +244,8 @@
         "page": "privacy/"
       },
       "link": {
-        "label": "Code on GitHub",
-        "url": "https://github.com/RyanLucasC/ryanlucas-portfolio/blob/main/functions/api/chat.js"
+        "label": "Source on GitHub",
+        "url": "https://github.com/RyanLucasC/ryanlucas-portfolio"
       }
     }
   ],
