@@ -38,7 +38,7 @@
       "Estudante do 2º ano de Engenharia de Software na Universidade Estadual de Maringá (UEM), com foco em Engenharia de Dados, cloud e IA.",
       "Na RR Transportes e Terraplanagem, criei o sistema de gestão (ERP) que a empresa usa hoje para controlar viagens, custos e pagamentos da frota.",
       "Na Main - Soluções em Software, faço estágio comercial e de projetos: prospecto clientes, negocio contratos, levanto requisitos e acompanho as entregas.",
-      "Na UEM, faço iniciação científica (PIBIC) em Teoria de Resposta ao Item e IA e co-organizo o Cloud Native Maringá, comunidade que vai levar eventos de cloud à universidade a partir de 2027."
+      "Na UEM, co-organizo o Cloud Native Maringá, comunidade que vai levar eventos de cloud à universidade a partir de 2027."
     ],
     "facts": [
       {
@@ -276,16 +276,6 @@
       ]
     },
     {
-      "role": "Iniciação Científica (PIBIC)",
-      "company": "Universidade Estadual de Maringá (UEM)",
-      "location": "Maringá, PR",
-      "period": "em andamento",
-      "area": "research",
-      "highlights": [
-        "Pesquisa com Teoria de Resposta ao Item (TRI), o modelo estatístico usado no ENEM, e Inteligência Artificial"
-      ]
-    },
-    {
       "role": "Auxiliar Administrativo",
       "company": "Transportadora Modesto LTDA",
       "location": "Comodoro, MT",
@@ -361,10 +351,6 @@
     },
     {
       "title": "Trazer eventos de cloud para a UEM, com o Cloud Native Maringá (encontros a partir de 2027)",
-      "status": "doing"
-    },
-    {
-      "title": "PIBIC em TRI e IA",
       "status": "doing"
     },
     {

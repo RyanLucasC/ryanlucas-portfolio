@@ -31,7 +31,8 @@ const byArea = (area: string) => experience.filter((job) => job.area === area).m
 // Todos os grupos usam a mesma tabela e as mesmas colunas, para as bordas se alinharem de cima a baixo.
 const experienceGroups = [
   { caption: t.experienceAreas.tech, rows: byArea('tech') },
-  { caption: t.researchCommunity, rows: [...byArea('research'), ...leadership.map(toRow)] },
+  // Sem pesquisa nos dados (o PIBIC volta quando o Ryan for chamado), o grupo é só de liderança e comunidade.
+  { caption: byArea('research').length > 0 ? t.researchCommunity : t.leadership, rows: [...byArea('research'), ...leadership.map(toRow)] },
   { caption: t.experienceAreas.before, rows: byArea('before') },
 ].filter((group) => group.rows.length > 0);
 const [firstLine, secondLine] = ['RYAN LUCAS', 'CARDOSO'];

@@ -38,7 +38,7 @@
       "Second-year Software Engineering student at the State University of Maringá (UEM), Brazil, focused on Data Engineering, cloud and AI.",
       "At RR Transportes e Terraplanagem, I built the management system (ERP) the company uses today to track its fleet trips, costs and payments.",
       "At Main - Soluções em Software, I am a sales and projects intern: I prospect clients, negotiate contracts, gather requirements and follow deliveries.",
-      "At UEM, I do undergraduate research (PIBIC) on Item Response Theory and AI and co-organize Cloud Native Maringá, a community bringing cloud events to the university starting in 2027."
+      "At UEM, I co-organize Cloud Native Maringá, a community bringing cloud events to the university starting in 2027."
     ],
     "facts": [
       {
@@ -276,16 +276,6 @@
       ]
     },
     {
-      "role": "Undergraduate Research (PIBIC)",
-      "company": "State University of Maringá (UEM)",
-      "location": "Maringá, Brazil",
-      "period": "ongoing",
-      "area": "research",
-      "highlights": [
-        "Research on Item Response Theory (IRT), the statistical model behind Brazil's ENEM exam, and AI"
-      ]
-    },
-    {
       "role": "Administrative Assistant",
       "company": "Transportadora Modesto LTDA",
       "location": "Comodoro, Brazil",
@@ -361,10 +351,6 @@
     },
     {
       "title": "Bring cloud events to UEM through Cloud Native Maringá (meetups starting in 2027)",
-      "status": "doing"
-    },
-    {
-      "title": "PIBIC research on IRT and AI",
       "status": "doing"
     },
     {
