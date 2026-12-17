@@ -20,6 +20,8 @@
   --text-display: min(15.4vw, 36svh);
 
   --ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
+  /* A mola do OrqSpace: passa um pouco do ponto e assenta, como uma peça física. */
+  --ease-spring: linear(0, 0.034 1.4%, 0.131 2.9%, 0.276 4.6%, 0.488 6.9%, 0.709 9.7%, 0.862 12.3%, 0.968 15.4%, 1.02 18.4%, 1.033 21.6%, 1.03 24.9%, 1.018 30.6%, 1.007 36.6%, 0.999 45.6%, 0.998 52.7%, 1);
 }
 
 @layer base {
@@ -157,6 +159,17 @@
   .contact-row:hover .contact-handle {
     transform: translateX(-0.35rem);
     color: var(--color-ink);
+  }
+
+  /* O R do menu: a mesma pedra da Vega e do favicon. */
+  .r-mark-facets {
+    transform-box: view-box;
+    transform-origin: 256px 258px;
+  }
+
+  /* Botões: afundam ao clicar e voltam com a mola (a transição fica no bloco de movimento). */
+  .press:active {
+    transform: scale(0.97);
   }
 
   /* Vega: a nuvem lapidada do Orq com visor e olhos. Humor em data-mood (idle, think, write, happy, sleep). */
@@ -490,8 +503,27 @@ body:has(#chat:not([hidden])) .hero-foot {
     animation: vega-bob 3.8s ease-in-out infinite;
   }
 
-  .vega-facets {
-    transition: transform 500ms var(--ease-out-strong);
+  .vega-facets,
+  .r-mark-facets {
+    transition: transform 600ms var(--ease-spring);
+  }
+
+  .brand:hover .r-mark-facets {
+    transform: rotate(-14deg) scale(1.05);
+  }
+
+  .press {
+    transition:
+      color 160ms ease,
+      background-color 160ms ease,
+      border-color 160ms ease,
+      opacity 160ms ease,
+      transform 500ms var(--ease-spring);
+  }
+
+  .press:active {
+    transition-duration: 160ms, 160ms, 160ms, 160ms, 90ms;
+    transition-timing-function: ease, ease, ease, ease, ease-out;
   }
 
   .vega-trigger:hover .vega-facets {

@@ -6,6 +6,7 @@ import DataTable from './DataTable.astro';
 import HeroPipeline from './HeroPipeline.astro';
 import KanbanBoard from './KanbanBoard.astro';
 import ProjectCard from './ProjectCard.astro';
+import RMark from './RMark.astro';
 import StatusBadge from './StatusBadge.astro';
 import TagList from './TagList.astro';
 import pt from '../data/resume.json';
@@ -64,7 +65,7 @@ const nav = [
   <header class="frame relative isolate flex flex-col overflow-x-clip pt-5 pb-6 lg:min-h-svh">
     <HeroPipeline />
     <nav class="hero-nav flex items-baseline justify-between gap-4 text-small" aria-label={t.navLabel}>
-      <span class="shrink-0 font-medium whitespace-nowrap">Ryan Lucas</span>
+      <span class="brand shrink-0 font-medium whitespace-nowrap"><RMark class="inline-block h-[1.2em] w-[1em] align-[-0.24em] sm:mr-2" /><span class="max-sm:sr-only">Ryan Lucas</span></span>
       <ul class="flex gap-3.5 sm:gap-6">
         {nav.map((item) => <li class:list={[item.wide && 'hidden sm:block']}><a class="nav-link" href={item.href}>{item.label}</a></li>)}
         {/* Atalhos para recrutador: só em telas largas, para não apertar a navegação no celular. */}
@@ -95,7 +96,7 @@ const nav = [
       <a
         href={pdfHref}
         download
-        class="bg-accent px-6 py-4 text-center font-medium whitespace-nowrap text-canvas hover:bg-ink active:translate-y-px md:ml-auto"
+        class="bg-accent px-6 py-4 text-center font-medium whitespace-nowrap text-canvas hover:bg-ink press md:ml-auto"
       >
         {t.download} (PDF, {pdfSize})
       </a>
@@ -298,7 +299,7 @@ const nav = [
         <a
           href={pdfHref}
           download
-          class="rise mt-8 inline-block bg-accent px-6 py-4 font-medium text-canvas hover:bg-ink active:translate-y-px"
+          class="rise mt-8 inline-block bg-accent px-6 py-4 font-medium text-canvas hover:bg-ink press"
         >
           {t.download} (PDF, {pdfSize})
         </a>

@@ -25,7 +25,10 @@ const home = UI[lang as 'pt' | 'en'].path;
           {project.metrics.map((metric: { value: string; label: string }) => (
             <div class="flex flex-col-reverse justify-end gap-2">
               <dt class="max-w-[24ch] text-small text-body">{metric.label}</dt>
-              <dd class="text-[clamp(2.25rem,3.4vw,3.25rem)] leading-none font-medium tracking-[-0.03em] text-ink tabular-nums">{metric.value}</dd>
+              <dd class="text-[clamp(2.25rem,3.4vw,3.25rem)] leading-none font-medium tracking-[-0.03em] text-ink tabular-nums">
+                <span class="sr-only">{metric.value}</span>
+                <span aria-hidden="true" data-count>{metric.value}</span>
+              </dd>
             </div>
           ))}
         </dl>
@@ -57,7 +60,7 @@ const home = UI[lang as 'pt' | 'en'].path;
           type="button"
           data-open-chat
           hidden
-          class="self-start bg-accent px-5 py-3 font-medium text-canvas hover:bg-ink active:translate-y-px"
+          class="press self-start bg-accent px-5 py-3 font-medium text-canvas hover:bg-ink"
         >
           {project.chat.label}
         </button>
@@ -81,3 +84,59 @@ const home = UI[lang as 'pt' | 'en'].path;
     }
   </div>
 </article>
+
+<script>
+  // Os números do projeto contam até o valor quando o cartão aparece, como no OrqSpace:
+  // sobem rápido e assentam devagar. O leitor de tela lê só o valor final (span sr-only);
+  // sem script, com "reduzir movimento" ou na impressão, o número aparece parado.
+  const counters = [...document.querySelectorAll<HTMLElement>('[data-count]')];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NUM = /^(\D*?)(\d+)(?:([.,])(\d+))?(.*)$/s;
+
+  if (!still && 'IntersectionObserver' in window) {
+    const plans = new Map<HTMLElement, { text: string; render: (k: number) => string }>();
+    counters.forEach((el) => {
+      const text = el.textContent?.trim() ?? '';
+      const m = text.match(NUM);
+      if (!m) return;
+      const [, before, int, sep = '', frac = '', after] = m;
+      const target = Number(`${int}.${frac || 0}`);
+      if (!target) return;
+      const render = (k: number) => {
+        const n = (target * k).toFixed(frac.length);
+        return before + (sep ? n.replace('.', sep) : n) + after;
+      };
+      plans.set(el, { text, render });
+      el.textContent = render(0);
+    });
+
+    const finish = () => plans.forEach(({ text }, el) => (el.textContent = text));
+    window.addEventListener('beforeprint', finish);
+
+    const run = (el: HTMLElement, delay: number) => {
+      const plan = plans.get(el);
+      if (!plan) return;
+      const ms = 1100;
+      let t0 = 0;
+      const step = (now: number) => {
+        t0 ||= now + delay;
+        const t = Math.max(0, Math.min(1, (now - t0) / ms));
+        el.textContent = t < 1 ? plan.render(1 - 2 ** (-10 * t)) : plan.text;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          entry.target.querySelectorAll<HTMLElement>('[data-count]').forEach((el, i) => run(el, i * 90));
+        });
+      },
+      { threshold: 0.5 },
+    );
+    new Set([...plans.keys()].map((el) => el.closest('dl'))).forEach((dl) => dl && io.observe(dl));
+  }
+</script>

@@ -1,0 +1,21 @@
+---
+// O R do favicon, pequeno, para o menu: recortado da mesma pedra do Orq e da Vega.
+// Ao passar o mouse na marca, a lapidação gira dentro da letra (como o logo do OrqSpace).
+import { GEM_FACETS } from '../lib/gem.mjs';
+
+const { class: className } = Astro.props as { class?: string };
+---
+
+<svg class:list={['r-mark', className]} viewBox="124 98 264 316" aria-hidden="true">
+  <mask id="r-mark-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <path fill="white" d="M130,104H216V408H130Z" />
+    <path fill="white" d="M200,104H276A94,94 0 0 1 276,292H200Z" />
+    <path fill="white" d="M234.2,280H320.2L382,408H296Z" />
+    <path fill="black" d="M216,170H276A28,28 0 0 1 276,226H216Z" />
+  </mask>
+  <g mask="url(#r-mark-shape)">
+    <g class="r-mark-facets">
+      {GEM_FACETS.map(([d, fill]) => <path d={d} fill={fill} stroke={fill} stroke-width="1.33" stroke-linejoin="round" />)}
+    </g>
+  </g>
+</svg>
