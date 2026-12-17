@@ -1,0 +1,65 @@
+---
+// Vega: a nuvem lapidada na mesma pedra do Orq (OrqSpace), com um visor e dois olhos.
+// O humor vem de data-mood no <svg> (idle, think, write, happy, sleep); Chat.astro troca o humor,
+// faz piscar e faz os olhos seguirem o mouse. As animações ficam em global.css.
+const { id, class: className } = Astro.props as { id: string; class?: string };
+
+// As 22 facetas do "O" do Orq, ampliadas para cobrir a nuvem: mesmas cores, mesma luz.
+const FACETS: [string, string][] = [
+  ['M212.6 28.7L409.4 84.1L293.1 120.1Z', '#ab7df8'],
+  ['M212.6 28.7L293.1 120.1L168.1 142.1Z', '#c9adff'],
+  ['M293.1 120.1L168.1 142.1L219.3 218.4Z', '#e4d6ff'],
+  ['M409.4 84.1L488.9 272.6L388.1 204Z', '#6345d6'],
+  ['M409.4 84.1L388.1 204L293.1 120.1Z', '#8562ec'],
+  ['M388.1 204L293.1 120.1L219.3 218.4Z', '#4630a6'],
+  ['M488.9 272.6L391.1 452.3L381.8 330.7Z', '#4630a6'],
+  ['M488.9 272.6L381.8 330.7L388.1 204Z', '#4630a6'],
+  ['M381.8 330.7L388.1 204L219.3 218.4Z', '#4630a6'],
+  ['M391.1 452.3L189.6 487.8L278.9 404.8Z', '#4630a6'],
+  ['M391.1 452.3L278.9 404.8L381.8 330.7Z', '#4630a6'],
+  ['M278.9 404.8L381.8 330.7L219.3 218.4Z', '#6345d6'],
+  ['M189.6 487.8L36.2 352.4L156.8 370.5Z', '#8562ec'],
+  ['M189.6 487.8L156.8 370.5L278.9 404.8Z', '#6345d6'],
+  ['M156.8 370.5L278.9 404.8L219.3 218.4Z', '#ab7df8'],
+  ['M36.2 352.4L46.4 148.1L107.5 253.6Z', '#c9adff'],
+  ['M36.2 352.4L107.5 253.6L156.8 370.5Z', '#ab7df8'],
+  ['M107.5 253.6L156.8 370.5L219.3 218.4Z', '#e4d6ff'],
+  ['M46.4 148.1L212.6 28.7L168.1 142.1Z', '#c9adff'],
+  ['M46.4 148.1L168.1 142.1L107.5 253.6Z', '#c9adff'],
+  ['M168.1 142.1L107.5 253.6L219.3 218.4Z', '#e4d6ff'],
+  ['M168.1 142.1L293.1 120.1L219.3 218.4Z', '#c9adff'],
+];
+const EYES = [226, 286];
+const mask = `vega-cloud-${id}`;
+---
+
+<svg class:list={['vega-pet', className]} data-mood="idle" viewBox="92 124 328 268" aria-hidden="true">
+  <mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <circle fill="white" cx="171" cy="290" r="68" />
+    <circle fill="white" cx="255" cy="232" r="94" />
+    <circle fill="white" cx="339" cy="278" r="70" />
+    <rect fill="white" x="103" y="278" width="292" height="100" rx="50" />
+  </mask>
+  <g class="vega-body">
+    <g mask={`url(#${mask})`}>
+      <g class="vega-facets">
+        {FACETS.map(([d, fill]) => <path d={d} fill={fill} stroke={fill} stroke-width="1.33" stroke-linejoin="round" />)}
+      </g>
+    </g>
+    <rect class="vega-visor" x="188" y="252" width="136" height="76" rx="38" />
+    <g class="vega-eyes">
+      {
+        EYES.map((x) => (
+          <g transform={`translate(${x} 290)`}>
+            <rect class="vega-pupil" x="-11" y="-20" width="22" height="40" rx="11" />
+            <path class="vega-arc" d="M-15 7Q0-12 15 7" fill="none" stroke-width="9" />
+          </g>
+        ))
+      }
+    </g>
+    <g class="vega-prompt">
+      <path d="M214 273L234 290L214 307" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+      <rect class="vega-cursor" x="248" y="298" width="46" height="12" rx="6" />
+    </g>
+  </g>
+</svg>

@@ -4,6 +4,7 @@ import pt from '../data/resume.json';
 import en from '../data/resume.en.json';
 import { chatContent } from '../lib/chat-topics.mjs';
 import { UI } from '../lib/i18n.mjs';
+import VegaPet from './VegaPet.astro';
 
 const { lang, pdfHref } = Astro.props as { lang: 'pt' | 'en'; pdfHref: string };
 const t = UI[lang];
@@ -20,17 +21,9 @@ const chip =
     data-chat-toggle
     aria-expanded="false"
     aria-controls="chat-panel"
-    class="vega-trigger group fixed right-4 bottom-4 z-20 flex items-center gap-2.5 rounded-full border border-edge bg-surface py-2 pr-4 pl-2 text-small font-medium text-ink shadow-xl hover:border-accent active:translate-y-px md:right-6 md:bottom-6"
+    class="vega-trigger group fixed right-4 bottom-4 z-20 flex items-center gap-2.5 rounded-full border border-edge bg-surface py-2 pr-4 pl-3 text-small font-medium text-ink shadow-xl hover:border-accent active:translate-y-px md:right-6 md:bottom-6"
   >
-    <span aria-hidden="true" class="grid size-8 shrink-0 place-items-center rounded-full border border-edge bg-canvas text-accent group-hover:border-accent">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" class="vega-mark">
-        <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2.2 3.2" class="vega-ring" />
-        <circle cx="6.2" cy="6.8" r="0.9" fill="#e6edf3" opacity="0.7" />
-        <circle cx="18.2" cy="7.5" r="0.75" fill="currentColor" opacity="0.85" />
-        <circle cx="17.2" cy="17.6" r="0.85" fill="#e6edf3" opacity="0.65" />
-        <path d="M12 4.2L13.7 10.3L19.8 12L13.7 13.7L12 19.8L10.3 13.7L4.2 12L10.3 10.3Z" fill="currentColor" class="vega-star" />
-      </svg>
-    </span>
+    <VegaPet id="trigger" class="h-8 w-[2.45rem] shrink-0" />
     <span>{c.open}</span>
     <span aria-hidden="true" class="size-2 rounded-full bg-online"></span>
   </button>
@@ -42,15 +35,7 @@ const chip =
     class="chat-panel fixed right-4 bottom-20 z-20 flex h-[min(39rem,calc(100svh-7rem))] w-[min(25rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-edge bg-canvas shadow-2xl md:right-6 md:bottom-24"
   >
     <header class="flex items-center gap-3 border-b border-edge/80 px-4 py-3.5">
-      <span aria-hidden="true" class="grid size-11 shrink-0 place-items-center rounded-full border border-edge bg-surface text-accent">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" class="vega-mark">
-          <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1" stroke-dasharray="2.2 3.2" class="vega-ring" />
-          <circle cx="6.2" cy="6.8" r="0.9" fill="#e6edf3" opacity="0.7" />
-          <circle cx="18.2" cy="7.5" r="0.75" fill="currentColor" opacity="0.85" />
-          <circle cx="17.2" cy="17.6" r="0.85" fill="#e6edf3" opacity="0.65" />
-          <path d="M12 4.2L13.7 10.3L19.8 12L13.7 13.7L12 19.8L10.3 13.7L4.2 12L10.3 10.3Z" fill="currentColor" class="vega-star" />
-        </svg>
-      </span>
+      <VegaPet id="header" class="h-11 w-[3.35rem] shrink-0" />
       <div class="min-w-0 flex-1">
         <h2 id="chat-title" class="text-[1.125rem]! leading-tight! font-semibold tracking-tight! text-ink">{c.title}</h2>
         <p class="mt-0.5 flex items-center gap-1.5 text-[0.8125rem] text-muted">
@@ -147,17 +132,81 @@ const chip =
     const history: Message[] = [];
     let busy = false;
 
+    // Humor da Vega (a nuvem do botão e do cabeçalho), como o Orq do OrqSpace:
+    // segue o estado da conversa; "feliz" é passageiro e não passa na frente de uma resposta em andamento.
+    const pets = root.querySelectorAll<SVGSVGElement>('svg.vega-pet');
+    const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const MOODS = { online: 'idle', thinking: 'think', writing: 'write', offline: 'sleep' } as const;
+    let flash = '';
+    let flashTimer = 0;
+    const paintMood = () => {
+      const base = MOODS[root.dataset.state as keyof typeof MOODS] ?? 'idle';
+      const mood = busy ? base : flash || base;
+      pets.forEach((pet) => pet.setAttribute('data-mood', mood));
+    };
+    const flashMood = (mood: string, ms = 1600) => {
+      clearTimeout(flashTimer);
+      flash = mood;
+      paintMood();
+      flashTimer = window.setTimeout(() => {
+        flash = '';
+        paintMood();
+      }, ms);
+    };
+
+    // Pisca em intervalos irregulares, como um ser vivo.
+    const blink = () => {
+      window.setTimeout(
+        () => {
+          if (!reduceMotion() && !document.hidden) {
+            pets.forEach((pet) => {
+              if (['sleep', 'happy', 'write'].includes(pet.dataset.mood ?? '')) return;
+              pet.classList.add('blink');
+              window.setTimeout(() => pet.classList.remove('blink'), 150);
+            });
+          }
+          blink();
+        },
+        2600 + Math.random() * 4200,
+      );
+    };
+
+    // Os olhos acompanham o ponteiro (só com mouse).
+    let raf = 0;
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType !== 'mouse' || raf || reduceMotion()) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          pets.forEach((pet) => {
+            const box = pet.getBoundingClientRect();
+            if (!box.width) return;
+            const dx = event.clientX - (box.left + box.width / 2);
+            const dy = event.clientY - (box.top + box.height / 2);
+            const d = Math.hypot(dx, dy) || 1;
+            const k = Math.min(1, d / 320);
+            pet.style.setProperty('--lx', `${((dx / d) * 12 * k).toFixed(1)}px`);
+            pet.style.setProperty('--ly', `${((dy / d) * 9 * k).toFixed(1)}px`);
+          });
+        });
+      },
+      { passive: true },
+    );
+
     const setStatus = (state: keyof Texts['status']) => {
       root.dataset.state = state;
       statusText.textContent = texts.status[state];
       const tone = state === 'online' ? 'bg-online' : state === 'offline' ? 'bg-muted' : 'bg-accent chat-pulse';
       dot.className = `size-2 rounded-full ${tone}`;
+      paintMood();
     };
 
     // moveFocus = false ao seguir um link: devolver o foco ao botão interromperia a rolagem até a seção.
     const setOpen = (open: boolean, moveFocus = true) => {
       panel.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
+      if (open) flashMood('happy', 900);
       if (!moveFocus) return;
       if (open) input.focus();
       else toggle.focus();
@@ -289,7 +338,8 @@ const chip =
       answer.removeAttribute('aria-busy');
 
       const final = cleanAnswer(raw);
-      if (result === 'ok' && final) {
+      const answered = result === 'ok' && Boolean(final);
+      if (answered) {
         answer.textContent = final;
         history.push({ role: 'assistant', content: final });
         setStatus('online');
@@ -305,6 +355,8 @@ const chip =
       }
       busy = false;
       send.disabled = false;
+      if (answered) flashMood('happy');
+      else paintMood();
       if (!panel.hidden) input.focus();
     };
 
@@ -329,5 +381,7 @@ const chip =
     });
 
     root.hidden = false;
+    paintMood();
+    blink();
   }
 </script>
