@@ -17,7 +17,7 @@
   --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
   --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
   --text-head: clamp(2.25rem, 6vw, 5.5rem);
-  --text-display: min(15.4vw, 36svh);
+  --text-display: min(15.4vw, 26svh); /* a altura também limita: em notebook, o topo inteiro cabe na primeira tela */
 
   --ease-out-strong: cubic-bezier(0.16, 1, 0.3, 1);
   /* A mola do OrqSpace: passa um pouco do ponto e assenta, como uma peça física. */
