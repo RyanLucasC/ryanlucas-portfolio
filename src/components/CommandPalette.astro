@@ -1,0 +1,251 @@
+---
+// Paleta de comando (Ctrl+K ou /), como a do OrqSpace: ir para uma seção, abrir um projeto,
+// baixar o currículo, copiar o e-mail ou mandar a pergunta direto para a Vega.
+// Sem script a paleta não abre, e tudo o que ela oferece continua no menu e na página.
+import { UI } from '../lib/i18n.mjs';
+
+type Link = { label: string; handle: string; url: string };
+type Project = { name: string; context: string; shots?: { name: string }; gallery?: { label: string; page: string }; link?: { label: string; url: string } };
+const { lang, pdfHref, projects, email, links } = Astro.props as {
+  lang: 'pt' | 'en';
+  pdfHref: string;
+  projects: Project[];
+  email: string;
+  links: Link[];
+};
+const t = UI[lang];
+const p = t.palette;
+
+type Item = { label: string; meta?: string; href?: string; external?: boolean; download?: boolean; action?: string; keywords?: string };
+const groups: { title: string; items: Item[] }[] = [
+  {
+    title: p.sections,
+    items: [
+      { label: t.about, href: '#sobre' },
+      { label: t.projects, href: '#projetos' },
+      { label: t.nav.experience, href: '#experiencia', keywords: `${t.education} ${t.languages}` },
+      { label: t.stack, href: '#stack', keywords: 'stack tecnologias technologies' },
+      { label: t.nextSteps, href: '#roadmap', keywords: 'roadmap aws certificações certifications' },
+      { label: t.resume, href: '#curriculo', keywords: 'pdf cv' },
+      { label: t.nav.contact, href: '#contato' },
+    ],
+  },
+  {
+    title: p.projects,
+    items: projects.flatMap((project) => [
+      { label: project.name, meta: project.context, href: project.shots ? `#projeto-${project.shots.name}` : '#projetos' },
+      ...(project.gallery ? [{ label: `${project.name}: ${project.gallery.label}`, href: t.path + project.gallery.page }] : []),
+      ...(project.link ? [{ label: `${project.name}: ${project.link.label}`, href: project.link.url, external: true }] : []),
+    ]),
+  },
+  {
+    title: p.actions,
+    items: [
+      { label: t.download, meta: 'PDF', href: pdfHref, download: true, keywords: 'cv resume curriculo' },
+      { label: p.ask, action: 'vega', keywords: 'vega chat ia ai assistente assistant' },
+      { label: p.copyEmail, meta: email, action: 'copy', keywords: 'email e-mail contato contact' },
+      ...links.map((link) => ({ label: link.label, meta: link.handle, href: link.url, external: true })),
+      { label: t.switch.aria, href: t.switch.href, keywords: 'english português idioma language' },
+    ],
+  },
+];
+let n = 0;
+const optionClass =
+  'flex cursor-pointer items-baseline justify-between gap-4 px-4 py-2.5 text-ink aria-selected:bg-canvas aria-selected:text-accent';
+---
+
+<dialog id="palette" data-copied={p.copied} class="palette m-auto mt-[12vh] w-[min(38rem,calc(100vw-2rem))] bg-surface p-0 text-ink" aria-label={p.label}>
+  <div class="flex max-h-[min(34rem,76svh)] flex-col">
+    <input
+      id="palette-input"
+      type="text"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="palette-list"
+      aria-autocomplete="list"
+      aria-label={p.label}
+      autocomplete="off"
+      spellcheck="false"
+      placeholder={p.placeholder}
+      class="w-full bg-transparent px-5 py-4 text-lead text-ink placeholder:text-muted focus:outline-none"
+    />
+    <ul id="palette-list" role="listbox" aria-label={p.label} class="min-h-0 flex-1 overflow-y-auto bg-surface pb-2">
+      {
+        groups.map((group, g) => (
+          <li role="presentation" data-group>
+            <p id={`palette-group-${g}`} class="px-4 pt-4 pb-1.5 text-small text-muted">
+              {group.title}
+            </p>
+            <ul role="group" aria-labelledby={`palette-group-${g}`}>
+              {group.items.map((item) => (
+                <li
+                  role="option"
+                  id={`palette-opt-${n++}`}
+                  aria-selected="false"
+                  class={optionClass}
+                  data-href={item.href}
+                  data-external={item.external ? '' : undefined}
+                  data-download={item.download ? '' : undefined}
+                  data-action={item.action}
+                  data-keywords={item.keywords}
+                  hidden={item.action === 'vega'}
+                >
+                  <span data-label>{item.label}</span>
+                  {item.meta && <span class="truncate text-small text-muted">{item.meta}</span>}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+      <li role="option" id="palette-opt-ask" aria-selected="false" class={optionClass} data-action="ask" data-template={p.askAbout('%s')} hidden>
+        <span data-label></span>
+      </li>
+    </ul>
+    <p data-palette-empty hidden class="px-5 pb-5 text-body">{p.empty}</p>
+    <p class="bg-canvas px-5 py-2.5 text-small text-muted">{p.hint}</p>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('palette') as HTMLDialogElement | null;
+  const input = document.getElementById('palette-input') as HTMLInputElement | null;
+
+  if (dialog && input && typeof dialog.showModal === 'function') {
+    const list = dialog.querySelector<HTMLElement>('[role="listbox"]')!;
+    const empty = dialog.querySelector<HTMLElement>('[data-palette-empty]')!;
+    const options = [...list.querySelectorAll<HTMLElement>('[role="option"]')];
+    const ask = document.getElementById('palette-opt-ask')!;
+    const chat = document.getElementById('chat');
+    const vegaReady = () => Boolean(chat && !chat.hidden);
+    const norm = (text: string) =>
+      text
+        .normalize('NFD')
+        .replace(/\p{Diacritic}/gu, '')
+        .toLowerCase();
+    let active = -1;
+
+    const shown = () => options.filter((option) => !option.hidden);
+    const setActive = (index: number) => {
+      const visible = shown();
+      options.forEach((option) => option.setAttribute('aria-selected', 'false'));
+      active = visible.length ? (index + visible.length) % visible.length : -1;
+      const current = visible[active];
+      if (current) {
+        current.setAttribute('aria-selected', 'true');
+        input.setAttribute('aria-activedescendant', current.id);
+        current.scrollIntoView({ block: 'nearest' });
+      } else input.removeAttribute('aria-activedescendant');
+    };
+
+    const filter = () => {
+      const query = input.value.trim();
+      const q = norm(query);
+      options.forEach((option) => {
+        if (option === ask) return;
+        const needsVega = option.dataset.action === 'vega' && !vegaReady();
+        const text = norm(`${option.textContent} ${option.dataset.keywords ?? ''}`);
+        option.hidden = needsVega || (q !== '' && !text.includes(q));
+      });
+      list.querySelectorAll<HTMLElement>('[data-group]').forEach((group) => {
+        group.hidden = !group.querySelector('[role="option"]:not([hidden])');
+      });
+      // Qualquer texto digitado pode virar pergunta para a Vega, quando ela está no ar.
+      ask.hidden = !(query && vegaReady());
+      ask.querySelector('[data-label]')!.textContent = (ask.dataset.template ?? '%s').replace('%s', query);
+      empty.hidden = shown().length > 0;
+      setActive(0);
+    };
+
+    const open = () => {
+      if (dialog.open) return;
+      input.value = '';
+      filter();
+      dialog.showModal();
+      input.focus();
+    };
+
+    const openChat = (question?: string) => {
+      const panel = document.getElementById('chat-panel');
+      if (panel?.hidden) document.querySelector<HTMLButtonElement>('.vega-trigger')?.click();
+      if (!question) return;
+      const field = document.getElementById('chat-input') as HTMLInputElement | null;
+      const form = document.querySelector<HTMLFormElement>('[data-chat-form]');
+      if (field && form) {
+        field.value = question;
+        form.requestSubmit();
+      }
+    };
+
+    const run = (option: HTMLElement | undefined) => {
+      if (!option) return;
+      const { action, href } = option.dataset;
+      if (action === 'copy') {
+        const label = option.querySelector('[data-label]')!;
+        const meta = option.querySelector('.truncate')?.textContent ?? '';
+        navigator.clipboard?.writeText(meta).then(
+          () => {
+            const before = label.textContent;
+            label.textContent = dialog.dataset.copied ?? '';
+            window.setTimeout(() => {
+              label.textContent = before;
+              dialog.close();
+            }, 700);
+          },
+          () => (window.location.href = `mailto:${meta}`),
+        );
+        return;
+      }
+      dialog.close();
+      if (action === 'vega') return openChat();
+      if (action === 'ask') return openChat(input.value.trim());
+      if (!href) return;
+      const link = document.createElement('a');
+      link.href = href;
+      if ('external' in option.dataset) {
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      if ('download' in option.dataset) link.download = '';
+      // Depois que o diálogo fecha e devolve o foco; antes disso, a rolagem até a seção é cancelada.
+      window.setTimeout(() => link.click(), 0);
+    };
+
+    input.addEventListener('input', filter);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        setActive(active + (event.key === 'ArrowDown' ? 1 : -1));
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        run(shown()[active]);
+      }
+    });
+    list.addEventListener('click', (event) => run((event.target as Element).closest<HTMLElement>('[role="option"]') ?? undefined));
+    list.addEventListener('pointermove', (event) => {
+      const option = (event.target as Element).closest<HTMLElement>('[role="option"]');
+      const index = shown().indexOf(option as HTMLElement);
+      if (index >= 0 && index !== active) setActive(index);
+    });
+    // Clique fora da caixa (no fundo escurecido) fecha.
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      const typing = (event.target as HTMLElement).closest?.('input, textarea, [contenteditable="true"]');
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (dialog.open) dialog.close();
+        else open();
+      } else if (event.key === '/' && !typing && !dialog.open) {
+        event.preventDefault();
+        open();
+      }
+    });
+    document.querySelectorAll('[data-palette-open]').forEach((button) => button.addEventListener('click', open));
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+      document.querySelectorAll('[data-palette-kbd]').forEach((kbd) => (kbd.textContent = '⌘ K'));
+    }
+  }
+</script>

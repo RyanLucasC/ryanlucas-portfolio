@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import AsciiSky from './AsciiSky.astro';
 import Chat from './Chat.astro';
+import CommandPalette from './CommandPalette.astro';
 import DataTable from './DataTable.astro';
 import HeroPipeline from './HeroPipeline.astro';
-import KanbanBoard from './KanbanBoard.astro';
 import ProjectCard from './ProjectCard.astro';
 import RMark from './RMark.astro';
 import StatusBadge from './StatusBadge.astro';
@@ -45,14 +45,19 @@ const contactRows = [
   { label: t.email, handle: contact.email, url: `mailto:${contact.email}`, external: false },
   ...contact.links.map((link) => ({ ...link, external: true })),
 ];
-// O que está na fila fica recolhido: em destaque, só o que já foi feito ou está em andamento.
-const isQueued = (item: { status: string }) => item.status === 'queued';
-const later = {
-  goals: goals.filter(isQueued),
-  roadmap: roadmap.filter(isQueued),
-  certifications: certifications.filter(isQueued),
-};
-const laterCount = later.goals.length + later.roadmap.length + later.certifications.length;
+// Próximos passos: o que está em andamento e o que vem depois, sem repetir item entre objetivos e certificações.
+type Step = { title: string; detail?: string };
+const unique = (items: Step[]) => items.filter((item, i) => items.findIndex((other) => other.title === item.title) === i);
+const stepsWith = (status: string): Step[] =>
+  unique([
+    ...goals.filter((g) => g.status === status).map((g) => ({ title: g.title })),
+    ...certifications.filter((c) => c.status === status).map((c) => ({ title: c.name })),
+  ]);
+const studying = roadmap.filter((row) => row.status === 'doing').map((row) => ({ title: `${t.studyNow}: ${row.topic}`, detail: row.courses.join(' · ') }));
+const steps = [
+  { title: t.now, items: [...stepsWith('doing'), ...studying] },
+  { title: t.next, items: stepsWith('queued') },
+].filter((column) => column.items.length > 0);
 const nav = [
   { label: t.nav.projects, href: '#projetos' },
   { label: t.nav.experience, href: '#experiencia' },
@@ -78,6 +83,11 @@ const nav = [
               </li>
             ))
         }
+        <li class="hidden lg:block">
+          <button type="button" data-palette-open class="nav-link" aria-keyshortcuts="Control+K Meta+K">
+            {t.palette.open} <kbd class="palette-kbd" data-palette-kbd>Ctrl K</kbd>
+          </button>
+        </li>
         <li><a class="nav-link" href={t.switch.href} hreflang={t.switch.lang} lang={t.switch.lang} aria-label={t.switch.aria}>{t.switch.label}</a></li>
       </ul>
     </nav>
@@ -134,9 +144,9 @@ const nav = [
 
     <section id="projetos" class="frame section" aria-labelledby="projetos-titulo">
       <h2 id="projetos-titulo" class="rise mb-10">{t.projects}</h2>
-      <div class="grid gap-12 lg:grid-cols-2 lg:gap-3">
-        {/* Com número ímpar de projetos, o último ocupa a linha inteira. */}
-        {projects.map((project, i) => <ProjectCard project={project} lang={lang} wide={projects.length % 2 === 1 && i === projects.length - 1} />)}
+      <div class="grid gap-3">
+        {/* Um projeto por linha, cada um com as telas reais em destaque. */}
+        {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
       </div>
     </section>
 
@@ -197,9 +207,9 @@ const nav = [
       </div>
     </section>
 
-    <section id="stack" class="section frame bg-surface pt-[clamp(3.5rem,7vw,6rem)]! pb-0!" aria-labelledby="stack-titulo">
+    <section id="stack" class="section frame bg-surface" aria-labelledby="stack-titulo">
       <div class="grid gap-8 lg:grid-cols-[1fr_2fr]">
-        <h2 id="stack-titulo" class="rise">Tech Stack</h2>
+        <h2 id="stack-titulo" class="rise">{t.stack}</h2>
         <div class="rise">
           <DataTable headers={t.stackHeaders}>
             {
@@ -215,81 +225,52 @@ const nav = [
       </div>
     </section>
 
-    <section id="objetivos" class="section frame bg-surface" aria-labelledby="objetivos-titulo">
-      <h2 id="objetivos-titulo" class="rise mb-10">{t.goals}</h2>
-      <KanbanBoard items={goals} lang={lang} statuses={['done', 'doing']} />
-    </section>
-
     <section id="roadmap" class="frame section" aria-labelledby="roadmap-titulo">
-      <h2 id="roadmap-titulo" class="rise mb-10">Roadmap</h2>
-      <div class="grid gap-12 lg:grid-cols-[2fr_1fr]">
+      <div class="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div class="rise">
-          <DataTable caption={t.studyPath} headers={t.studyHeaders}>
-            {
-              roadmap.filter((row) => !isQueued(row)).map((row) => (
-                <tr>
-                  <th scope="row" class="whitespace-nowrap">{row.phase}</th>
-                  <td class="text-ink!">{row.topic}</td>
-                  <td>{row.courses.join(' · ')}</td>
-                  <td class="cell-end"><StatusBadge status={row.status} lang={lang} /></td>
-                </tr>
-              ))
-            }
-          </DataTable>
+          <h2 id="roadmap-titulo">{t.nextSteps}</h2>
+          <p class="mt-6 max-w-[34ch] text-lead leading-snug">{t.nextStepsIntro}</p>
         </div>
-        <div class="rise">
-          <DataTable caption={t.certifications} headers={t.certificationHeaders}>
-            {
-              certifications.filter((row) => !isQueued(row)).map((row) => (
-                <tr>
-                  <th scope="row">{row.name}</th>
-                  <td class="cell-end"><StatusBadge status={row.status} lang={lang} /></td>
-                </tr>
-              ))
-            }
-          </DataTable>
+        <div class="grid gap-10 md:grid-cols-2 md:gap-3">
+          {
+            steps.map((column) => (
+              <div class="rise">
+                <h3 class="mb-4 text-lead leading-none font-medium tracking-tight">{column.title}</h3>
+                <ul class="space-y-1">
+                  {column.items.map((item) => (
+                    <li class="bg-surface px-5 py-4">
+                      <span class="block text-ink">{item.title}</span>
+                      {item.detail && <span class="mt-1 block text-small text-body">{item.detail}</span>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
         </div>
       </div>
-      {
-        laterCount > 0 && (
-          <details class="group rise mt-12 bg-surface">
-            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 px-5 py-4 hover:text-accent md:px-7 md:py-5 [&::-webkit-details-marker]:hidden">
-              <span class="text-lead leading-none font-medium tracking-tight">{t.queued}</span>
-              <span class="flex items-baseline gap-4 text-small text-muted">
-                {t.queuedCount(laterCount)}
-                <span aria-hidden="true" class="text-lead leading-none text-ink transition-transform group-open:rotate-45">+</span>
-              </span>
-            </summary>
-            <div class="grid gap-8 px-5 pt-2 pb-6 text-small md:px-7 md:pb-8 lg:grid-cols-[2fr_1fr_1fr]">
-              {later.roadmap.length > 0 && (
-                <div>
-                  <h3 class="mb-3 text-muted">{t.studyPath}</h3>
-                  <ul class="space-y-2">
-                    {later.roadmap.map((row) => (
-                      <li>
-                        <span class="text-ink">{row.phase} · {row.topic}</span>
-                        <span class="block text-body">{row.courses.join(' · ')}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {later.certifications.length > 0 && (
-                <div>
-                  <h3 class="mb-3 text-muted">{t.certifications}</h3>
-                  <ul class="space-y-2 text-ink">{later.certifications.map((row) => <li>{row.name}</li>)}</ul>
-                </div>
-              )}
-              {later.goals.length > 0 && (
-                <div>
-                  <h3 class="mb-3 text-muted">{t.goals}</h3>
-                  <ul class="space-y-2 text-ink">{later.goals.map((row) => <li>{row.title}</li>)}</ul>
-                </div>
-              )}
-            </div>
-          </details>
-        )
-      }
+      <details class="group rise mt-12 bg-surface">
+        <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 px-5 py-4 hover:text-accent md:px-7 md:py-5 [&::-webkit-details-marker]:hidden">
+          <span class="text-lead leading-none font-medium tracking-tight">{t.studyPath}</span>
+          <span class="flex items-baseline gap-4 text-small text-muted">
+            {t.studyPhases(roadmap.length)}
+            <span aria-hidden="true" class="text-lead leading-none text-ink transition-transform group-open:rotate-45">+</span>
+          </span>
+        </summary>
+        <ol class="grid gap-x-8 gap-y-5 px-5 pt-2 pb-6 text-small md:grid-cols-2 md:px-7 md:pb-8 xl:grid-cols-3">
+          {
+            roadmap.map((row) => (
+              <li class="flex items-start justify-between gap-4">
+                <span>
+                  <span class="text-ink">{row.phase} · {row.topic}</span>
+                  <span class="block text-body">{row.courses.join(' · ')}</span>
+                </span>
+                <StatusBadge status={row.status} lang={lang} />
+              </li>
+            ))
+          }
+        </ol>
+      </details>
     </section>
 
     <section id="curriculo" class="section frame grid items-center gap-10 bg-surface md:grid-cols-[3fr_2fr]" aria-labelledby="curriculo-titulo">
@@ -352,4 +333,5 @@ const nav = [
   </footer>
 
   <Chat lang={lang} pdfHref={pdfHref} />
+  <CommandPalette lang={lang} pdfHref={pdfHref} projects={projects} email={contact.email} links={contact.links} />
 </Base>

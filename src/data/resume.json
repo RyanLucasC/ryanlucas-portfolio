@@ -60,28 +60,39 @@
       "group": "Linguagens",
       "items": [
         "Python",
-        "SQL",
-        "JavaScript"
+        "TypeScript",
+        "JavaScript",
+        "SQL"
       ]
     },
     {
-      "group": "Dados e backend",
+      "group": "Backend e dados",
       "items": [
         "FastAPI",
+        "Hono",
         "Node.js",
         "SQLite",
+        "Cloudflare D1",
         "Alembic"
       ]
     },
     {
-      "group": "Infra, testes e CI",
+      "group": "Cloud e infra",
       "items": [
+        "Cloudflare Workers",
         "Linux",
         "nginx",
-        "Git",
+        "systemd"
+      ]
+    },
+    {
+      "group": "Testes e CI",
+      "items": [
         "pytest",
+        "Vitest",
         "Playwright",
-        "GitHub Actions"
+        "GitHub Actions",
+        "Git"
       ]
     },
     {
@@ -91,17 +102,16 @@
         "CSS",
         "React",
         "Astro",
-        "Tailwind CSS"
+        "Tailwind CSS",
+        "PWA"
       ]
     },
     {
       "group": "IA",
       "items": [
-        "Claude",
-        "Gemini",
-        "Antigravity",
-        "DeepSeek",
-        "Integração com LLMs"
+        "Workers AI",
+        "APIs de LLM (Claude, Gemini)",
+        "MCP"
       ]
     }
   ],
@@ -109,27 +119,17 @@
     {
       "name": "ERP Logístico",
       "context": "RR Transportes e Terraplanagem",
-      "summary": "Sistema que desenvolvi e coloquei em produção na RR Transportes. A empresa não tinha controle real do dinheiro que entrava e saía: viagens, custos e fretes de 9 caminhões, cerca de 85 viagens por mês, ficavam em planilhas, papel e WhatsApp. Hoje o gestor acompanha tudo num painel e os motoristas lançam os dados pelo celular, mesmo sem sinal.",
+      "summary": "A RR Transportes controlava viagens, custos e fretes da frota em planilhas, papel e WhatsApp. Desenvolvi e coloquei em produção o sistema que substituiu tudo isso. Hoje o gestor acompanha a operação num painel e os motoristas lançam os dados pelo celular, mesmo sem sinal.",
       "metrics": [
         {
           "value": "62,5%",
           "label": "menos tempo no fechamento do financeiro, de 8 h para 3 h"
-        },
-        {
-          "value": "~85",
-          "label": "viagens por mês registradas no sistema"
-        },
-        {
-          "value": "9",
-          "label": "caminhões da frota controlados"
         }
       ],
       "highlights": [
-        "Mostra em painéis e gráficos o resultado de cada viagem e de cada caminhão, com foto dos comprovantes",
-        "Compara cada frete com o piso mínimo legal da ANTT, usando a tabela vigente na data da viagem",
-        "Avisa por notificação quando um documento vai vencer ou uma manutenção está próxima",
-        "Protege os dados com senhas criptografadas (scrypt), bloqueio por tentativas, auditoria e backup diário testado",
-        "Testes automatizados (pytest e Playwright) e integração contínua no GitHub Actions"
+        "Compara cada frete com o piso mínimo legal da ANTT, pela tabela vigente na data da viagem",
+        "Avisa quando um documento vai vencer ou uma manutenção está próxima, no painel e no app do motorista",
+        "Senhas com scrypt, auditoria de alterações, backup diário testado e testes (pytest e Playwright) no GitHub Actions"
       ],
       "architecture": [
         {
@@ -174,27 +174,115 @@
       "gallery": {
         "label": "Ver o estudo de caso e as telas",
         "page": "erp/"
+      },
+      "shots": {
+        "name": "erp",
+        "desktop": {
+          "width": 1440,
+          "height": 667,
+          "alt": "Painel do gestor no ERP, na tela Frota em dia, com documentos e manutenções que pedem atenção"
+        },
+        "phone": {
+          "width": 390,
+          "height": 622,
+          "alt": "App do motorista no celular, com avisos do caminhão e o botão para lançar a ficha de viagem"
+        }
+      }
+    },
+    {
+      "name": "OrqSpace",
+      "context": "Projeto pessoal",
+      "summary": "App de produtividade que reúne tarefas, hábitos, finanças, agenda e notas, com o Orq, um assistente de IA. Feito em TypeScript no Cloudflare Workers e em produção, com login Google.",
+      "metrics": [
+        {
+          "value": "580+",
+          "label": "testes automatizados, de unidade e de ponta a ponta"
+        },
+        {
+          "value": "10",
+          "label": "módulos num só app, do financeiro à agenda"
+        }
+      ],
+      "highlights": [
+        "Servidor MCP com OAuth 2.1: o Claude e outras IAs leem e criam itens no app com a permissão do usuário",
+        "Sincroniza nos dois sentidos com o Google Agenda, dentro do limite do plano gratuito do Cloudflare",
+        "Funciona sem internet: as edições entram numa fila e sobem quando a conexão volta, com detecção de conflito"
+      ],
+      "architectureTitle": "Arquitetura em produção, no Cloudflare",
+      "architecture": [
+        {
+          "layer": "Clientes",
+          "items": [
+            "PWA instalável",
+            "notificações push"
+          ]
+        },
+        {
+          "layer": "API",
+          "items": [
+            "Cloudflare Workers",
+            "Hono",
+            "TypeScript"
+          ]
+        },
+        {
+          "layer": "Dados",
+          "items": [
+            "D1 (SQLite)",
+            "KV"
+          ]
+        },
+        {
+          "layer": "Integrações",
+          "items": [
+            "Google Agenda",
+            "MCP (OAuth 2.1)",
+            "APIs de IA"
+          ]
+        }
+      ],
+      "tags": [
+        "TypeScript",
+        "Cloudflare Workers",
+        "Hono",
+        "D1",
+        "PWA",
+        "Vitest",
+        "Playwright"
+      ],
+      "status": "active",
+      "shots": {
+        "name": "orqspace",
+        "desktop": {
+          "width": 1440,
+          "height": 900,
+          "alt": "Tela Hoje do OrqSpace no computador, com o plano do dia, hábitos e o resumo das finanças"
+        },
+        "phone": {
+          "width": 390,
+          "height": 844,
+          "alt": "OrqSpace no celular, com as tarefas pendentes e o saldo do mês"
+        }
+      },
+      "link": {
+        "label": "Abrir o OrqSpace",
+        "url": "https://orqspace.ryanlucas-cardoso.workers.dev"
       }
     },
     {
       "name": "Este portfólio",
       "context": "Resume as Code",
-      "summary": "Meu portfólio tratado como software: o site bilíngue e o currículo em PDF saem de um único arquivo de dados por idioma, e o build valida, gera e publica tudo sozinho. Inclui a Vega, uma assistente com IA que responde perguntas sobre o currículo.",
+      "summary": "Meu portfólio tratado como software: o site bilíngue e o currículo em PDF saem do mesmo arquivo de dados, e o build valida e publica tudo sozinho. Inclui a Vega, uma assistente com IA que responde sobre o meu currículo.",
       "metrics": [
         {
           "value": "100",
           "label": "no Lighthouse em desempenho, acessibilidade, boas práticas e SEO"
-        },
-        {
-          "value": "2",
-          "label": "idiomas, com site e PDF gerados dos mesmos dados"
         }
       ],
       "highlights": [
-        "Bloqueia a publicação se os dados tiverem informação sensível, HTML ou link sem HTTPS",
-        "Gera a cada build o currículo em PDF no estilo LaTeX, com prévia no site",
-        "A Vega roda no Workers AI da Cloudflare com o Gemma 4 (GLM 4.7 Flash de reserva), responde em streaming a partir dos dados do currículo, só aceita pedidos do próprio site e não guarda conversas",
-        "Desenha as nuvens em ASCII por código e roda sob CSP rígida: o conteúdo funciona mesmo sem JavaScript"
+        "O build bloqueia a publicação se os dados tiverem informação sensível, HTML ou link sem HTTPS",
+        "A Vega roda no Workers AI da Cloudflare, responde em streaming e não guarda conversas",
+        "CSP rígida e conteúdo que funciona mesmo sem JavaScript"
       ],
       "tags": [
         "Astro",
@@ -246,6 +334,19 @@
       "link": {
         "label": "Código no GitHub",
         "url": "https://github.com/RyanLucasC/ryanlucas-portfolio"
+      },
+      "shots": {
+        "name": "portfolio",
+        "desktop": {
+          "width": 1440,
+          "height": 900,
+          "alt": "Este site no computador, com a Vega respondendo o que é o ERP"
+        },
+        "phone": {
+          "width": 390,
+          "height": 844,
+          "alt": "Este site no celular, no topo da página"
+        }
       }
     }
   ],

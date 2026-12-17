@@ -161,6 +161,24 @@
     color: var(--color-ink);
   }
 
+  /* Paleta Ctrl+K: a única caixa que flutua de verdade, então é a única com sombra. */
+  .palette {
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
+  }
+
+  .palette::backdrop {
+    background: rgb(5 8 12 / 0.62);
+  }
+
+  .palette-kbd {
+    margin-left: 0.35rem;
+    padding: 0.05rem 0.35rem;
+    font: inherit;
+    font-size: 0.8em;
+    color: var(--color-muted);
+    background: var(--color-surface);
+  }
+
   /* O R do menu: a mesma pedra da Vega e do favicon. */
   .r-mark-facets {
     transform-box: view-box;
@@ -458,6 +476,19 @@
   }
 }
 
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+}
+
+@keyframes palette-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* As facetas acendem em sequência enquanto a Vega pensa. */
 @keyframes vega-facet {
   50% {
@@ -496,6 +527,24 @@ body:has(#chat:not([hidden])) .hero-foot {
 
   .chat-pulse {
     animation: dot-pulse 1s ease-in-out infinite;
+  }
+
+  /* Troca de página (início, estudo de caso, privacidade, idioma) com um esmaecer curto, sem piscar branco. */
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 260ms;
+  }
+
+  .palette[open] {
+    animation: palette-in 200ms var(--ease-out-strong);
+  }
+
+  .palette[open]::backdrop {
+    animation: palette-fade 200ms ease;
   }
 
   /* Vega: balança parada, gira a lapidação ao passar o mouse, pisca e reage à conversa. */
