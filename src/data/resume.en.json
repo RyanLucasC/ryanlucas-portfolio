@@ -104,8 +104,7 @@
         "Workers AI",
         "LLM APIs (Claude, Gemini)",
         "Claude Code",
-        "Antigravity",
-        "Coding agents"
+        "Antigravity"
       ]
     }
   ],
@@ -185,7 +184,7 @@
     {
       "name": "OrqSpace",
       "context": "Personal project",
-      "summary": "A productivity app that brings tasks, habits, finances, calendar and notes together, with Orq, an AI assistant. Built with AI coding agents (Claude Code and Antigravity), it runs on Cloudflare Workers and is live in production, with Google sign-in.",
+      "summary": "A productivity app that brings tasks, habits, finances, calendar and notes together, with Orq, an AI assistant. I built it using Claude Code and Antigravity as tools, and every change goes through the automated tests in CI. It runs on Cloudflare Workers and is live in production, with Google sign-in.",
       "metrics": [
         {
           "value": "580+",
