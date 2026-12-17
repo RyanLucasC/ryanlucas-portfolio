@@ -172,12 +172,12 @@
         "name": "erp",
         "desktop": {
           "width": 1440,
-          "height": 667,
+          "height": 810,
           "alt": "Manager dashboard of the ERP on the Fleet status screen, with documents and maintenance that need attention"
         },
         "phone": {
-          "width": 390,
-          "height": 622,
+          "width": 455,
+          "height": 726,
           "alt": "Driver app on a phone, with truck alerts and the button to log a trip"
         }
       }
@@ -243,12 +243,12 @@
         "name": "orqspace",
         "desktop": {
           "width": 1440,
-          "height": 900,
+          "height": 810,
           "alt": "OrqSpace Today screen on desktop, with the day plan, habits and a finance summary"
         },
         "phone": {
-          "width": 390,
-          "height": 844,
+          "width": 600,
+          "height": 1298,
           "alt": "OrqSpace on a phone, with pending tasks and the month balance"
         }
       },
@@ -326,12 +326,12 @@
         "name": "portfolio",
         "desktop": {
           "width": 1440,
-          "height": 900,
+          "height": 810,
           "alt": "This site on desktop, with Vega explaining the ERP"
         },
         "phone": {
-          "width": 390,
-          "height": 844,
+          "width": 600,
+          "height": 1298,
           "alt": "This site on a phone, at the top of the page"
         }
       }

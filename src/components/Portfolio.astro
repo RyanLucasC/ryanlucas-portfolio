@@ -106,7 +106,7 @@ const nav = [
       <a
         href={pdfHref}
         download
-        class="bg-accent px-6 py-4 text-center font-medium whitespace-nowrap text-canvas hover:bg-ink press md:ml-auto"
+        class="pill-button pill-lg press text-center whitespace-nowrap md:ml-auto"
       >
         {t.download} (PDF, {pdfSize})
       </a>
@@ -116,7 +116,7 @@ const nav = [
   <main id="conteudo">
     <section id="sobre" class="frame section grid items-stretch gap-10 md:grid-cols-[2fr_3fr] lg:gap-16" aria-labelledby="sobre-titulo">
       <img
-        class="rise h-auto w-full object-cover object-top md:h-full"
+        class="rise h-auto w-full rounded-[28px] object-cover object-top md:h-full"
         src="/foto/ryan-lucas-800.webp"
         srcset="/foto/ryan-lucas-480.webp 480w, /foto/ryan-lucas-800.webp 800w"
         sizes="(min-width: 48rem) 40vw, 100vw"
@@ -144,7 +144,7 @@ const nav = [
 
     <section id="projetos" class="frame section" aria-labelledby="projetos-titulo">
       <h2 id="projetos-titulo" class="rise mb-10">{t.projects}</h2>
-      <div class="grid gap-3">
+      <div class="grid gap-6">
         {/* Um projeto por linha, cada um com as telas reais em destaque. */}
         {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
       </div>
@@ -236,9 +236,9 @@ const nav = [
             steps.map((column) => (
               <div class="rise">
                 <h3 class="mb-4 text-lead leading-none font-medium tracking-tight">{column.title}</h3>
-                <ul class="space-y-1">
+                <ul class="space-y-2">
                   {column.items.map((item) => (
-                    <li class="bg-surface px-5 py-4">
+                    <li class="soft-tile px-5 py-4">
                       <span class="block text-ink">{item.title}</span>
                       {item.detail && <span class="mt-1 block text-small text-body">{item.detail}</span>}
                     </li>
@@ -249,7 +249,7 @@ const nav = [
           }
         </div>
       </div>
-      <details class="group rise mt-12 bg-surface">
+      <details class="group soft-tile rise mt-12 overflow-hidden">
         <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 px-5 py-4 hover:text-accent md:px-7 md:py-5 [&::-webkit-details-marker]:hidden">
           <span class="text-lead leading-none font-medium tracking-tight">{t.studyPath}</span>
           <span class="flex items-baseline gap-4 text-small text-muted">
@@ -280,7 +280,7 @@ const nav = [
         <a
           href={pdfHref}
           download
-          class="rise mt-8 inline-block bg-accent px-6 py-4 font-medium text-canvas hover:bg-ink press"
+          class="rise mt-8 inline-block pill-button pill-lg press"
         >
           {t.download} (PDF, {pdfSize})
         </a>
@@ -292,7 +292,7 @@ const nav = [
           height={preview.height}
           loading="lazy"
           decoding="async"
-          class="h-auto w-full"
+          class="resume-preview h-auto w-full"
           alt={t.resumeAlt}
         />
       </a>
@@ -304,14 +304,14 @@ const nav = [
   <footer id="contato" class="overflow-hidden bg-accent text-canvas">
     <div class="frame pt-[clamp(4.5rem,11vw,10rem)]">
       <h2 class="max-w-[17em] text-[clamp(1.75rem,6vw,5.5rem)]!">{contact.availability}</h2>
-      <ul class="mt-10 space-y-1">
+      <ul class="mt-10 space-y-2">
         {
           contactRows.map((link) => (
             <li>
               <a
                 href={link.url}
                 {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                class="contact-row flex flex-wrap items-baseline justify-between gap-x-6 bg-canvas px-5 py-4 text-ink hover:bg-surface hover:text-accent active:translate-y-px md:px-7 md:py-6"
+                class="contact-row flex flex-wrap items-baseline justify-between gap-x-6 rounded-[22px] bg-canvas px-5 py-4 text-ink hover:bg-surface hover:text-accent active:translate-y-px md:px-7 md:py-6"
               >
                 <span class="text-[clamp(1.75rem,4.4vw,4rem)] leading-none font-medium tracking-tight">{link.label}</span>
                 <span class="contact-handle text-body">{link.handle}</span>

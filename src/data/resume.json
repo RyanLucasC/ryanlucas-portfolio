@@ -172,12 +172,12 @@
         "name": "erp",
         "desktop": {
           "width": 1440,
-          "height": 667,
+          "height": 810,
           "alt": "Painel do gestor no ERP, na tela Frota em dia, com documentos e manutenções que pedem atenção"
         },
         "phone": {
-          "width": 390,
-          "height": 622,
+          "width": 455,
+          "height": 726,
           "alt": "App do motorista no celular, com avisos do caminhão e o botão para lançar a ficha de viagem"
         }
       }
@@ -243,12 +243,12 @@
         "name": "orqspace",
         "desktop": {
           "width": 1440,
-          "height": 900,
+          "height": 810,
           "alt": "Tela Hoje do OrqSpace no computador, com o plano do dia, hábitos e o resumo das finanças"
         },
         "phone": {
-          "width": 390,
-          "height": 844,
+          "width": 600,
+          "height": 1298,
           "alt": "OrqSpace no celular, com as tarefas pendentes e o saldo do mês"
         }
       },
@@ -326,12 +326,12 @@
         "name": "portfolio",
         "desktop": {
           "width": 1440,
-          "height": 900,
+          "height": 810,
           "alt": "Este site no computador, com a Vega respondendo o que é o ERP"
         },
         "phone": {
-          "width": 390,
-          "height": 844,
+          "width": 600,
+          "height": 1298,
           "alt": "Este site no celular, no topo da página"
         }
       }

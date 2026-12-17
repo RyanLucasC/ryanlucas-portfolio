@@ -86,6 +86,157 @@
 }
 
 @layer components {
+  /* Peças menores do mesmo sistema dos cartões: canto suave e contorno quase invisível. */
+  .soft-tile {
+    border-radius: 18px;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  details.soft-tile {
+    border-radius: 22px;
+  }
+  .pill-lg {
+    padding: 1rem 1.75rem;
+    font-size: 1.0625rem;
+  }
+  .resume-preview {
+    border-radius: 14px;
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.9);
+  }
+
+  /* Cartão de projeto no jeito da Apple: canto de 28px, um tom acima do fundo e um contorno quase invisível. */
+  .project-card {
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--color-surface);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .project-card .device-stage {
+    background: transparent;
+    padding-top: 6%;
+    padding-bottom: 3%;
+  }
+  .project-points li {
+    padding-block: 0.85rem;
+    font-size: 1.0625rem;
+    border-top: 1px solid rgb(255 255 255 / 0.07);
+    color: var(--color-body);
+    line-height: 1.5;
+  }
+  .project-points li:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .tag-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.06);
+    padding: 0.4rem 0.85rem;
+    font-size: 0.875rem;
+    color: var(--color-body);
+  }
+  .pill-button {
+    border-radius: 999px;
+    background: var(--color-accent);
+    padding: 0.75rem 1.4rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-canvas);
+  }
+  .pill-button:hover {
+    background: var(--color-ink);
+  }
+  .chevron-link {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+  .chevron-link::after {
+    content: '\203A';
+    display: inline-block;
+    margin-left: 0.3em;
+  }
+  .chevron-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (max-width: 47.99rem) {
+    .project-card {
+      border-radius: 22px;
+    }
+    .project-card .device-stage {
+      padding-top: 12%;
+    }
+  }
+
+  /* Telas dos projetos: notebook e celular, no jeito da página do OrqSpace. */
+  .device-stage {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    background: var(--color-canvas);
+    padding: 5% 5% 6%;
+  }
+  .device-laptop {
+    width: 84%;
+  }
+  .device-screen {
+    border: 1px solid var(--color-edge);
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+    background: #05070a;
+    padding: 1.1% 1.1% 0;
+  }
+  .device-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: left top;
+    border-radius: 6px 6px 0 0;
+  }
+  .device-base {
+    height: clamp(8px, 1.3vw, 16px);
+    margin: 0 -6%;
+    border: 1px solid var(--color-edge);
+    border-radius: 2px 2px 14px 14px;
+    background: #262c36;
+  }
+  .device-phone {
+    position: absolute;
+    right: 5%;
+    bottom: 3%;
+    width: 20%;
+    padding: 0.55%;
+    border: 1px solid var(--color-edge);
+    border-radius: clamp(14px, 2.4vw, 30px);
+    background: #05070a;
+    box-shadow: 0 28px 56px -24px rgb(0 0 0 / 0.75);
+  }
+  .device-phone img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: clamp(10px, 2vw, 24px);
+  }
+  @media (max-width: 47.99rem) {
+    .device-stage {
+      padding: 6% 4% 8%;
+    }
+    .device-laptop {
+      width: 86%;
+    }
+    .device-phone {
+      right: 4%;
+      bottom: 3%;
+      width: 23%;
+      padding: 1%;
+    }
+  }
+
   .frame {
     padding-inline: clamp(1rem, 3.4vw, 3rem);
   }
@@ -163,6 +314,7 @@
 
   /* Paleta Ctrl+K: a única caixa que flutua de verdade, então é a única com sombra. */
   .palette {
+    border-radius: 20px;
     box-shadow: 0 24px 60px rgb(0 0 0 / 0.5);
   }
 
@@ -298,7 +450,7 @@
   }
 
   .data-table tbody tr {
-    border-top: 1px solid var(--color-edge);
+    border-top: 1px solid rgb(255 255 255 / 0.08);
   }
 
   .data-table tbody th {
@@ -509,6 +661,21 @@ body:has(#chat:not([hidden])) .hero-foot {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .chevron-link::after {
+    transition: translate 420ms var(--ease-spring);
+  }
+  .chevron-link:hover::after {
+    translate: 3px 0;
+  }
+
+  /* Ao passar o mouse no projeto, o celular sobe um pouco, com a mola do OrqSpace. */
+  .device-phone {
+    transition: translate 520ms var(--ease-spring);
+  }
+  article:hover .device-phone {
+    translate: 0 -8px;
+  }
+
   /* Assistente: o painel sobe ao abrir, o cursor pisca e o ponto pulsa enquanto a IA responde. */
   .chat-panel {
     transition:

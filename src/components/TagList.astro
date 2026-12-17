@@ -4,12 +4,12 @@ import { iconFor } from '../lib/icons.mjs';
 const { tags } = Astro.props as { tags: string[] };
 ---
 
-<ul class="flex flex-wrap gap-1.5">
+<ul class="flex flex-wrap gap-2">
   {
     tags.map((tag) => {
       const icon = iconFor(tag);
       return (
-        <li class="flex items-center gap-1.5 bg-canvas px-2.5 py-1 text-small text-ink">
+        <li class="tag-pill">
           {/* Decorativo: o nome ao lado já diz qual é a tecnologia. */}
           {icon && <img src={icon} alt="" width="16" height="16" loading="lazy" decoding="async" class="size-4 shrink-0" />}
           {tag}
