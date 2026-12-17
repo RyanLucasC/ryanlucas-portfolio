@@ -60,7 +60,6 @@
       "group": "Linguagens",
       "items": [
         "Python",
-        "TypeScript",
         "JavaScript",
         "SQL"
       ]
@@ -69,30 +68,7 @@
       "group": "Backend e dados",
       "items": [
         "FastAPI",
-        "Hono",
-        "Node.js",
-        "SQLite",
-        "Cloudflare D1",
-        "Alembic"
-      ]
-    },
-    {
-      "group": "Cloud e infra",
-      "items": [
-        "Cloudflare Workers",
-        "Linux",
-        "nginx",
-        "systemd"
-      ]
-    },
-    {
-      "group": "Testes e CI",
-      "items": [
-        "pytest",
-        "Vitest",
-        "Playwright",
-        "GitHub Actions",
-        "Git"
+        "SQLite"
       ]
     },
     {
@@ -100,10 +76,26 @@
       "items": [
         "HTML",
         "CSS",
-        "React",
-        "Astro",
         "Tailwind CSS",
+        "Astro",
         "PWA"
+      ]
+    },
+    {
+      "group": "Cloud e infra",
+      "items": [
+        "Linux",
+        "nginx",
+        "Cloudflare",
+        "Git"
+      ]
+    },
+    {
+      "group": "Testes e CI",
+      "items": [
+        "pytest",
+        "Playwright",
+        "GitHub Actions"
       ]
     },
     {
@@ -111,7 +103,9 @@
       "items": [
         "Workers AI",
         "APIs de LLM (Claude, Gemini)",
-        "MCP"
+        "Claude Code",
+        "Antigravity",
+        "Agentes de código"
       ]
     }
   ],
@@ -164,7 +158,6 @@
         "Python",
         "FastAPI",
         "SQLite",
-        "Alembic",
         "JavaScript",
         "Tailwind CSS"
       ],
@@ -192,7 +185,7 @@
     {
       "name": "OrqSpace",
       "context": "Projeto pessoal",
-      "summary": "App de produtividade que reúne tarefas, hábitos, finanças, agenda e notas, com o Orq, um assistente de IA. Feito em TypeScript no Cloudflare Workers e em produção, com login Google.",
+      "summary": "App de produtividade que reúne tarefas, hábitos, finanças, agenda e notas, com o Orq, um assistente de IA. Construído com agentes de IA (Claude Code e Antigravity), roda no Cloudflare Workers e está em produção, com login Google.",
       "metrics": [
         {
           "value": "580+",
@@ -204,7 +197,7 @@
         }
       ],
       "highlights": [
-        "Servidor MCP com OAuth 2.1: o Claude e outras IAs leem e criam itens no app com a permissão do usuário",
+        "Conecta com o Claude: com a permissão do usuário, dá para pedir ao Claude que crie tarefas e consulte o app",
         "Sincroniza nos dois sentidos com o Google Agenda, dentro do limite do plano gratuito do Cloudflare",
         "Funciona sem internet: as edições entram numa fila e sobem quando a conexão volta, com detecção de conflito"
       ],
@@ -218,37 +211,32 @@
           ]
         },
         {
-          "layer": "API",
+          "layer": "Servidor",
           "items": [
-            "Cloudflare Workers",
-            "Hono",
-            "TypeScript"
+            "Cloudflare Workers"
           ]
         },
         {
           "layer": "Dados",
           "items": [
-            "D1 (SQLite)",
-            "KV"
+            "SQLite na Cloudflare"
           ]
         },
         {
           "layer": "Integrações",
           "items": [
             "Google Agenda",
-            "MCP (OAuth 2.1)",
+            "Claude",
             "APIs de IA"
           ]
         }
       ],
       "tags": [
-        "TypeScript",
+        "JavaScript",
         "Cloudflare Workers",
-        "Hono",
-        "D1",
         "PWA",
-        "Vitest",
-        "Playwright"
+        "Claude Code",
+        "Antigravity"
       ],
       "status": "active",
       "shots": {
@@ -287,8 +275,7 @@
       "tags": [
         "Astro",
         "Tailwind CSS",
-        "Node.js",
-        "React",
+        "Cloudflare",
         "Workers AI"
       ],
       "status": "active",

@@ -16,6 +16,7 @@ const ICONS = {
   'Node.js': 'nodejs',
   React: 'react',
   Claude: 'claude',
+  'Claude Code': 'claude',
   Gemini: 'gemini',
   Antigravity: 'antigravity',
   DeepSeek: 'deepseek',

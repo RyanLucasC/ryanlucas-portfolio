@@ -60,7 +60,6 @@
       "group": "Programming languages",
       "items": [
         "Python",
-        "TypeScript",
         "JavaScript",
         "SQL"
       ]
@@ -69,30 +68,7 @@
       "group": "Backend and data",
       "items": [
         "FastAPI",
-        "Hono",
-        "Node.js",
-        "SQLite",
-        "Cloudflare D1",
-        "Alembic"
-      ]
-    },
-    {
-      "group": "Cloud and infrastructure",
-      "items": [
-        "Cloudflare Workers",
-        "Linux",
-        "nginx",
-        "systemd"
-      ]
-    },
-    {
-      "group": "Testing and CI",
-      "items": [
-        "pytest",
-        "Vitest",
-        "Playwright",
-        "GitHub Actions",
-        "Git"
+        "SQLite"
       ]
     },
     {
@@ -100,10 +76,26 @@
       "items": [
         "HTML",
         "CSS",
-        "React",
-        "Astro",
         "Tailwind CSS",
+        "Astro",
         "PWA"
+      ]
+    },
+    {
+      "group": "Cloud and infrastructure",
+      "items": [
+        "Linux",
+        "nginx",
+        "Cloudflare",
+        "Git"
+      ]
+    },
+    {
+      "group": "Testing and CI",
+      "items": [
+        "pytest",
+        "Playwright",
+        "GitHub Actions"
       ]
     },
     {
@@ -111,7 +103,9 @@
       "items": [
         "Workers AI",
         "LLM APIs (Claude, Gemini)",
-        "MCP"
+        "Claude Code",
+        "Antigravity",
+        "Coding agents"
       ]
     }
   ],
@@ -165,7 +159,6 @@
         "Python",
         "FastAPI",
         "SQLite",
-        "Alembic",
         "JavaScript",
         "Tailwind CSS"
       ],
@@ -192,7 +185,7 @@
     {
       "name": "OrqSpace",
       "context": "Personal project",
-      "summary": "A productivity app that brings tasks, habits, finances, calendar and notes together, with Orq, an AI assistant. Built in TypeScript on Cloudflare Workers and live in production, with Google sign-in.",
+      "summary": "A productivity app that brings tasks, habits, finances, calendar and notes together, with Orq, an AI assistant. Built with AI coding agents (Claude Code and Antigravity), it runs on Cloudflare Workers and is live in production, with Google sign-in.",
       "metrics": [
         {
           "value": "580+",
@@ -204,7 +197,7 @@
         }
       ],
       "highlights": [
-        "MCP server with OAuth 2.1: Claude and other AIs read and create items in the app with the user’s permission",
+        "Connects to Claude: with the user’s permission, you can ask Claude to create tasks and look things up in the app",
         "Two-way sync with Google Calendar, within the limits of the Cloudflare free plan",
         "Works offline: edits are queued and sent when the connection returns, with conflict detection"
       ],
@@ -218,37 +211,32 @@
           ]
         },
         {
-          "layer": "API",
+          "layer": "Server",
           "items": [
-            "Cloudflare Workers",
-            "Hono",
-            "TypeScript"
+            "Cloudflare Workers"
           ]
         },
         {
           "layer": "Data",
           "items": [
-            "D1 (SQLite)",
-            "KV"
+            "SQLite on Cloudflare"
           ]
         },
         {
           "layer": "Integrations",
           "items": [
             "Google Calendar",
-            "MCP (OAuth 2.1)",
+            "Claude",
             "AI APIs"
           ]
         }
       ],
       "tags": [
-        "TypeScript",
+        "JavaScript",
         "Cloudflare Workers",
-        "Hono",
-        "D1",
         "PWA",
-        "Vitest",
-        "Playwright"
+        "Claude Code",
+        "Antigravity"
       ],
       "status": "active",
       "shots": {
@@ -319,8 +307,7 @@
       "tags": [
         "Astro",
         "Tailwind CSS",
-        "Node.js",
-        "React",
+        "Cloudflare",
         "Workers AI"
       ],
       "status": "active",
