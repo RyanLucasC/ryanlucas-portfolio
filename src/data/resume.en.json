@@ -196,9 +196,9 @@
         }
       ],
       "highlights": [
-        "Connects to Claude: with the user’s permission, you can ask Claude to create tasks and look things up in the app",
+        "With the user's permission, Claude creates tasks and looks things up in the app",
         "Two-way sync with Google Calendar, within the limits of the Cloudflare free plan",
-        "Works offline: edits are queued and sent when the connection returns, with conflict detection"
+        "Works offline. Edits queue locally and sync when the connection returns, with conflict detection"
       ],
       "architectureTitle": "Production architecture, on Cloudflare",
       "architecture": [
@@ -259,7 +259,7 @@
     {
       "name": "This portfolio",
       "context": "Resume as Code",
-      "summary": "My portfolio treated as software: the bilingual site and the PDF resume come from the same data file, and the build validates and publishes everything on its own. It includes Vega, an AI assistant that answers questions about my resume.",
+      "summary": "The bilingual site and the PDF resume come from the same data file, and the build validates and publishes everything on its own. It includes Vega, an AI assistant that answers questions about my resume.",
       "metrics": [
         {
           "value": "100",
@@ -346,7 +346,7 @@
       "area": "tech",
       "highlights": [
         "Built and deployed the ERP that gave the company real control over fleet revenue and expenses (9 trucks, about 85 trips a month), previously scattered across spreadsheets, paper and WhatsApp",
-        "Cut the finance team's payday review from 8 to 3 hours, or 62.5% less time, with commissions and expenses already calculated",
+        "Cut the finance team's payday review from 8 to 3 hours (62.5% less time), with commissions and expenses already calculated",
         "Support daily management of transport and heavy machinery operations"
       ]
     },

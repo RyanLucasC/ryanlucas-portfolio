@@ -105,7 +105,7 @@
     "jump": "Ir para",
     "case": {
       "title": "ERP Logístico: estudo de caso",
-      "lead": "O sistema que hoje organiza a operação da RR Transportes e Terraplanagem: o problema, as decisões técnicas e o resultado. As telas vêm logo depois.",
+      "lead": "O sistema que organiza a operação da RR Transportes e Terraplanagem.",
       "labels": {
         "problem": "O problema",
         "decisions": "Decisões técnicas",
@@ -120,7 +120,7 @@
       "decisions": [
         {
           "title": "App que funciona sem sinal",
-          "text": "Os motoristas passam boa parte do tempo na estrada, sem internet. Por isso o app é um PWA offline: o motorista lança a ficha, a despesa ou o abastecimento mesmo sem sinal."
+          "text": "Os motoristas passam boa parte do tempo na estrada, sem internet. Por isso o app é um PWA offline. O motorista lança a ficha, a despesa ou o abastecimento mesmo sem sinal."
         },
         {
           "title": "Um servidor, um banco",
@@ -136,8 +136,8 @@
         }
       ],
       "result": [
-        "Em produção e em uso diário: substituiu as planilhas, o papel e o WhatsApp e deu à empresa controle real das receitas e despesas.",
-        "A conferência do financeiro no dia do pagamento caiu de 8 para 3 horas, ou seja, 62,5% menos tempo: comissões e despesas chegam calculadas e já conferidas pelo gestor.",
+        "Em uso diário em produção. Substituiu planilhas, papel e WhatsApp e deu à empresa controle real das receitas e despesas.",
+        "A conferência do financeiro no dia do pagamento caiu de 8 para 3 horas (62,5% menos tempo). Comissões e despesas chegam calculadas e conferidas pelo gestor.",
         "O gestor vê o resultado de cada viagem e de cada caminhão em painéis e gráficos, e os alertas de vencimento e manutenção chegam por notificação."
       ],
       "code": "O código é privado, porque o sistema está em uso pela empresa. Posso mostrá-lo numa entrevista."
@@ -154,7 +154,7 @@
             "items": [
               {
                 "slug": "visao-geral",
-                "title": "Visão Geral",
+                "title": "Visão geral",
                 "text": "Painel principal do gestor, com o lucro líquido do mês e a comparação com o mês anterior. Mostra também faturamento bruto, despesas operacionais, capacidade ativa da frota e consumo médio de diesel. Embaixo fica o status de cada caminhão em tempo real: no pátio, em rota ou a conferir."
               },
               {
@@ -169,12 +169,12 @@
             "items": [
               {
                 "slug": "viagens",
-                "title": "Viagens e Fretes",
+                "title": "Viagens e fretes",
                 "text": "Lista das viagens com abas por situação (planejadas, em andamento, concluídas e a conferir), busca por cidade, placa, ficha ou motorista e filtro por motorista. Cada linha traz rota, carga, tonelagem, frete, custos e margem calculada."
               },
               {
                 "slug": "lancamentos",
-                "title": "Lançamentos e Despesas",
+                "title": "Lançamentos e despesas",
                 "text": "Registro dos abastecimentos e gastos do escritório e dos motoristas, com filtros por mês, motorista, tipo, comprovante e origem. Cada lançamento mostra litros, preço por litro, posto e viagem vinculada. Gastos avulsos, sem viagem, ficam sinalizados."
               },
               {
@@ -185,7 +185,7 @@
               {
                 "slug": "historico",
                 "title": "Histórico de alterações",
-                "text": "Log de auditoria que registra quem criou, alterou ou excluiu cada registro e quando, com filtro por tipo. Garante rastreabilidade das operações financeiras."
+                "text": "Log de auditoria que registra quem criou, alterou ou excluiu cada registro e quando, com filtro por tipo."
               }
             ]
           },
@@ -199,17 +199,17 @@
               },
               {
                 "slug": "veiculos",
-                "title": "Gestão da Frota: Veículos",
+                "title": "Gestão da frota: veículos",
                 "text": "Cadastro de cavalos e conjuntos com placa, marca, modelo, configuração (rodotrem, bitrem), eixos e ano. A lista mostra quais veículos estão ativos ou em viagem e o motorista de cada um."
               },
               {
                 "slug": "motoristas",
-                "title": "Gestão da Frota: Motoristas",
+                "title": "Gestão da frota: motoristas",
                 "text": "Cadastro de motoristas com CPF, CNH, telefone, percentual de comissão e caminhão fixo. Ao cadastrar o motorista, o sistema já cria o acesso dele ao app, com login pelo CPF e uma senha provisória."
               },
               {
                 "slug": "locais",
-                "title": "Gestão da Frota: Locais",
+                "title": "Gestão da frota: locais",
                 "text": "Cadastro de fazendas, armazéns e pontos de carga com link do Google Maps. Os motoristas salvam pelo app a localização recebida no WhatsApp, e o gestor corrige links errados ou remove locais duplicados."
               }
             ]
@@ -219,18 +219,18 @@
             "items": [
               {
                 "slug": "visao-geral-escuro",
-                "title": "Visão Geral",
-                "text": "O mesmo dashboard no tema escuro, com contraste ajustado para uso prolongado."
+                "title": "Visão geral",
+                "text": "O painel principal no tema escuro."
               },
               {
                 "slug": "graficos-escuro",
                 "title": "Gráficos",
-                "text": "Os gráficos de rentabilidade adaptados ao tema escuro, mantendo a leitura das cores e dos valores."
+                "text": "Gráficos de rentabilidade no tema escuro."
               },
               {
                 "slug": "frota-em-dia-escuro",
                 "title": "Frota em dia",
-                "text": "A tela de documentos e manutenção no tema escuro, com os alertas coloridos legíveis sobre o fundo escuro."
+                "text": "Documentos e manutenção no tema escuro."
               }
             ]
           }
@@ -239,7 +239,7 @@
       {
         "id": "app",
         "title": "App do motorista",
-        "intro": "App web mobile-first para os motoristas: lançam fichas de viagem, abastecimentos e despesas com foto do comprovante, acompanham a comissão e recebem avisos de manutenção. Tudo cai em tempo real no painel do gestor para conferência.",
+        "intro": "App web para os motoristas lançarem fichas de viagem, abastecimentos e despesas com foto do comprovante, acompanharem a comissão e receberem avisos de manutenção. Os lançamentos vão direto ao painel do gestor para conferência.",
         "layout": "phone",
         "groups": [
           {
@@ -313,7 +313,7 @@
     "jump": "Jump to",
     "case": {
       "title": "Logistics ERP: case study",
-      "lead": "The system that now runs operations at RR Transportes e Terraplanagem: the problem, the technical decisions and the outcome. The screens follow right after.",
+      "lead": "The system that runs operations at RR Transportes e Terraplanagem.",
       "labels": {
         "problem": "The problem",
         "decisions": "Technical decisions",
@@ -328,7 +328,7 @@
       "decisions": [
         {
           "title": "An app that works offline",
-          "text": "Drivers spend much of their time on the road without internet. So the app is an offline PWA: drivers submit trip sheets, expenses and refueling even with no signal."
+          "text": "Drivers spend much of their time on the road without internet. So the app is an offline PWA. Drivers submit trip sheets, expenses and refueling even with no signal."
         },
         {
           "title": "One server, one database",
@@ -344,8 +344,8 @@
         }
       ],
       "result": [
-        "In production and in daily use: it replaced spreadsheets, paper and WhatsApp and gave the company real control over revenue and expenses.",
-        "The finance team's payday review dropped from 8 to 3 hours, or 62.5% less time: commissions and expenses arrive calculated and already approved by the manager.",
+        "In daily production use. It replaced spreadsheets, paper and WhatsApp and gave the company real control over revenue and expenses.",
+        "The finance team's payday review dropped from 8 to 3 hours (62.5% less time). Commissions and expenses arrive calculated and approved by the manager.",
         "The manager sees the result of each trip and each truck in dashboards and charts, and expiry and maintenance alerts arrive as notifications."
       ],
       "code": "The code is private because the company uses the system in production. I can walk through it in an interview."
@@ -393,7 +393,7 @@
               {
                 "slug": "historico",
                 "title": "Change history",
-                "text": "Audit log recording who created, changed or deleted each record and when, filtered by type. It keeps financial operations traceable."
+                "text": "Audit log recording who created, changed or deleted each record and when, filtered by type."
               }
             ]
           },
@@ -428,17 +428,17 @@
               {
                 "slug": "visao-geral-escuro",
                 "title": "Overview",
-                "text": "The same dashboard in the dark theme, with contrast tuned for long sessions."
+                "text": "The main dashboard in the dark theme."
               },
               {
                 "slug": "graficos-escuro",
                 "title": "Charts",
-                "text": "The profitability charts adapted to the dark theme, with colors and values still easy to read."
+                "text": "Profitability charts in the dark theme."
               },
               {
                 "slug": "frota-em-dia-escuro",
                 "title": "Fleet up to date",
-                "text": "The documents and maintenance screen in the dark theme, with color-coded alerts readable on the dark background."
+                "text": "Documents and maintenance in the dark theme."
               }
             ]
           }
@@ -447,7 +447,7 @@
       {
         "id": "app",
         "title": "Driver app",
-        "intro": "A mobile-first web app for drivers: they submit trip sheets, refueling and expenses with a photo of the receipt, follow their commission and get maintenance alerts. Everything reaches the manager dashboard in real time for review.",
+        "intro": "Web app for drivers to submit trip sheets, refueling and expenses with a photo of the receipt, follow their commission and get maintenance alerts. Submissions go straight to the manager dashboard for review.",
         "layout": "phone",
         "groups": [
           {
