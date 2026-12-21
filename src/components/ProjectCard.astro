@@ -43,6 +43,7 @@ const statusText = status.label[lang as 'pt' | 'en'].charAt(0) + status.label[la
         </div>
       </figure>
   )}
+  {shots?.note && <p class="px-6 pt-4 text-[14px] text-muted md:px-12">{shots.note}</p>}
   <div class="grid gap-10 px-6 pt-8 pb-9 md:px-12 md:pt-10 md:pb-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
     <div class="flex flex-col">
       <p class:list={['text-[15px] font-semibold', status.tone === 'accent' ? 'text-accent' : 'text-muted']}>{statusText}</p>

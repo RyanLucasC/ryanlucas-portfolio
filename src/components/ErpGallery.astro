@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import gallery from '../data/erp-gallery.json';
+import pt from '../data/resume.json';
+import en from '../data/resume.en.json';
 import { UI } from '../lib/i18n.mjs';
 
 type Item = { slug: string; title: string; text: string };
@@ -12,6 +14,8 @@ const t = UI[lang];
 const g = gallery[lang];
 const sections = g.sections as Section[];
 const c = g.case;
+// A arquitetura vem do mesmo currículo que alimenta o resto do site.
+const erp = (lang === 'en' ? en : pt).projects.find((project) => project.gallery?.page === 'erp/')!;
 const sizes = gallery.sizes as Record<string, [number, number]>;
 const src = (slug: string, width: number) => `/erp/${slug}-${width}.webp`;
 const count = (section: Section) => section.groups.reduce((sum, group) => sum + group.items.length, 0);
@@ -56,6 +60,20 @@ const eager = () => {
           ))
         }
       </div>
+    </div>
+
+    <div class="mt-16 grid gap-x-10 gap-y-6 border-t border-edge pt-6 md:grid-cols-[1fr_3fr]">
+      <h2 class="text-lead! leading-tight! tracking-tight!">{erp.architectureTitle}</h2>
+      <dl class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+        {
+          erp.architecture.map((layer) => (
+            <div>
+              <dt class="text-small text-muted">{layer.layer}</dt>
+              {layer.items.map((item) => <dd class="mt-2 leading-snug">{item}</dd>)}
+            </div>
+          ))
+        }
+      </dl>
     </div>
 
     <div class="mt-16 grid gap-x-10 gap-y-4 border-t border-edge pt-6 md:grid-cols-[1fr_3fr]">

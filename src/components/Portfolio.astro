@@ -45,7 +45,8 @@ const contactRows = [
   { label: t.email, handle: contact.email, url: `mailto:${contact.email}`, external: false },
   ...contact.links.map((link) => ({ ...link, external: true })),
 ];
-// Próximos passos: o que está em andamento e o que vem depois, sem repetir item entre objetivos e certificações.
+// Próximos passos: o que está em andamento, sem repetir item entre objetivos e certificações, e só a próxima certificação.
+// O restante do plano fica na trilha de estudos.
 type Step = { title: string; detail?: string };
 const unique = (items: Step[]) => items.filter((item, i) => items.findIndex((other) => other.title === item.title) === i);
 const stepsWith = (status: string): Step[] =>
@@ -56,7 +57,7 @@ const stepsWith = (status: string): Step[] =>
 const studying = roadmap.filter((row) => row.status === 'doing').map((row) => ({ title: `${t.studyNow}: ${row.topic}`, detail: row.courses.join(' · ') }));
 const steps = [
   { title: t.now, items: [...stepsWith('doing'), ...studying] },
-  { title: t.next, items: stepsWith('queued') },
+  { title: t.next, items: certifications.filter((c) => c.status === 'queued').slice(0, 1).map((c): Step => ({ title: c.name })) },
 ].filter((column) => column.items.length > 0);
 const nav = [
   { label: t.nav.projects, href: '#projetos' },
@@ -103,13 +104,12 @@ const nav = [
         <p class="mt-3 text-body">{person.tagline}</p>
         <p class="mt-1 font-medium text-accent">{person.seeking}</p>
       </div>
-      <a
-        href={pdfHref}
-        download
-        class="pill-button pill-lg press text-center whitespace-nowrap md:ml-auto"
-      >
-        {t.download} (PDF, {pdfSize})
-      </a>
+      <div class="flex flex-col gap-3 sm:flex-row md:ml-auto">
+        <a href="#projetos" class="pill-button pill-quiet pill-lg press text-center whitespace-nowrap">{t.seeProjects}</a>
+        <a href={pdfHref} download class="pill-button pill-lg press text-center whitespace-nowrap">
+          {t.download} (PDF, {pdfSize})
+        </a>
+      </div>
     </div>
   </header>
 

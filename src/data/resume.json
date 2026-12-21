@@ -7,7 +7,7 @@
     "displayName": "RYAN LUCAS CARDOSO",
     "fullName": "Ryan Lucas Cardoso Mudesto Oliveira",
     "headline": "Engenharia de Dados · Cloud · Software",
-    "tagline": "Estudante da UEM, em Maringá, PR.",
+    "tagline": "Estudante da UEM, em Maringá. Criei o ERP que uma transportadora usa todos os dias.",
     "location": "Maringá, PR",
     "footer": "UEM · Maringá, PR · Engenharia de Software",
     "seeking": "Aberto a oportunidades de estágio em dados, cloud ou desenvolvimento."
@@ -178,7 +178,8 @@
           "width": 455,
           "height": 726,
           "alt": "App do motorista no celular, com avisos do caminhão e o botão para lançar a ficha de viagem"
-        }
+        },
+        "note": "Telas com dados fictícios de demonstração."
       }
     },
     {
@@ -374,9 +375,7 @@
         "Cuidei da manutenção e da organização do parque de máquinas do escritório (computadores, impressoras e periféricos)"
       ],
       "details": [
-        "Registrei a entrada e a saída dos veículos, com horários, rotas e ocorrências, para apoiar a gestão da frota",
-        "Conferi e organizei CT-e, MDF-e e canhotos de entrega para o fechamento diário, o faturamento e as auditorias internas",
-        "Mantive computadores, impressoras e equipamentos do escritório funcionando para a equipe",
+        "Controlei a entrada e a saída da frota e conferi CT-e, MDF-e e canhotos para o faturamento e as auditorias internas",
         "Essa rotina manual virou a base do ERP de gestão de frota que desenvolvi depois na RR Transportes"
       ]
     },
@@ -392,9 +391,7 @@
         "Mantive o cadastro de clientes e fornecedores atualizado e correto para as emissões comerciais"
       ],
       "details": [
-        "Montei planilhas de controle de pedidos que organizaram o fluxo de informações entre o comercial e o depósito",
-        "Mantive atualizados os cadastros de clientes e fornecedores no sistema, com dados corretos para as emissões comerciais",
-        "Conferi notas fiscais, pedidos de venda e valores antes do faturamento"
+        "Montei planilhas de controle de pedidos entre o comercial e o depósito e conferi notas fiscais e valores antes do faturamento"
       ]
     }
   ],

@@ -7,7 +7,7 @@
     "displayName": "RYAN LUCAS CARDOSO",
     "fullName": "Ryan Lucas Cardoso Mudesto Oliveira",
     "headline": "Data Engineering · Cloud · Software",
-    "tagline": "Student at UEM, in Maringá, Brazil.",
+    "tagline": "Student at UEM, in Maringá, Brazil. I built the ERP a trucking company uses every day.",
     "location": "Maringá, Brazil",
     "footer": "UEM · Maringá, Brazil · Software Engineering",
     "seeking": "Open to internship opportunities in data, cloud or software development."
@@ -178,7 +178,8 @@
           "width": 455,
           "height": 726,
           "alt": "Driver app on a phone, with truck alerts and the button to log a trip"
-        }
+        },
+        "note": "Screens show fictional demo data."
       }
     },
     {
@@ -374,10 +375,8 @@
         "Maintained and organized the office equipment (computers, printers and peripherals)"
       ],
       "details": [
-        "Logged vehicle entries and exits, with times, routes and incidents, to support fleet management",
-        "Checked and organized CT-e, MDF-e and delivery receipts for daily closing, billing and internal audits",
-        "Kept the office computers, printers and equipment running for the team",
-        "This manual routine became the basis for the fleet management ERP I later built at RR Transportes"
+        "Tracked fleet arrivals and departures and checked freight documents (CT-e, MDF-e) and delivery receipts for billing and internal audits",
+        "That manual routine became the basis of the fleet management ERP I later built at RR Transportes"
       ]
     },
     {
@@ -392,9 +391,7 @@
         "Kept customer and supplier records accurate and up to date for sales documents"
       ],
       "details": [
-        "Built order-tracking spreadsheets that organized the flow of information between sales and the warehouse",
-        "Kept customer and supplier records up to date in the system, with correct data for sales documents",
-        "Checked invoices, sales orders and amounts before billing"
+        "Built order-tracking spreadsheets shared by sales and the warehouse, and checked invoices and amounts before billing"
       ]
     }
   ],
