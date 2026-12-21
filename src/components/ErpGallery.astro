@@ -5,7 +5,7 @@ import pt from '../data/resume.json';
 import en from '../data/resume.en.json';
 import { UI } from '../lib/i18n.mjs';
 
-type Item = { slug: string; title: string; text: string };
+type Item = { slug: string; title: string; text?: string };
 type Group = { title?: string; items: Item[] };
 type Section = { id: string; title: string; intro: string; layout: 'desktop' | 'phone'; groups: Group[] };
 
@@ -139,7 +139,7 @@ const eager = () => {
                         </a>
                         <figcaption class:list={[wide(group, i) && 'lg:grid lg:grid-cols-[1fr_2fr] lg:gap-6']}>
                           <h4 class="text-[clamp(1.25rem,1.8vw,1.5rem)] leading-tight font-medium tracking-tight">{item.title}</h4>
-                          <p class="mt-2 max-w-[62ch] text-small text-body lg:mt-0">{item.text}</p>
+                          {item.text && <p class="mt-2 max-w-[62ch] text-small text-body lg:mt-0">{item.text}</p>}
                         </figcaption>
                       </figure>
                     );

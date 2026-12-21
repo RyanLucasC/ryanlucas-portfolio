@@ -2,14 +2,16 @@
 interface Props {
   caption?: string;
   headers: string[];
+  /** Esconde o cabeçalho só visualmente, quando o título já diz o que são as colunas. */
+  hideHeaders?: boolean;
 }
 
-const { caption, headers } = Astro.props;
+const { caption, headers, hideHeaders = false } = Astro.props;
 ---
 
 <table class="data-table">
   {caption && <caption>{caption}</caption>}
-  <thead>
+  <thead class:list={[hideHeaders && 'sr-only']}>
     <tr>{headers.map((header) => <th scope="col">{header}</th>)}</tr>
   </thead>
   <tbody>

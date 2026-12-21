@@ -9,7 +9,6 @@
     "headline": "Data Engineering · Cloud · Software",
     "tagline": "Student at UEM, in Maringá, Brazil. I built the ERP a trucking company uses every day.",
     "location": "Maringá, Brazil",
-    "footer": "UEM · Maringá, Brazil · Software Engineering",
     "seeking": "Open to internship opportunities in data, cloud or software development."
   },
   "contact": {
@@ -36,23 +35,9 @@
   "about": {
     "summary": [
       "Second-year Software Engineering student at the State University of Maringá (UEM), Brazil, focused on Data Engineering, cloud and AI.",
-      "At RR Transportes e Terraplanagem, I built the management system (ERP) the company uses today to track its fleet trips, costs and payments.",
-      "At Main - Soluções em Software, I am a sales and projects intern: I prospect clients, negotiate contracts, gather requirements and follow deliveries.",
-      "At UEM, I co-organize Cloud Native Maringá, a community bringing cloud events to the university starting in 2027."
-    ],
-    "facts": [
-      {
-        "label": "Focus",
-        "value": "Data, cloud and AI"
-      },
-      {
-        "label": "Based in",
-        "value": "Maringá, Brazil"
-      },
-      {
-        "label": "Education",
-        "value": "UEM, 2026–2030"
-      }
+      "I work at RR Transportes e Terraplanagem, where I built the ERP that tracks fleet trips, costs and payments.",
+      "At Main - Soluções em Software, I am a sales and projects intern.",
+      "At UEM, I co-organize Cloud Native Maringá, the local CNCF community."
     ]
   },
   "stack": [
@@ -185,15 +170,15 @@
     {
       "name": "OrqSpace",
       "context": "Personal project",
-      "summary": "A productivity app that brings tasks, habits, finances, calendar and notes together, with Orq, an AI assistant. I built it using Claude Code and Antigravity as tools, and every change goes through the automated tests in CI. It runs on Cloudflare Workers and is live in production, with Google sign-in.",
+      "summary": "A productivity app that brings tasks, habits, finances, calendar and notes together, with Orq, an AI assistant. I built it using Claude Code and Antigravity as tools. It runs on Cloudflare Workers and is live in production, with Google sign-in.",
       "metrics": [
         {
           "value": "580+",
-          "label": "automated tests, unit and end-to-end"
+          "label": "unit and end-to-end tests, run in CI on every change"
         },
         {
           "value": "10",
-          "label": "modules in one app, from finances to calendar"
+          "label": "modules in one app"
         }
       ],
       "highlights": [
@@ -337,7 +322,7 @@
       }
     }
   ],
-  "experienceIntro": "Software Engineering student since 2026, with a system of my own already in production: the RR Transportes ERP. Before that, over four years in administrative roles at transport and beverage companies, the manual routine that later became software.",
+  "experienceIntro": "Before tech, I spent over four years in administrative roles at transport and beverage companies.",
   "experience": [
     {
       "role": "Operations Administrative Assistant",
@@ -348,6 +333,10 @@
       "highlights": [
         "Built and deployed the ERP that gave the company real control over fleet revenue and expenses (9 trucks, about 85 trips a month), previously scattered across spreadsheets, paper and WhatsApp",
         "Cut the finance team's payday review from 8 to 3 hours (62.5% less time), with commissions and expenses already calculated",
+        "Support daily management of transport and heavy machinery operations"
+      ],
+      "details": [
+        "Built and deployed the company's ERP, used to manage 9 trucks and about 85 trips a month",
         "Support daily management of transport and heavy machinery operations"
       ]
     },
@@ -402,7 +391,7 @@
       "location": "Maringá, Brazil",
       "period": "Nov 2026 – present",
       "highlights": [
-        "Co-organize the local CNCF community, which will bring cloud meetups to UEM starting in 2027"
+        "Local CNCF community, which will bring cloud meetups to UEM starting in 2027"
       ]
     }
   ],
@@ -434,7 +423,7 @@
       "status": "done"
     },
     {
-      "title": "Bring cloud events to UEM through Cloud Native Maringá (meetups starting in 2027)",
+      "title": "Bring Cloud Native Maringá meetups to UEM",
       "status": "doing"
     },
     {

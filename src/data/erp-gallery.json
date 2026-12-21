@@ -136,7 +136,7 @@
         }
       ],
       "result": [
-        "Em uso diário em produção. Substituiu planilhas, papel e WhatsApp e deu à empresa controle real das receitas e despesas.",
+        "Em uso diário em produção, no lugar das planilhas, do papel e do WhatsApp.",
         "A conferência do financeiro no dia do pagamento caiu de 8 para 3 horas (62,5% menos tempo). Comissões e despesas chegam calculadas e conferidas pelo gestor.",
         "O gestor vê o resultado de cada viagem e de cada caminhão em painéis e gráficos, e os alertas de vencimento e manutenção chegam por notificação."
       ],
@@ -199,17 +199,17 @@
               },
               {
                 "slug": "veiculos",
-                "title": "Gestão da frota: veículos",
+                "title": "Veículos",
                 "text": "Cadastro de cavalos e conjuntos com placa, marca, modelo, configuração (rodotrem, bitrem), eixos e ano. A lista mostra quais veículos estão ativos ou em viagem e o motorista de cada um."
               },
               {
                 "slug": "motoristas",
-                "title": "Gestão da frota: motoristas",
+                "title": "Motoristas",
                 "text": "Cadastro de motoristas com CPF, CNH, telefone, percentual de comissão e caminhão fixo. Ao cadastrar o motorista, o sistema já cria o acesso dele ao app, com login pelo CPF e uma senha provisória."
               },
               {
                 "slug": "locais",
-                "title": "Gestão da frota: locais",
+                "title": "Locais",
                 "text": "Cadastro de fazendas, armazéns e pontos de carga com link do Google Maps. Os motoristas salvam pelo app a localização recebida no WhatsApp, e o gestor corrige links errados ou remove locais duplicados."
               }
             ]
@@ -219,18 +219,15 @@
             "items": [
               {
                 "slug": "visao-geral-escuro",
-                "title": "Visão geral",
-                "text": "O painel principal no tema escuro."
+                "title": "Visão geral"
               },
               {
                 "slug": "graficos-escuro",
-                "title": "Gráficos",
-                "text": "Gráficos de rentabilidade no tema escuro."
+                "title": "Gráficos"
               },
               {
                 "slug": "frota-em-dia-escuro",
-                "title": "Frota em dia",
-                "text": "Documentos e manutenção no tema escuro."
+                "title": "Frota em dia"
               }
             ]
           }
@@ -239,7 +236,7 @@
       {
         "id": "app",
         "title": "App do motorista",
-        "intro": "App web para os motoristas lançarem fichas de viagem, abastecimentos e despesas com foto do comprovante, acompanharem a comissão e receberem avisos de manutenção. Os lançamentos vão direto ao painel do gestor para conferência.",
+        "intro": "App web para os motoristas lançarem fichas de viagem, abastecimentos e despesas com foto do comprovante, acompanharem a comissão e receberem avisos de manutenção.",
         "layout": "phone",
         "groups": [
           {
@@ -297,7 +294,7 @@
               {
                 "slug": "app-inicio-escuro",
                 "title": "Início (tema escuro)",
-                "text": "A tela inicial no tema escuro, mais confortável para usar à noite ou dentro da cabine."
+                "text": "Mais confortável para usar à noite ou dentro da cabine."
               }
             ]
           }
@@ -344,7 +341,7 @@
         }
       ],
       "result": [
-        "In daily production use. It replaced spreadsheets, paper and WhatsApp and gave the company real control over revenue and expenses.",
+        "In daily production use, in place of the spreadsheets, paper and WhatsApp.",
         "The finance team's payday review dropped from 8 to 3 hours (62.5% less time). Commissions and expenses arrive calculated and approved by the manager.",
         "The manager sees the result of each trip and each truck in dashboards and charts, and expiry and maintenance alerts arrive as notifications."
       ],
@@ -407,17 +404,17 @@
               },
               {
                 "slug": "veiculos",
-                "title": "Fleet management: vehicles",
+                "title": "Vehicles",
                 "text": "Tractors and trailer combinations with plate, make, model, configuration, axles and year. The list shows which vehicles are active or on a trip and who drives each one."
               },
               {
                 "slug": "motoristas",
-                "title": "Fleet management: drivers",
+                "title": "Drivers",
                 "text": "Driver records with ID, license, phone, commission percentage and assigned truck. Registering a driver also creates their app account, with their ID as login and a temporary password."
               },
               {
                 "slug": "locais",
-                "title": "Fleet management: places",
+                "title": "Places",
                 "text": "Farms, warehouses and loading points with a Google Maps link. Drivers save locations they receive on WhatsApp through the app, and the manager fixes wrong links or removes duplicates."
               }
             ]
@@ -427,18 +424,15 @@
             "items": [
               {
                 "slug": "visao-geral-escuro",
-                "title": "Overview",
-                "text": "The main dashboard in the dark theme."
+                "title": "Overview"
               },
               {
                 "slug": "graficos-escuro",
-                "title": "Charts",
-                "text": "Profitability charts in the dark theme."
+                "title": "Charts"
               },
               {
                 "slug": "frota-em-dia-escuro",
-                "title": "Fleet up to date",
-                "text": "Documents and maintenance in the dark theme."
+                "title": "Fleet up to date"
               }
             ]
           }
@@ -447,7 +441,7 @@
       {
         "id": "app",
         "title": "Driver app",
-        "intro": "Web app for drivers to submit trip sheets, refueling and expenses with a photo of the receipt, follow their commission and get maintenance alerts. Submissions go straight to the manager dashboard for review.",
+        "intro": "Web app for drivers to submit trip sheets, refueling and expenses with a photo of the receipt, follow their commission and get maintenance alerts.",
         "layout": "phone",
         "groups": [
           {
@@ -505,7 +499,7 @@
               {
                 "slug": "app-inicio-escuro",
                 "title": "Home (dark theme)",
-                "text": "The home screen in the dark theme, easier on the eyes at night or inside the cab."
+                "text": "Easier on the eyes at night or inside the cab."
               }
             ]
           }

@@ -148,14 +148,6 @@
   .pill-button:hover {
     background: var(--color-ink);
   }
-  .pill-quiet {
-    background: rgb(255 255 255 / 0.1);
-    color: var(--color-ink);
-  }
-  .pill-quiet:hover {
-    background: var(--color-ink);
-    color: var(--color-canvas);
-  }
   .chevron-link {
     font-size: 1.0625rem;
     font-weight: 500;

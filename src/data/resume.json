@@ -9,7 +9,6 @@
     "headline": "Engenharia de Dados · Cloud · Software",
     "tagline": "Estudante da UEM, em Maringá. Criei o ERP que uma transportadora usa todos os dias.",
     "location": "Maringá, PR",
-    "footer": "UEM · Maringá, PR · Engenharia de Software",
     "seeking": "Aberto a oportunidades de estágio em dados, cloud ou desenvolvimento."
   },
   "contact": {
@@ -36,23 +35,9 @@
   "about": {
     "summary": [
       "Estudante do 2º ano de Engenharia de Software na Universidade Estadual de Maringá (UEM), com foco em Engenharia de Dados, cloud e IA.",
-      "Na RR Transportes e Terraplanagem, criei o sistema de gestão (ERP) que a empresa usa hoje para controlar viagens, custos e pagamentos da frota.",
-      "Na Main - Soluções em Software, faço estágio comercial e de projetos: prospecto clientes, negocio contratos, levanto requisitos e acompanho as entregas.",
-      "Na UEM, co-organizo o Cloud Native Maringá, comunidade que vai levar eventos de cloud à universidade a partir de 2027."
-    ],
-    "facts": [
-      {
-        "label": "Foco",
-        "value": "Dados, cloud e IA"
-      },
-      {
-        "label": "Base",
-        "value": "Maringá, PR"
-      },
-      {
-        "label": "Formação",
-        "value": "UEM, 2026–2030"
-      }
+      "Trabalho na RR Transportes e Terraplanagem, onde desenvolvi o ERP que controla viagens, custos e pagamentos da frota.",
+      "Na Main - Soluções em Software, faço estágio comercial e de projetos.",
+      "Na UEM, co-organizo o Cloud Native Maringá, comunidade local da CNCF."
     ]
   },
   "stack": [
@@ -185,15 +170,15 @@
     {
       "name": "OrqSpace",
       "context": "Projeto pessoal",
-      "summary": "App de produtividade que reúne tarefas, hábitos, finanças, agenda e notas, com o Orq, um assistente de IA. Desenvolvi usando Claude Code e Antigravity como ferramentas, e cada mudança passa pelos testes automatizados no CI. Roda no Cloudflare Workers e está em produção, com login Google.",
+      "summary": "App de produtividade que reúne tarefas, hábitos, finanças, agenda e notas, com o Orq, um assistente de IA. Desenvolvi usando Claude Code e Antigravity como ferramentas. Roda no Cloudflare Workers e está em produção, com login Google.",
       "metrics": [
         {
           "value": "580+",
-          "label": "testes automatizados, de unidade e de ponta a ponta"
+          "label": "testes de unidade e de ponta a ponta, rodados no CI a cada mudança"
         },
         {
           "value": "10",
-          "label": "módulos num só app, do financeiro à agenda"
+          "label": "módulos num só app"
         }
       ],
       "highlights": [
@@ -337,7 +322,7 @@
       }
     }
   ],
-  "experienceIntro": "Estudante de Engenharia de Software desde 2026, já com um sistema próprio em produção: o ERP da RR Transportes. Antes, mais de quatro anos no administrativo de empresas de transporte e de bebidas, a rotina manual que depois virou software.",
+  "experienceIntro": "Antes da tecnologia, trabalhei mais de quatro anos no administrativo de empresas de transporte e de bebidas.",
   "experience": [
     {
       "role": "Assistente Administrativo de Operações",
@@ -348,6 +333,10 @@
       "highlights": [
         "Desenvolvi e implantei o ERP que deu à empresa controle real das receitas e despesas da frota (9 caminhões, cerca de 85 viagens por mês), antes espalhadas em planilhas, papel e WhatsApp",
         "Reduzi de 8 h para 3 h a conferência do financeiro no dia do pagamento (62,5% menos tempo), com comissões e despesas já calculadas",
+        "Apoio a gestão diária das operações de transporte e de maquinário pesado"
+      ],
+      "details": [
+        "Desenvolvi e implantei o ERP da empresa, usado na gestão de 9 caminhões e cerca de 85 viagens por mês",
         "Apoio a gestão diária das operações de transporte e de maquinário pesado"
       ]
     },
@@ -402,7 +391,7 @@
       "location": "Maringá, PR",
       "period": "nov. 2026 – atual",
       "highlights": [
-        "Co-organizo a comunidade local da CNCF, que vai levar encontros sobre cloud à UEM a partir de 2027"
+        "Comunidade local da CNCF, que vai levar encontros sobre cloud à UEM a partir de 2027"
       ]
     }
   ],
@@ -434,7 +423,7 @@
       "status": "done"
     },
     {
-      "title": "Trazer eventos de cloud para a UEM, com o Cloud Native Maringá (encontros a partir de 2027)",
+      "title": "Trazer os encontros do Cloud Native Maringá para a UEM",
       "status": "doing"
     },
     {
