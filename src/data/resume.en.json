@@ -170,10 +170,10 @@
     {
       "name": "OrqSpace",
       "context": "Personal project",
-      "summary": "A productivity app that brings tasks, habits, finances, calendar and notes together, with Orq, an AI assistant. I built it using Claude Code and Antigravity as tools. It runs on Cloudflare Workers and is live in production, with Google sign-in.",
+      "summary": "A productivity app that brings tasks, habits, finances, calendar and notes together, with Orq, an AI assistant. I built it using Claude Code and Antigravity as tools. It is live in production on Cloudflare Workers, with Google sign-in and versions for Android and Windows.",
       "metrics": [
         {
-          "value": "580+",
+          "value": "850+",
           "label": "unit and end-to-end tests, run in CI on every change"
         },
         {
@@ -183,7 +183,7 @@
       ],
       "highlights": [
         "With the user's permission, Claude creates tasks and looks things up in the app",
-        "Two-way sync with Google Calendar, within the limits of the Cloudflare free plan",
+        "Two-way sync with Google Calendar and Notion, within the limits of the Cloudflare free plan",
         "Works offline. Edits queue locally and sync when the connection returns, with conflict detection"
       ],
       "architectureTitle": "Production architecture, on Cloudflare",
@@ -192,6 +192,8 @@
           "layer": "Clients",
           "items": [
             "Installable PWA",
+            "Android app",
+            "Windows app",
             "push notifications"
           ]
         },
@@ -211,6 +213,7 @@
           "layer": "Integrations",
           "items": [
             "Google Calendar",
+            "Notion",
             "Claude",
             "AI APIs"
           ]
@@ -220,6 +223,7 @@
         "JavaScript",
         "Cloudflare Workers",
         "PWA",
+        "Capacitor",
         "Claude Code",
         "Antigravity"
       ],
@@ -234,7 +238,7 @@
         "phone": {
           "width": 600,
           "height": 1298,
-          "alt": "OrqSpace on a phone, with pending tasks and the month balance"
+          "alt": "OrqSpace on a phone, with the day plan and the month balance"
         }
       },
       "link": {

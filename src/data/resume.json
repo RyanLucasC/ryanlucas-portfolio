@@ -170,10 +170,10 @@
     {
       "name": "OrqSpace",
       "context": "Projeto pessoal",
-      "summary": "App de produtividade que reúne tarefas, hábitos, finanças, agenda e notas, com o Orq, um assistente de IA. Desenvolvi usando Claude Code e Antigravity como ferramentas. Roda no Cloudflare Workers e está em produção, com login Google.",
+      "summary": "App de produtividade que reúne tarefas, hábitos, finanças, agenda e notas, com o Orq, um assistente de IA. Desenvolvi usando Claude Code e Antigravity como ferramentas. Está em produção no Cloudflare Workers, com login Google e versões para Android e Windows.",
       "metrics": [
         {
-          "value": "580+",
+          "value": "850+",
           "label": "testes de unidade e de ponta a ponta, rodados no CI a cada mudança"
         },
         {
@@ -183,7 +183,7 @@
       ],
       "highlights": [
         "Com a permissão do usuário, o Claude cria tarefas e consulta o app",
-        "Sincroniza nos dois sentidos com o Google Agenda, dentro do limite do plano gratuito do Cloudflare",
+        "Sincroniza nos dois sentidos com o Google Agenda e o Notion, dentro do limite do plano gratuito do Cloudflare",
         "Funciona sem internet. As edições entram numa fila e sobem quando a conexão volta, com detecção de conflito"
       ],
       "architectureTitle": "Arquitetura em produção, no Cloudflare",
@@ -192,6 +192,8 @@
           "layer": "Clientes",
           "items": [
             "PWA instalável",
+            "app Android",
+            "app Windows",
             "notificações push"
           ]
         },
@@ -211,6 +213,7 @@
           "layer": "Integrações",
           "items": [
             "Google Agenda",
+            "Notion",
             "Claude",
             "APIs de IA"
           ]
@@ -220,6 +223,7 @@
         "JavaScript",
         "Cloudflare Workers",
         "PWA",
+        "Capacitor",
         "Claude Code",
         "Antigravity"
       ],
@@ -234,7 +238,7 @@
         "phone": {
           "width": 600,
           "height": 1298,
-          "alt": "OrqSpace no celular, com as tarefas pendentes e o saldo do mês"
+          "alt": "OrqSpace no celular, com o plano do dia e o saldo do mês"
         }
       },
       "link": {
