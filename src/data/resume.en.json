@@ -173,18 +173,19 @@
       "summary": "A productivity app that brings tasks, habits, finances, calendar and notes together, with Orq, an AI assistant. I built it using Claude Code and Antigravity as tools. It is live in production on Cloudflare Workers, with Google sign-in and versions for Android and Windows.",
       "metrics": [
         {
-          "value": "850+",
-          "label": "unit and end-to-end tests, run in CI on every change"
+          "value": "$0",
+          "label": "a month in server costs, all within the Cloudflare free plan"
         },
         {
-          "value": "10",
-          "label": "modules in one app"
+          "value": "38",
+          "label": "Brazilian banks and digital accounts with purchases logged automatically by the Android app"
         }
       ],
       "highlights": [
         "With the user's permission, Claude creates tasks and looks things up in the app",
-        "Two-way sync with Google Calendar and Notion, within the limits of the Cloudflare free plan",
-        "Works offline. Edits queue locally and sync when the connection returns, with conflict detection"
+        "Two-way sync with Google Calendar and Notion",
+        "Works offline. Edits queue locally and sync when the connection returns, with conflict detection",
+        "More than 850 automated tests run in CI on every change"
       ],
       "architectureTitle": "Production architecture, on Cloudflare",
       "architecture": [
