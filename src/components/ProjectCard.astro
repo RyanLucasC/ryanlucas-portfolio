@@ -14,8 +14,8 @@ const statusText = status.label[lang as 'pt' | 'en'].charAt(0) + status.label[la
 
 <article id={shots ? `projeto-${shots.name}` : undefined} class="project-card rise scroll-mt-6">
   {shots && (
-    <figure class="device-stage">
-        {/* Notebook e celular, como na página do OrqSpace: a tela inteira, numa moldura simples. */}
+    <figure class:list={['device-stage', !shots.phone && 'device-stage-solo']}>
+        {/* Notebook e celular, como na página do OrqSpace: a tela inteira, numa moldura simples. Programa só de computador fica sem o celular. */}
         <div class="device-laptop">
           <div class="device-screen">
             <img
@@ -31,6 +31,7 @@ const statusText = status.label[lang as 'pt' | 'en'].charAt(0) + status.label[la
           </div>
           <div class="device-base" aria-hidden="true"></div>
         </div>
+        {shots.phone && (
         <div class="device-phone">
           <img
             src={`/projetos/${shots.name}-celular.webp`}
@@ -41,6 +42,7 @@ const statusText = status.label[lang as 'pt' | 'en'].charAt(0) + status.label[la
             alt={shots.phone.alt}
           />
         </div>
+        )}
       </figure>
   )}
   {shots?.note && <p class="px-6 pt-4 text-[14px] text-muted md:px-12">{shots.note}</p>}

@@ -248,6 +248,66 @@
       }
     },
     {
+      "name": "FanSentry",
+      "context": "Personal open source project",
+      "summary": "The fans of my Dell G15 have gotten stuck before, and the laptop shut down from heat. I built a lightweight Windows monitor that shows temperature and fan speed and warns when the CPU fan does not respond. I wrote it in Rust, using Claude Code as a tool.",
+      "metrics": [
+        {
+          "value": "32 MB",
+          "label": "of memory to watch the fans from the system tray, measured on my laptop"
+        }
+      ],
+      "highlights": [
+        "Warns when the CPU goes above 85 °C and the fan does not speed up for 20 seconds",
+        "Never changes the fan speed, uses no internet and installs no driver",
+        "More than 130 automated tests, with a simulated laptop, run on GitHub Actions on every change"
+      ],
+      "architectureTitle": "How the program works",
+      "architecture": [
+        {
+          "layer": "Laptop",
+          "items": [
+            "Dell sensors (WMI)"
+          ]
+        },
+        {
+          "layer": "Watcher",
+          "items": [
+            "Windows system tray",
+            "CSV history"
+          ]
+        },
+        {
+          "layer": "Window",
+          "items": [
+            "Slint"
+          ]
+        }
+      ],
+      "tags": [
+        "Rust",
+        "Slint",
+        "Windows API",
+        "GitHub Actions",
+        "Claude Code"
+      ],
+      "status": "active",
+      "deployment": "Version 0.3.0 released on GitHub under the MIT license, in English, Portuguese and Spanish",
+      "link": {
+        "label": "Source and download on GitHub",
+        "url": "https://github.com/RyanLucasC/FanSentry"
+      },
+      "shots": {
+        "name": "fansentry",
+        "desktop": {
+          "width": 1440,
+          "height": 810,
+          "alt": "FanSentry window, with the CPU temperature, the graphics card and the fan speeds"
+        },
+        "note": "Screen shows simulated data."
+      }
+    },
+    {
       "name": "This portfolio",
       "context": "Resume as Code",
       "summary": "The bilingual site and the PDF resume come from the same data file, and the build validates and publishes everything on its own. It includes Vega, an AI assistant that answers questions about my resume.",
@@ -440,11 +500,11 @@
       "status": "doing"
     },
     {
-      "title": "First Data Engineering pipelines",
-      "status": "queued"
+      "title": "Open source projects on GitHub",
+      "status": "doing"
     },
     {
-      "title": "Open source projects on GitHub",
+      "title": "First Data Engineering pipelines",
       "status": "queued"
     }
   ],

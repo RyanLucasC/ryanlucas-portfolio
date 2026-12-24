@@ -19,12 +19,12 @@ Font.register({
 Font.registerHyphenationCallback((word) => [word]);
 
 const s = StyleSheet.create({
-  page: { fontFamily: 'CMU Serif', fontSize: 10, lineHeight: 1.23, color: '#000', paddingVertical: 28, paddingHorizontal: 50 },
+  page: { fontFamily: 'CMU Serif', fontSize: 10, lineHeight: 1.15, color: '#000', paddingVertical: 25, paddingHorizontal: 50 },
   name: { fontSize: 17, fontWeight: 700, lineHeight: 1.5, textAlign: 'center' },
   contact: { flexDirection: 'row', justifyContent: 'center', marginTop: 2 },
   sep: { marginHorizontal: 5 },
   link: { color: '#000', textDecoration: 'none' },
-  h2: { fontSize: 12.5, fontWeight: 700, lineHeight: 1.3, marginTop: 9, marginBottom: 4, paddingBottom: 1, borderBottomWidth: 0.6, borderBottomColor: '#000' },
+  h2: { fontSize: 12.5, fontWeight: 700, lineHeight: 1.3, marginTop: 6, marginBottom: 3, paddingBottom: 1, borderBottomWidth: 0.6, borderBottomColor: '#000' },
   row: { flexDirection: 'row', justifyContent: 'space-between' },
   strong: { fontWeight: 700 },
   italic: { fontStyle: 'italic' },
@@ -58,8 +58,8 @@ export function ResumeDocument({ resume, lang }) {
   const contactParts = [person.location, ...(contact.email ? [contact.email] : [])];
   // Instagram fica só no site: na linha de contato do PDF não há espaço para ele.
   const links = contact.links.filter((l) => l.label !== 'Instagram').map((l) => ({ ...l, text: l.url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') }));
-  // A MAIN já aparece em Experiência, com o mesmo conteúdo.
-  const delivered = projects.filter((p) => p.status === 'done');
+  // Entra no currículo o projeto que diz onde está publicado (campo deployment).
+  const delivered = projects.filter((p) => p.deployment);
   // Só o que existe ou está em andamento: certificação na fila não entra no currículo.
   const current = certifications.filter((c) => c.status !== 'queued');
   const label = (status) => STATUS[status].label[lang].toLowerCase();

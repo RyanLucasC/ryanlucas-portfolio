@@ -248,6 +248,66 @@
       }
     },
     {
+      "name": "FanSentry",
+      "context": "Projeto pessoal, de código aberto",
+      "summary": "As ventoinhas do meu Dell G15 já travaram, e o notebook desligou por calor. Criei um monitor leve para Windows que mostra temperatura e rotação e avisa quando a ventoinha do processador não responde. Desenvolvi em Rust, usando Claude Code como ferramenta.",
+      "metrics": [
+        {
+          "value": "32 MB",
+          "label": "de memória para vigiar as ventoinhas perto do relógio, medidos no meu notebook"
+        }
+      ],
+      "highlights": [
+        "Avisa quando o processador passa de 85 °C e a ventoinha não acelera por 20 segundos",
+        "Nunca muda a rotação das ventoinhas, não usa internet e não instala driver",
+        "Mais de 130 testes automatizados, com notebook simulado, rodam no GitHub Actions a cada mudança"
+      ],
+      "architectureTitle": "Como o programa funciona",
+      "architecture": [
+        {
+          "layer": "Notebook",
+          "items": [
+            "sensores da Dell (WMI)"
+          ]
+        },
+        {
+          "layer": "Vigia",
+          "items": [
+            "bandeja do Windows",
+            "histórico em CSV"
+          ]
+        },
+        {
+          "layer": "Janela",
+          "items": [
+            "Slint"
+          ]
+        }
+      ],
+      "tags": [
+        "Rust",
+        "Slint",
+        "Windows API",
+        "GitHub Actions",
+        "Claude Code"
+      ],
+      "status": "active",
+      "deployment": "Versão 0.3.0 publicada no GitHub com licença MIT, em português, inglês e espanhol",
+      "link": {
+        "label": "Código e download no GitHub",
+        "url": "https://github.com/RyanLucasC/FanSentry"
+      },
+      "shots": {
+        "name": "fansentry",
+        "desktop": {
+          "width": 1440,
+          "height": 810,
+          "alt": "Janela do FanSentry, com a temperatura do processador, a placa de vídeo e a rotação das ventoinhas"
+        },
+        "note": "Tela com dados simulados."
+      }
+    },
+    {
       "name": "Este portfólio",
       "context": "Resume as Code",
       "summary": "O site bilíngue e o currículo em PDF saem do mesmo arquivo de dados, e o build valida e publica tudo sozinho. Inclui a Vega, uma assistente com IA que responde sobre o meu currículo.",
@@ -440,11 +500,11 @@
       "status": "doing"
     },
     {
-      "title": "Primeiros pipelines de Engenharia de Dados",
-      "status": "queued"
+      "title": "Projetos open source no GitHub",
+      "status": "doing"
     },
     {
-      "title": "Projetos open source no GitHub",
+      "title": "Primeiros pipelines de Engenharia de Dados",
       "status": "queued"
     }
   ],
