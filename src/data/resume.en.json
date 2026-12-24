@@ -105,8 +105,8 @@
         }
       ],
       "highlights": [
-        "Checks every freight against the ANTT legal minimum rate, using the table in force on the trip date",
-        "Warns when a document is about to expire or maintenance is due, on the dashboard and in the driver app",
+        "Shows what is left from each trip and each truck, after diesel, commission and expenses",
+        "I fixed what only real use revealed: if the app restarts while taking a photo, drivers no longer lose what they typed",
         "scrypt-hashed passwords, change auditing, tested daily backups and tests (pytest and Playwright) on GitHub Actions"
       ],
       "architectureTitle": "Production architecture, on a Linux VPS",
@@ -250,17 +250,21 @@
     {
       "name": "FanSentry",
       "context": "Personal open source project",
-      "summary": "The fans of my Dell G15 have gotten stuck before, and the laptop shut down from heat. I built a lightweight Windows monitor that shows temperature and fan speed and warns when the CPU fan does not respond. I wrote it in Rust, using Claude Code as a tool.",
+      "summary": "Dell's official program for gaming laptops, Alienware Command Center, is heavy for people who only want to follow temperature and fans. I built a lightweight Windows alternative that also controls the keyboard light and warns when the CPU fan does not respond. I wrote it in Rust, using Claude Code as a tool.",
       "metrics": [
         {
-          "value": "32 MB",
-          "label": "of memory to watch the fans from the system tray, measured on my laptop"
+          "value": "4 MB",
+          "label": "of memory in the background. Alienware Command Center uses at least 340 MB on the same laptop"
+        },
+        {
+          "value": "16 MB",
+          "label": "on disk, against 1.1 GB for Dell's program"
         }
       ],
       "highlights": [
-        "Warns when the CPU goes above 85 °C and the fan does not speed up for 20 seconds",
-        "Never changes the fan speed, uses no internet and installs no driver",
-        "More than 130 automated tests, with a simulated laptop, run on GitHub Actions on every change"
+        "I analyzed Dell's program and set the safety rules before writing code",
+        "I built a simulated laptop to test failures without risk, then validated on the real device",
+        "More than 130 tests run on every change on GitHub Actions, which also publishes each version"
       ],
       "architectureTitle": "How the program works",
       "architecture": [
@@ -292,7 +296,7 @@
         "Claude Code"
       ],
       "status": "active",
-      "deployment": "Version 0.3.0 released on GitHub under the MIT license, in English, Portuguese and Spanish",
+      "deployment": "Version 0.4.0 released on GitHub under the MIT license, in English, Portuguese and Spanish",
       "link": {
         "label": "Source and download on GitHub",
         "url": "https://github.com/RyanLucasC/FanSentry"

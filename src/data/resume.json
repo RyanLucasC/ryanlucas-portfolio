@@ -105,8 +105,8 @@
         }
       ],
       "highlights": [
-        "Compara cada frete com o piso mínimo legal da ANTT, pela tabela vigente na data da viagem",
-        "Avisa quando um documento vai vencer ou uma manutenção está próxima, no painel e no app do motorista",
+        "Mostra quanto sobra em cada viagem e em cada caminhão, já descontados diesel, comissão e despesas",
+        "Corrigi o que só apareceu no uso real: se o app reinicia na hora da foto, o motorista não perde mais o que digitou",
         "Senhas com scrypt, auditoria de alterações, backup diário testado e testes (pytest e Playwright) no GitHub Actions"
       ],
       "architecture": [
@@ -250,17 +250,21 @@
     {
       "name": "FanSentry",
       "context": "Projeto pessoal, de código aberto",
-      "summary": "As ventoinhas do meu Dell G15 já travaram, e o notebook desligou por calor. Criei um monitor leve para Windows que mostra temperatura e rotação e avisa quando a ventoinha do processador não responde. Desenvolvi em Rust, usando Claude Code como ferramenta.",
+      "summary": "O programa oficial da Dell para notebooks gamer, o Alienware Command Center, é pesado para quem só quer acompanhar temperatura e ventoinhas. Criei uma alternativa leve para Windows, que também controla a luz do teclado e avisa quando a ventoinha do processador não responde. Desenvolvi em Rust, usando Claude Code como ferramenta.",
       "metrics": [
         {
-          "value": "32 MB",
-          "label": "de memória para vigiar as ventoinhas perto do relógio, medidos no meu notebook"
+          "value": "4 MB",
+          "label": "de memória em segundo plano. O Alienware Command Center usa pelo menos 340 MB no mesmo notebook"
+        },
+        {
+          "value": "16 MB",
+          "label": "em disco, contra 1,1 GB do programa da Dell"
         }
       ],
       "highlights": [
-        "Avisa quando o processador passa de 85 °C e a ventoinha não acelera por 20 segundos",
-        "Nunca muda a rotação das ventoinhas, não usa internet e não instala driver",
-        "Mais de 130 testes automatizados, com notebook simulado, rodam no GitHub Actions a cada mudança"
+        "Analisei o programa da Dell e defini as regras de segurança antes de programar",
+        "Criei um notebook simulado para testar falhas sem risco e depois validei no aparelho real",
+        "Mais de 130 testes rodam a cada mudança no GitHub Actions, que também publica cada versão"
       ],
       "architectureTitle": "Como o programa funciona",
       "architecture": [
@@ -292,7 +296,7 @@
         "Claude Code"
       ],
       "status": "active",
-      "deployment": "Versão 0.3.0 publicada no GitHub com licença MIT, em português, inglês e espanhol",
+      "deployment": "Versão 0.4.0 publicada no GitHub com licença MIT, em português, inglês e espanhol",
       "link": {
         "label": "Código e download no GitHub",
         "url": "https://github.com/RyanLucasC/FanSentry"
