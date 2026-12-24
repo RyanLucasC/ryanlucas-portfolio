@@ -108,6 +108,7 @@
       "lead": "O sistema que organiza a operação da RR Transportes e Terraplanagem.",
       "labels": {
         "problem": "O problema",
+        "process": "Como foi o processo",
         "decisions": "Decisões técnicas",
         "result": "Resultado",
         "code": "Código",
@@ -116,6 +117,24 @@
       "problem": [
         "A RR Transportes não tinha controle real do dinheiro que entrava e saía. A operação de 9 caminhões, com cerca de 85 viagens por mês, era registrada em planilhas, anotações em papel e mensagens de WhatsApp.",
         "No dia do pagamento, o financeiro gastava o dia inteiro, cerca de 8 horas, juntando essas informações para calcular comissões e conferir despesas. E saber quanto cada viagem e cada caminhão davam de resultado era quase impossível."
+      ],
+      "process": [
+        {
+          "title": "Uma parte de cada vez",
+          "text": "Comecei pelo painel e pelo registro das viagens e despesas, com Claude Code como ferramenta. Depois vieram o app sem sinal, a ficha do motorista, a conferência e as comissões. Piso da ANTT, vencimentos e notificações entraram em seguida."
+        },
+        {
+          "title": "Simples para quem dirige",
+          "text": "O motorista usa o app na estrada, muitas vezes com pressa. Por isso os botões são grandes, os textos são curtos e, em cada mudança, a regra foi não complicar o que já funcionava."
+        },
+        {
+          "title": "O número que não batia",
+          "text": "Em novembro, a média de diesel da frota saía perto da metade do esperado. Conferindo as viagens reais, achei a causa: o KM era anotado na entrega, só com a ida, mas o diesel incluía a volta vazia. A conta passou a usar o hodômetro do caminhão."
+        },
+        {
+          "title": "O app que reiniciava na foto",
+          "text": "Um motorista perdia o lançamento ao tirar a foto do recibo. A causa mais provável era o celular fechar o app para abrir a câmera. Agora o que foi digitado fica guardado, e um teste automático simula esse reinício."
+        }
       ],
       "decisions": [
         {
@@ -313,6 +332,7 @@
       "lead": "The system that runs operations at RR Transportes e Terraplanagem.",
       "labels": {
         "problem": "The problem",
+        "process": "How I built it",
         "decisions": "Technical decisions",
         "result": "Outcome",
         "code": "Code",
@@ -321,6 +341,24 @@
       "problem": [
         "RR Transportes had no real control over the money coming in and going out. The operation of 9 trucks, running about 85 trips a month, was tracked in spreadsheets, paper notes and WhatsApp messages.",
         "On payday, the finance team spent the whole day, about 8 hours, piecing that information together to calculate commissions and check expenses. Knowing how much each trip and each truck actually earned was close to impossible."
+      ],
+      "process": [
+        {
+          "title": "One part at a time",
+          "text": "I started with the dashboard and the trip and expense records, using Claude Code as a tool. Then came the offline app, the driver's trip sheet, the review step and commissions. ANTT minimum rates, expiry dates and notifications followed."
+        },
+        {
+          "title": "Simple for drivers",
+          "text": "Drivers use the app on the road, often in a hurry. So buttons are large, text is short and, with every change, the rule was not to complicate what already worked."
+        },
+        {
+          "title": "The number that looked wrong",
+          "text": "In November, the fleet's average fuel economy came out at about half of what was expected. Checking real trips, I found the cause: mileage was recorded at delivery, covering only the outbound leg, while the diesel included the empty return. The calculation now uses the truck's odometer."
+        },
+        {
+          "title": "The app that restarted on photos",
+          "text": "A driver kept losing entries when photographing a receipt. The most likely cause was the phone closing the app to open the camera. What was typed is now saved, and an automated test simulates that restart."
+        }
       ],
       "decisions": [
         {
