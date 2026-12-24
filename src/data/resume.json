@@ -171,12 +171,6 @@
       "name": "OrqSpace",
       "context": "Projeto pessoal",
       "summary": "Tarefas, agenda, hábitos e gastos costumam ficar em apps separados, e anotar cada compra à mão cansa. O OrqSpace junta tudo num painel. No Android, ele lê o aviso do banco e lança a compra sozinho, e o assistente avisa antes de uma conta vencer. Está em produção, no navegador, no Android e no Windows.",
-      "metrics": [
-        {
-          "value": "+850",
-          "label": "testes automatizados a cada mudança, dos cálculos ao uso no navegador"
-        }
-      ],
       "highlights": [
         "Comecei definindo por escrito a arquitetura, a API e as regras de segurança. Depois entreguei em etapas, com Claude Code e Antigravity como ferramentas",
         "Escolhi manter o servidor a custo zero. O plano gratuito permite 50 chamadas externas por execução, então as sincronizações entram numa fila e continuam na rodada seguinte",

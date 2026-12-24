@@ -171,12 +171,6 @@
       "name": "OrqSpace",
       "context": "Personal project",
       "summary": "Tasks, calendar, habits and spending usually live in separate apps, and typing in every purchase gets tiring. OrqSpace brings it all into one dashboard. On Android, it reads the bank notification and logs the purchase by itself, and the assistant warns you before a bill is due. It is live in production, in the browser, on Android and on Windows.",
-      "metrics": [
-        {
-          "value": "850+",
-          "label": "automated tests on every change, from calculations to real browser use"
-        }
-      ],
       "highlights": [
         "I started by writing down the architecture, the API and the security rules. Then I delivered in stages, using Claude Code and Antigravity as tools",
         "I chose to keep the server at zero cost. The free plan allows 50 external calls per run, so syncs go into a queue and continue in the next round",
