@@ -252,9 +252,9 @@
         }
       ],
       "highlights": [
-        "I analyzed Dell's program and set the safety rules before writing code",
-        "I built a simulated laptop to test failures without risk, then validated on the real device",
-        "More than 130 tests run on every change on GitHub Actions, which also publishes each version"
+        "I started by analyzing Dell's program and setting safety rules, because a mistake in fan control can overheat the laptop",
+        "I built a simulated laptop to test failures without risk, then validated the sensor readings and keyboard colors on the real device",
+        "More than 130 automated tests run on GitHub Actions on every change, and it builds and publishes each version"
       ],
       "architectureTitle": "How the program works",
       "architecture": [
@@ -419,8 +419,7 @@
       "area": "before",
       "highlights": [
         "Reviewed CT-e, MDF-e and delivery receipts for daily closing, billing and internal audits",
-        "Managed fleet entries and exits, logging times, routes and incidents for logistics management",
-        "Maintained and organized the office equipment (computers, printers and peripherals)"
+        "Managed fleet entries and exits, logging times, routes and incidents for logistics management"
       ],
       "details": [
         "Tracked fleet arrivals and departures and checked freight documents (CT-e, MDF-e) and delivery receipts for billing and internal audits",
@@ -434,9 +433,7 @@
       "period": "Jul 2021 – Jul 2022",
       "area": "before",
       "highlights": [
-        "Built order-tracking spreadsheets connecting the sales team and the warehouse",
-        "Reviewed invoices, sales orders and amounts before billing",
-        "Kept customer and supplier records accurate and up to date for sales documents"
+        "Built order-tracking spreadsheets connecting the sales team and the warehouse"
       ],
       "details": [
         "Built order-tracking spreadsheets shared by sales and the warehouse, and checked invoices and amounts before billing"
