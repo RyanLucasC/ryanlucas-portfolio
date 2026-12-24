@@ -254,7 +254,7 @@
       "highlights": [
         "I started by analyzing Dell's program and setting safety rules, because a mistake in fan control can overheat the laptop",
         "I built a simulated laptop to test failures without risk, then validated the sensor readings and keyboard colors on the real device",
-        "More than 130 automated tests run on GitHub Actions on every change, and it builds and publishes each version"
+        "Tests run automatically on GitHub Actions on every change, and it builds and publishes each version"
       ],
       "architectureTitle": "How the program works",
       "architecture": [

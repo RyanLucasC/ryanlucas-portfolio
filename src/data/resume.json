@@ -254,7 +254,7 @@
       "highlights": [
         "Comecei analisando o programa da Dell e definindo regras de segurança, porque um erro no controle das ventoinhas pode superaquecer o notebook",
         "Criei um notebook simulado para testar falhas sem risco e depois validei a leitura dos sensores e as cores do teclado no aparelho real",
-        "Mais de 130 testes automatizados rodam no GitHub Actions a cada mudança, e é ele que gera e publica cada versão"
+        "Os testes rodam sozinhos no GitHub Actions a cada mudança, e é ele que gera e publica cada versão"
       ],
       "architectureTitle": "Como o programa funciona",
       "architecture": [
