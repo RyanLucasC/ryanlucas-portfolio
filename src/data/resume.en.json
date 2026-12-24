@@ -105,9 +105,9 @@
         }
       ],
       "highlights": [
-        "Shows what is left from each trip and each truck, after diesel, commission and expenses",
-        "I fixed what only real use revealed: if the app restarts while taking a photo, drivers no longer lose what they typed",
-        "scrypt-hashed passwords, change auditing, tested daily backups and tests (pytest and Playwright) on GitHub Actions"
+        "The manager sees what is left from each trip and each truck, after diesel, commission and expenses",
+        "Average fuel economy came out at half. Checking real trips, I found the cause: mileage covered only the outbound leg, while diesel covered both",
+        "Backups run daily and go through a restore test every week. The pytest tests run on GitHub Actions on every change"
       ],
       "architectureTitle": "Production architecture, on a Linux VPS",
       "architecture": [

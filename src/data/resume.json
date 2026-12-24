@@ -105,9 +105,9 @@
         }
       ],
       "highlights": [
-        "Mostra quanto sobra em cada viagem e em cada caminhão, já descontados diesel, comissão e despesas",
-        "Corrigi o que só apareceu no uso real: se o app reinicia na hora da foto, o motorista não perde mais o que digitou",
-        "Senhas com scrypt, auditoria de alterações, backup diário testado e testes (pytest e Playwright) no GitHub Actions"
+        "O gestor vê quanto sobra em cada viagem e em cada caminhão, já descontados diesel, comissão e despesas",
+        "A média de diesel saía pela metade. Conferindo viagens reais, achei a causa: o KM contava só a ida, e o diesel, ida e volta",
+        "O backup é diário e passa por um teste de restauração toda semana. Os testes em pytest rodam no GitHub Actions a cada mudança"
       ],
       "architecture": [
         {
