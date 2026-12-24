@@ -240,20 +240,20 @@
     {
       "name": "FanSentry",
       "context": "Personal open source project",
-      "summary": "Dell's official program for gaming laptops, Alienware Command Center, is heavy for people who only want to follow temperature and fans. I built a lightweight Windows alternative that also controls the keyboard light and warns when the CPU fan does not respond. I wrote it in Rust.",
+      "summary": "Dell's official program for gaming laptops, Alienware Command Center, is heavy for people who only want to follow temperature and fans. I built a lightweight Windows alternative that also switches the fan mode on the Dell G15 5515, controls the keyboard light and warns when the CPU fan does not respond. I wrote it in Rust.",
       "metrics": [
         {
-          "value": "4 MB",
+          "value": "6 MB",
           "label": "of memory in the background. Alienware Command Center uses at least 340 MB on the same laptop"
         },
         {
-          "value": "16 MB",
+          "value": "17 MB",
           "label": "on disk, against 1.1 GB for Dell's program"
         }
       ],
       "highlights": [
         "I started by analyzing Dell's program and setting safety rules, because a mistake in fan control can overheat the laptop",
-        "I built a simulated laptop to test failures without risk, then validated the sensor readings and keyboard colors on the real device",
+        "I built a simulated laptop to test failures without risk, then validated the sensor readings, mode switching and keyboard colors on the real device",
         "Tests run automatically on GitHub Actions on every change, and it builds and publishes each version"
       ],
       "architectureTitle": "How the program works",
@@ -286,7 +286,7 @@
         "Claude Code"
       ],
       "status": "active",
-      "deployment": "Version 0.4.1 released on GitHub under the MIT license, in English, Portuguese and Spanish",
+      "deployment": "Version 0.5.1 released on GitHub under the MIT license, in English, Portuguese and Spanish",
       "link": {
         "label": "Source and download on GitHub",
         "url": "https://github.com/RyanLucasC/FanSentry"

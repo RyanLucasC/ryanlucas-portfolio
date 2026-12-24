@@ -240,20 +240,20 @@
     {
       "name": "FanSentry",
       "context": "Projeto pessoal, de código aberto",
-      "summary": "O programa oficial da Dell para notebooks gamer, o Alienware Command Center, é pesado para quem só quer acompanhar temperatura e ventoinhas. Criei uma alternativa leve para Windows, que também controla a luz do teclado e avisa quando a ventoinha do processador não responde. Desenvolvi em Rust.",
+      "summary": "O programa oficial da Dell para notebooks gamer, o Alienware Command Center, é pesado para quem só quer acompanhar temperatura e ventoinhas. Criei uma alternativa leve para Windows, que também troca o modo das ventoinhas no Dell G15 5515, controla a luz do teclado e avisa quando a ventoinha do processador não responde. Desenvolvi em Rust.",
       "metrics": [
         {
-          "value": "4 MB",
+          "value": "6 MB",
           "label": "de memória em segundo plano. O Alienware Command Center usa pelo menos 340 MB no mesmo notebook"
         },
         {
-          "value": "16 MB",
+          "value": "17 MB",
           "label": "em disco, contra 1,1 GB do programa da Dell"
         }
       ],
       "highlights": [
         "Comecei analisando o programa da Dell e definindo regras de segurança, porque um erro no controle das ventoinhas pode superaquecer o notebook",
-        "Criei um notebook simulado para testar falhas sem risco e depois validei a leitura dos sensores e as cores do teclado no aparelho real",
+        "Criei um notebook simulado para testar falhas sem risco e depois validei a leitura dos sensores, a troca de modo e as cores do teclado no aparelho real",
         "Os testes rodam sozinhos no GitHub Actions a cada mudança, e é ele que gera e publica cada versão"
       ],
       "architectureTitle": "Como o programa funciona",
@@ -286,7 +286,7 @@
         "Claude Code"
       ],
       "status": "active",
-      "deployment": "Versão 0.4.1 publicada no GitHub com licença MIT, em português, inglês e espanhol",
+      "deployment": "Versão 0.5.1 publicada no GitHub com licença MIT, em português, inglês e espanhol",
       "link": {
         "label": "Código e download no GitHub",
         "url": "https://github.com/RyanLucasC/FanSentry"
