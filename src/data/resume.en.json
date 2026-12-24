@@ -304,7 +304,7 @@
     {
       "name": "This portfolio",
       "context": "Resume as Code",
-      "summary": "The bilingual site and the PDF resume come from the same data file, and the build validates and publishes everything on its own. It includes Vega, an AI assistant that answers questions about my resume.",
+      "summary": "A website, a resume and their translations are usually updated by hand, in separate places, and soon start to contradict each other. Here, the content lives in one data file per language, and both the site and the PDF come from it, checked and published together. Visitors can also ask Vega, the AI assistant that answers from my resume.",
       "metrics": [
         {
           "value": "100",
@@ -312,9 +312,10 @@
         }
       ],
       "highlights": [
-        "The build blocks publishing if the data contains sensitive information, HTML or a non-HTTPS link",
-        "Vega runs on Cloudflare Workers AI, streams its answers and stores no conversations",
-        "Strict CSP, and all content works even without JavaScript"
+        "I started with the data and the validation rules. If something is missing in one language or sensitive data shows up, publishing is blocked",
+        "When I added Vega, the deploy failed and the previous version stayed live. I reproduced the error on my computer and changed the format of the data it reads",
+        "Vega sometimes returned blank answers because the model spent its limit on reasoning. I turned that step off and added a second model as backup",
+        "The content shows up even without JavaScript, and Vega stores no conversations"
       ],
       "architectureTitle": "How the site is generated",
       "architecture": [

@@ -304,7 +304,7 @@
     {
       "name": "Este portfólio",
       "context": "Resume as Code",
-      "summary": "O site bilíngue e o currículo em PDF saem do mesmo arquivo de dados, e o build valida e publica tudo sozinho. Inclui a Vega, uma assistente com IA que responde sobre o meu currículo.",
+      "summary": "Site, currículo e versão em inglês costumam ser atualizados à mão, em lugares separados, e logo passam a se contradizer. Aqui, o conteúdo fica num arquivo de dados por idioma, e dele saem o site e o PDF, conferidos e publicados juntos. Quem visita também pode perguntar à Vega, a assistente com IA que responde com base no meu currículo.",
       "metrics": [
         {
           "value": "100",
@@ -312,9 +312,10 @@
         }
       ],
       "highlights": [
-        "O build bloqueia a publicação se os dados tiverem informação sensível, HTML ou link sem HTTPS",
-        "A Vega roda no Workers AI da Cloudflare, responde em streaming e não guarda conversas",
-        "CSP rígida e conteúdo que funciona mesmo sem JavaScript"
+        "Comecei pelos dados e pelas regras de conferência. Se algo faltar em um dos idiomas ou aparecer um dado sensível, a publicação é bloqueada",
+        "Quando adicionei a Vega, a publicação falhou e a versão anterior continuou no ar. Reproduzi o erro no meu computador e mudei o formato dos dados que ela lê",
+        "A Vega às vezes respondia em branco, porque o modelo gastava o limite raciocinando. Desliguei essa etapa e deixei um segundo modelo de reserva",
+        "O conteúdo aparece mesmo sem JavaScript, e a Vega não guarda as conversas"
       ],
       "tags": [
         "Astro",
