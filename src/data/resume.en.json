@@ -302,6 +302,78 @@
       }
     },
     {
+      "name": "Travessia",
+      "context": "Personal project, for my own studies",
+      "summary": "My study plans were scattered across documents, notes and chats, and one question had no quick answer: what is the next step? Travessia brings it all into one sequence, with practice exams and review questions. Each plan is a mountain in the style of a Japanese woodblock print, and the trail climbs as the study moves forward. It works on desktop and on the phone, even offline.",
+      "metrics": [
+        {
+          "value": "2,605",
+          "label": "questions in 76 practice exams, with every option explained"
+        },
+        {
+          "value": "1,675",
+          "label": "review questions, repeated at intervals from 1 to 70 days"
+        }
+      ],
+      "highlights": [
+        "I started by comparing planners, roadmaps and review apps. I decided to keep only the order of study, without deadlines or goals that turn into pressure",
+        "Changing a plan on two devices while offline could undo what was already completed. Now each item stores when its content changed and when its position changed, and the newest of each one wins",
+        "A connected AI adjusts the plans through chat. Its changes follow the app rules, are applied all or none, and can be undone",
+        "The questions were written with AI, and each one links to a source. A validator blocks repeated text and options without an explanation"
+      ],
+      "architectureTitle": "Production architecture, on Cloudflare",
+      "architecture": [
+        {
+          "layer": "Clients",
+          "items": [
+            "Installable PWA",
+            "offline use"
+          ]
+        },
+        {
+          "layer": "Server",
+          "items": [
+            "Cloudflare Pages Functions"
+          ]
+        },
+        {
+          "layer": "Data",
+          "items": [
+            "on the person's device",
+            "encrypted copy on Cloudflare D1"
+          ]
+        },
+        {
+          "layer": "Integrations",
+          "items": [
+            "Claude and Antigravity, over MCP"
+          ]
+        }
+      ],
+      "tags": [
+        "JavaScript",
+        "PWA",
+        "Cloudflare",
+        "MCP",
+        "Claude Code"
+      ],
+      "status": "active",
+      "shots": {
+        "name": "travessia",
+        "desktop": {
+          "width": 1440,
+          "height": 810,
+          "alt": "Travessia Today screen on desktop, with one mountain per study plan and the next activity"
+        },
+        "phone": {
+          "width": 600,
+          "height": 1298,
+          "alt": "Travessia practice exam on a phone, with the right answer and an explanation for every option"
+        },
+        "note": "Screens show demo study plans."
+      }
+    },
+    {
       "name": "This portfolio",
       "context": "Resume as Code",
       "summary": "A website, a resume and their translations are usually updated by hand, in separate places, and soon start to contradict each other. Here, the content lives in one data file per language, and both the site and the PDF come from it, checked and published together. Visitors can also ask Vega, the AI assistant that answers from my resume.",

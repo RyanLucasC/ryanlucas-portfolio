@@ -302,6 +302,78 @@
       }
     },
     {
+      "name": "Travessia",
+      "context": "Projeto pessoal, para o meu próprio estudo",
+      "summary": "Meus planos de estudo estavam espalhados em documentos, notas e conversas, e faltava responder rápido a uma pergunta: qual é o próximo passo? O Travessia junta tudo em uma sequência, com simulados e perguntas de revisão. Cada plano é uma montanha em estilo de gravura japonesa, e a trilha sobe conforme o estudo avança. Funciona no computador e no celular, mesmo sem internet.",
+      "metrics": [
+        {
+          "value": "2.605",
+          "label": "questões em 76 simulados, com cada alternativa explicada"
+        },
+        {
+          "value": "1.675",
+          "label": "perguntas de revisão, repetidas em intervalos de 1 a 70 dias"
+        }
+      ],
+      "highlights": [
+        "Comecei comparando planners, roadmaps e apps de revisão. Decidi guardar só a ordem do estudo, sem prazos nem metas que viram cobrança",
+        "Mudar um plano em dois aparelhos sem internet podia desfazer o que já estava concluído. Agora cada item guarda a hora da mudança de conteúdo e a da mudança de lugar, e vale a mais nova de cada uma",
+        "Uma IA conectada ajusta os planos pelo chat. As mudanças seguem as regras do app, entram todas ou nenhuma e podem ser desfeitas",
+        "As questões foram escritas com IA, e cada uma traz o link de uma fonte. Um validador barra texto repetido e alternativa sem explicação"
+      ],
+      "architectureTitle": "Arquitetura em produção, no Cloudflare",
+      "architecture": [
+        {
+          "layer": "Clientes",
+          "items": [
+            "PWA instalável",
+            "uso sem internet"
+          ]
+        },
+        {
+          "layer": "Servidor",
+          "items": [
+            "Cloudflare Pages Functions"
+          ]
+        },
+        {
+          "layer": "Dados",
+          "items": [
+            "aparelho da pessoa",
+            "cópia cifrada no Cloudflare D1"
+          ]
+        },
+        {
+          "layer": "Integrações",
+          "items": [
+            "Claude e Antigravity, por MCP"
+          ]
+        }
+      ],
+      "tags": [
+        "JavaScript",
+        "PWA",
+        "Cloudflare",
+        "MCP",
+        "Claude Code"
+      ],
+      "status": "active",
+      "shots": {
+        "name": "travessia",
+        "desktop": {
+          "width": 1440,
+          "height": 810,
+          "alt": "Tela Hoje do Travessia no computador, com uma montanha por plano de estudo e a próxima atividade"
+        },
+        "phone": {
+          "width": 600,
+          "height": 1298,
+          "alt": "Simulado do Travessia no celular, com a resposta certa e a explicação de cada alternativa"
+        },
+        "note": "Telas com planos de demonstração."
+      }
+    },
+    {
       "name": "Este portfólio",
       "context": "Resume as Code",
       "summary": "Site, currículo e versão em inglês costumam ser atualizados à mão, em lugares separados, e logo passam a se contradizer. Aqui, o conteúdo fica num arquivo de dados por idioma, e dele saem o site e o PDF, conferidos e publicados juntos. Quem visita também pode perguntar à Vega, a assistente com IA que responde com base no meu currículo.",
