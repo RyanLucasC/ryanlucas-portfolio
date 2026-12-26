@@ -4,7 +4,7 @@ import { UI } from '../lib/i18n.mjs';
 import { contentUpdatedAt } from '../lib/updated.mjs';
 
 // Páginas publicadas nos dois idiomas, relativas à raiz de cada idioma.
-const PAGES = ['', 'erp/'];
+const PAGES = ['', 'erp/', 'travessia/'];
 
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 

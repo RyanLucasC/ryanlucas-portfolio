@@ -358,6 +358,10 @@
         "Claude Code"
       ],
       "status": "active",
+      "gallery": {
+        "label": "See the case study and screens",
+        "page": "travessia/"
+      },
       "shots": {
         "name": "travessia",
         "desktop": {

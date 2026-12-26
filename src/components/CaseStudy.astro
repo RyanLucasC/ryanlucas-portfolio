@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import gallery from '../data/erp-gallery.json';
+import erpGallery from '../data/erp-gallery.json';
+import travessiaGallery from '../data/travessia-gallery.json';
 import pt from '../data/resume.json';
 import en from '../data/resume.en.json';
 import { UI } from '../lib/i18n.mjs';
@@ -9,15 +10,22 @@ type Item = { slug: string; title: string; text?: string };
 type Group = { title?: string; items: Item[] };
 type Section = { id: string; title: string; intro: string; layout: 'desktop' | 'phone'; groups: Group[] };
 
-const { lang } = Astro.props as { lang: 'pt' | 'en' };
+// Cada estudo de caso: os textos e as telas, e a proporção das molduras. As telas ficam em public/<nome>/.
+const CASES = {
+  erp: { gallery: erpGallery, desktop: 'aspect-[1568/726]', phone: 'aspect-[455/726]' },
+  travessia: { gallery: travessiaGallery, desktop: 'aspect-[1568/992]', phone: 'aspect-[600/1298]' },
+};
+const { lang, name } = Astro.props as { lang: 'pt' | 'en'; name: keyof typeof CASES };
+const { gallery, desktop, phone } = CASES[name];
+const page = `${name}/`;
 const t = UI[lang];
 const g = gallery[lang];
 const sections = g.sections as Section[];
 const c = g.case;
 // A arquitetura vem do mesmo currículo que alimenta o resto do site.
-const erp = (lang === 'en' ? en : pt).projects.find((project) => project.gallery?.page === 'erp/')!;
+const project = (lang === 'en' ? en : pt).projects.find((p) => p.gallery?.page === page)!;
 const sizes = gallery.sizes as Record<string, [number, number]>;
-const src = (slug: string, width: number) => `/erp/${slug}-${width}.webp`;
+const src = (slug: string, width: number) => `/${name}/${slug}-${width}.webp`;
 const count = (section: Section) => section.groups.reduce((sum, group) => sum + group.items.length, 0);
 // Em grupos com número ímpar de telas, a primeira ocupa a largura toda e a grade fecha sem buraco.
 const wide = (group: Group, i: number) => group.items.length % 2 === 1 && i === 0;
@@ -29,11 +37,11 @@ const eager = () => {
 };
 ---
 
-<Base lang={lang} title={`${c.title} | Ryan Lucas`} description={c.lead} page="erp/">
+<Base lang={lang} title={`${c.title} | Ryan Lucas`} description={c.lead} page={page}>
   <header class="frame pt-5">
     <nav class="flex items-baseline justify-between text-small" aria-label={t.navLabel}>
       <a class="text-link font-medium" href={t.path}>{g.back}</a>
-      <a class="text-link" href={`${t.switch.href}erp/`} hreflang={t.switch.lang} lang={t.switch.lang} aria-label={t.switch.aria}>
+      <a class="text-link" href={`${t.switch.href}${page}`} hreflang={t.switch.lang} lang={t.switch.lang} aria-label={t.switch.aria}>
         {t.switch.label}
       </a>
     </nav>
@@ -77,10 +85,10 @@ const eager = () => {
     </div>
 
     <div class="mt-16 grid gap-x-10 gap-y-6 border-t border-edge pt-6 md:grid-cols-[1fr_3fr]">
-      <h2 class="text-lead! leading-tight! tracking-tight!">{erp.architectureTitle}</h2>
+      <h2 class="text-lead! leading-tight! tracking-tight!">{project.architectureTitle}</h2>
       <dl class="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
         {
-          erp.architecture.map((layer) => (
+          project.architecture!.map((layer) => (
             <div>
               <dt class="text-small text-muted">{layer.layer}</dt>
               {layer.items.map((item) => <dd class="mt-2 leading-snug">{item}</dd>)}
@@ -136,8 +144,8 @@ const eager = () => {
                     return (
                       <figure class:list={['flex flex-col gap-4', wide(group, i) && 'lg:col-span-2']}>
                         <a href={src(item.slug, 1568)} class="block bg-surface p-2" aria-label={`${g.open}: ${item.title}`}>
-                          {/* Proporção fixa: as prints têm 726 ou 772 px de altura e ficariam desiguais lado a lado. */}
-                          <span class="block aspect-[1568/726] overflow-hidden">
+                          {/* Proporção fixa: no ERP, as telas têm 726 ou 772 px de altura e ficariam desiguais lado a lado. */}
+                          <span class:list={['block overflow-hidden', desktop]}>
                             <img
                               src={src(item.slug, 1568)}
                               srcset={`${src(item.slug, 800)} 800w, ${src(item.slug, 1568)} 1568w`}
@@ -169,7 +177,7 @@ const eager = () => {
                   return (
                     <figure class="flex flex-col gap-4">
                       <a href={src(item.slug, width)} class="block bg-surface p-2" aria-label={`${g.open}: ${item.title}`}>
-                        <span class="block aspect-[455/726] overflow-hidden">
+                        <span class:list={['block overflow-hidden', phone]}>
                           <img
                             src={src(item.slug, width)}
                             width={width}

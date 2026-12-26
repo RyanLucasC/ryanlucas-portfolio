@@ -358,6 +358,10 @@
         "Claude Code"
       ],
       "status": "active",
+      "gallery": {
+        "label": "Ver o estudo de caso e as telas",
+        "page": "travessia/"
+      },
       "shots": {
         "name": "travessia",
         "desktop": {

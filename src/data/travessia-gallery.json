@@ -1,0 +1,470 @@
+{
+  "sizes": {
+    "hoje": [
+      1568,
+      992
+    ],
+    "planos": [
+      1568,
+      992
+    ],
+    "plano": [
+      1568,
+      992
+    ],
+    "questao": [
+      1568,
+      992
+    ],
+    "simulados": [
+      1568,
+      992
+    ],
+    "revisar": [
+      1568,
+      992
+    ],
+    "progresso": [
+      1568,
+      992
+    ],
+    "tanuki": [
+      1568,
+      992
+    ],
+    "hoje-escuro": [
+      1568,
+      992
+    ],
+    "questao-escuro": [
+      1568,
+      992
+    ],
+    "app-hoje": [
+      600,
+      1298
+    ],
+    "app-foco": [
+      600,
+      1298
+    ],
+    "app-focando": [
+      600,
+      1298
+    ],
+    "app-questao": [
+      600,
+      1298
+    ],
+    "app-tanuki": [
+      600,
+      1298
+    ],
+    "app-progresso": [
+      600,
+      1298
+    ],
+    "app-hoje-escuro": [
+      600,
+      1298
+    ],
+    "app-plano-escuro": [
+      600,
+      1298
+    ]
+  },
+  "pt": {
+    "intro": "O app no computador e no celular, tela a tela, com planos de demonstração. Na conversa com o Tanuki, a resposta da IA foi simulada para a foto.",
+    "back": "Voltar ao portfólio",
+    "open": "Abrir em tamanho real",
+    "screens": "telas",
+    "jump": "Ir para",
+    "case": {
+      "title": "Travessia: estudo de caso",
+      "lead": "O app que junta os meus planos de estudo e mostra o próximo passo.",
+      "labels": {
+        "problem": "O problema",
+        "process": "Como foi o processo",
+        "decisions": "Decisões técnicas",
+        "result": "Resultado",
+        "code": "Código",
+        "screens": "Telas do app"
+      },
+      "problem": [
+        "Meus planos de estudo estavam espalhados em documentos, notas e conversas. Para sentar e estudar, eu precisava antes descobrir de onde continuar.",
+        "Faltava responder rápido a uma pergunta: qual é o próximo passo?"
+      ],
+      "process": [
+        {
+          "title": "Primeiro, a comparação",
+          "text": "Analisei agendas digitais, roadmaps e apps de revisão. Cada um resolvia uma parte. Decidi juntar tudo em uma sequência, sem datas nem metas, com o próximo passo de cada plano sempre à vista."
+        },
+        {
+          "title": "Uma montanha por plano",
+          "text": "Queria enxergar o avanço sem ler números. Cada plano virou uma montanha em estilo de gravura japonesa: a tinta e a trilha vermelha sobem a encosta conforme as atividades são concluídas."
+        },
+        {
+          "title": "O cronômetro apressado",
+          "text": "No Foco, tocar em uma atividade já ligava o cronômetro. No uso, isso atrapalhava. Agora o toque só escolhe a atividade, e o tempo corre a partir do botão Começar."
+        },
+        {
+          "title": "O assistente que supunha demais",
+          "text": "O Tanuki, assistente do app, podia registrar um tempo que ninguém disse ou concluir a atividade errada. Passou a registrar só o que a pessoa contou, e cada mudança pode ser desfeita."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "Funciona sem internet",
+          "text": "Os dados ficam no aparelho, e o app abre mesmo sem conexão. É feito em HTML, CSS e JavaScript puros, sem dependências e sem etapa de compilação."
+        },
+        {
+          "title": "Dois aparelhos, uma versão",
+          "text": "Cada item guarda a hora da mudança de conteúdo e a da mudança de lugar, e vale a mais nova de cada uma. Assim, reordenar no celular não desfaz o que foi concluído no computador."
+        },
+        {
+          "title": "Dados cifrados antes de sair",
+          "text": "A sincronização cifra os planos no aparelho, e o banco guarda só texto cifrado. Quando uma IA é conectada, o servidor decifra os planos na memória, apenas durante cada pedido."
+        },
+        {
+          "title": "IA com limites",
+          "text": "As mudanças da IA seguem as mesmas regras do app e entram todas ou nenhuma. No Tanuki, excluir pede confirmação em um botão, e não em uma frase do modelo."
+        }
+      ],
+      "result": [
+        "Em produção no Cloudflare, no plano gratuito, com acesso por senha. Funciona no computador e no celular.",
+        "76 simulados com 2.605 questões e 1.675 perguntas de revisão. As questões foram escritas com IA, e cada uma traz a explicação das alternativas e o link de uma fonte.",
+        "Mais de 80 testes automáticos conferem as regras, a sincronização, a senha e o que a IA pode mudar."
+      ],
+      "code": "O código é privado, e o app pede senha porque é de uso pessoal. Posso mostrar os dois numa entrevista."
+    },
+    "sections": [
+      {
+        "id": "computador",
+        "title": "No computador",
+        "intro": "A sequência de estudo, os simulados, a revisão e o progresso.",
+        "layout": "desktop",
+        "groups": [
+          {
+            "title": "O próximo passo",
+            "items": [
+              {
+                "slug": "hoje",
+                "title": "Hoje",
+                "text": "A tela que abre primeiro. Cada plano é uma montanha, e a trilha vermelha mostra até onde ele foi. Embaixo fica a próxima atividade, pronta para começar ou concluir. Quem tem pouco tempo escolhe a duração, e o app monta a sessão."
+              },
+              {
+                "slug": "planos",
+                "title": "Planos",
+                "text": "Todos os planos com o avanço e a próxima atividade de cada um. A ilustração mostra o assunto do curso."
+              },
+              {
+                "slug": "plano",
+                "title": "Dentro de um plano",
+                "text": "As etapas e as atividades em ordem. Dá para mover, editar, remover e desfazer cada mudança."
+              }
+            ]
+          },
+          {
+            "title": "Praticar e revisar",
+            "items": [
+              {
+                "slug": "questao",
+                "title": "Questão corrigida",
+                "text": "No modo Treino, a explicação aparece na hora, também para as alternativas erradas. No modo Prova, a correção vem só no fim."
+              },
+              {
+                "slug": "simulados",
+                "title": "Simulados",
+                "text": "Os simulados ficam agrupados por certificação ou curso. A lista mostra só os que pertencem aos planos da pessoa."
+              },
+              {
+                "slug": "revisar",
+                "title": "Revisar",
+                "text": "Perguntas repetidas em intervalos de 1 a 70 dias, conforme os acertos. A pessoa escolhe quantas novas entram por vez."
+              }
+            ]
+          },
+          {
+            "title": "Acompanhar e ajustar",
+            "items": [
+              {
+                "slug": "progresso",
+                "title": "Progresso",
+                "text": "Resumo da semana, horas estudadas e dias de estudo. As horas são só um registro, sem meta."
+              },
+              {
+                "slug": "tanuki",
+                "title": "Tanuki, o assistente",
+                "text": "A pessoa conta o que estudou, e ele ajusta o plano. A mudança aparece na conversa com um botão para desfazer."
+              }
+            ]
+          },
+          {
+            "title": "Tema escuro",
+            "items": [
+              {
+                "slug": "hoje-escuro",
+                "title": "Hoje no tema escuro",
+                "text": "A mesma paisagem à noite, com o índigo das gravuras."
+              },
+              {
+                "slug": "questao-escuro",
+                "title": "Questão no tema escuro",
+                "text": "A leitura de questões longas também funciona no escuro."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "celular",
+        "title": "No celular",
+        "intro": "O mesmo app, instalado na tela inicial e com os mesmos dados.",
+        "layout": "phone",
+        "groups": [
+          {
+            "items": [
+              {
+                "slug": "app-hoje",
+                "title": "Hoje",
+                "text": "As montanhas e a próxima atividade, com os botões ao alcance do polegar."
+              },
+              {
+                "slug": "app-foco",
+                "title": "Escolher o foco",
+                "text": "Tocar em uma atividade só a seleciona. O tempo começa no botão."
+              },
+              {
+                "slug": "app-focando",
+                "title": "Foco em andamento",
+                "text": "O tempo continua certo com a tela bloqueada, e as horas são registradas no fim."
+              },
+              {
+                "slug": "app-questao",
+                "title": "Questão corrigida",
+                "text": "Cada alternativa com a sua explicação."
+              },
+              {
+                "slug": "app-tanuki",
+                "title": "Tanuki",
+                "text": "A atividade é concluída pela conversa, e dá para desfazer."
+              },
+              {
+                "slug": "app-progresso",
+                "title": "Progresso",
+                "text": "O que foi concluído na semana e por onde seguir."
+              },
+              {
+                "slug": "app-hoje-escuro",
+                "title": "Hoje no tema escuro",
+                "text": "A paisagem noturna no celular."
+              },
+              {
+                "slug": "app-plano-escuro",
+                "title": "Plano no tema escuro",
+                "text": "As etapas do plano e o que já foi feito."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "intro": "The app on desktop and on the phone, screen by screen, with demo study plans. The interface is in Portuguese. In the chat with Tanuki, the AI reply was simulated for the screenshot.",
+    "back": "Back to the portfolio",
+    "open": "Open full size",
+    "screens": "screens",
+    "jump": "Jump to",
+    "case": {
+      "title": "Travessia: case study",
+      "lead": "The app that brings my study plans together and shows the next step.",
+      "labels": {
+        "problem": "The problem",
+        "process": "How I built it",
+        "decisions": "Technical decisions",
+        "result": "Outcome",
+        "code": "Code",
+        "screens": "App screens"
+      },
+      "problem": [
+        "My study plans were scattered across documents, notes and chats. Before I could sit down and study, I had to work out where I had stopped.",
+        "One question had no quick answer: what is the next step?"
+      ],
+      "process": [
+        {
+          "title": "Comparison first",
+          "text": "I looked at digital planners, roadmaps and review apps. Each one solved a part. I decided to bring everything into one sequence, without dates or goals, with the next step of each plan always in sight."
+        },
+        {
+          "title": "One mountain per plan",
+          "text": "I wanted to see progress without reading numbers. Each plan became a mountain in the style of a Japanese woodblock print: the ink and the red trail climb the slope as activities are completed."
+        },
+        {
+          "title": "The timer in a hurry",
+          "text": "In Focus, tapping an activity used to start the timer right away, which got in the way. Now a tap only selects the activity, and time runs from the Start button."
+        },
+        {
+          "title": "The assistant that assumed too much",
+          "text": "Tanuki, the app assistant, could log time nobody mentioned or complete the wrong activity. It now logs only what the person said, and every change can be undone."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "Works offline",
+          "text": "Data lives on the device, and the app opens even without a connection. It is plain HTML, CSS and JavaScript, with no dependencies and no build step."
+        },
+        {
+          "title": "Two devices, one version",
+          "text": "Each item stores when its content changed and when its position changed, and the newest of each one wins. Reordering on the phone does not undo what was completed on the computer."
+        },
+        {
+          "title": "Data encrypted before it leaves",
+          "text": "Sync encrypts the plans on the device, and the database stores only encrypted text. When an AI is connected, the server decrypts the plans in memory, only during each request."
+        },
+        {
+          "title": "AI with limits",
+          "text": "AI changes follow the same rules as the app and are applied all or none. In Tanuki, deleting asks for confirmation on a button, not in a sentence from the model."
+        }
+      ],
+      "result": [
+        "In production on Cloudflare, on the free plan, behind a password. It works on desktop and on the phone.",
+        "76 practice exams with 2,605 questions, plus 1,675 review questions. The exam questions were written with AI, and each one explains its options and links to a source.",
+        "More than 80 automated tests check the rules, the sync, the password and what the AI is allowed to change."
+      ],
+      "code": "The code is private, and the app asks for a password because it is for personal use. I can walk through both in an interview."
+    },
+    "sections": [
+      {
+        "id": "computador",
+        "title": "On desktop",
+        "intro": "The study sequence, practice exams, review and progress.",
+        "layout": "desktop",
+        "groups": [
+          {
+            "title": "The next step",
+            "items": [
+              {
+                "slug": "hoje",
+                "title": "Today",
+                "text": "The first screen to open. Each plan is a mountain, and the red trail shows how far it has gone. Below is the next activity, ready to start or complete. With little time, the person picks a duration and the app builds the session."
+              },
+              {
+                "slug": "planos",
+                "title": "Plans",
+                "text": "All plans with their progress and next activity. The illustration shows the subject of the course."
+              },
+              {
+                "slug": "plano",
+                "title": "Inside a plan",
+                "text": "Stages and activities in order. Each one can be moved, edited or removed, and every change can be undone."
+              }
+            ]
+          },
+          {
+            "title": "Practice and review",
+            "items": [
+              {
+                "slug": "questao",
+                "title": "Graded question",
+                "text": "In Practice mode, the explanation appears right away, for wrong options too. In Exam mode, grading comes only at the end."
+              },
+              {
+                "slug": "simulados",
+                "title": "Practice exams",
+                "text": "Exams are grouped by certification or course. The list shows only the ones that belong to the person’s plans."
+              },
+              {
+                "slug": "revisar",
+                "title": "Review",
+                "text": "Questions repeated at intervals from 1 to 70 days, depending on the answers. The person picks how many new ones come in at a time."
+              }
+            ]
+          },
+          {
+            "title": "Track and adjust",
+            "items": [
+              {
+                "slug": "progresso",
+                "title": "Progress",
+                "text": "Weekly summary, hours studied and study days. Hours are only a record, with no goal."
+              },
+              {
+                "slug": "tanuki",
+                "title": "Tanuki, the assistant",
+                "text": "The person says what they studied, and it adjusts the plan. The change shows up in the chat with a button to undo it."
+              }
+            ]
+          },
+          {
+            "title": "Dark theme",
+            "items": [
+              {
+                "slug": "hoje-escuro",
+                "title": "Today in dark theme",
+                "text": "The same landscape at night, in the indigo of the prints."
+              },
+              {
+                "slug": "questao-escuro",
+                "title": "Question in dark theme",
+                "text": "Long questions are easy to read in the dark too."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "celular",
+        "title": "On the phone",
+        "intro": "The same app, installed on the home screen and with the same data.",
+        "layout": "phone",
+        "groups": [
+          {
+            "items": [
+              {
+                "slug": "app-hoje",
+                "title": "Today",
+                "text": "The mountains and the next activity, with buttons within thumb reach."
+              },
+              {
+                "slug": "app-foco",
+                "title": "Choosing the focus",
+                "text": "Tapping an activity only selects it. Time starts on the button."
+              },
+              {
+                "slug": "app-focando",
+                "title": "Focus running",
+                "text": "The timer stays right with the screen locked, and hours are logged at the end."
+              },
+              {
+                "slug": "app-questao",
+                "title": "Graded question",
+                "text": "Every option with its explanation."
+              },
+              {
+                "slug": "app-tanuki",
+                "title": "Tanuki",
+                "text": "The activity is completed through chat, and it can be undone."
+              },
+              {
+                "slug": "app-progresso",
+                "title": "Progress",
+                "text": "What was completed this week and where to go next."
+              },
+              {
+                "slug": "app-hoje-escuro",
+                "title": "Today in dark theme",
+                "text": "The night landscape on the phone."
+              },
+              {
+                "slug": "app-plano-escuro",
+                "title": "Plan in dark theme",
+                "text": "The stages of the plan and what is already done."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
