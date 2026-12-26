@@ -1,0 +1,498 @@
+{
+  "sizes": {
+    "hoje": [
+      1568,
+      992
+    ],
+    "planejamento": [
+      1568,
+      992
+    ],
+    "habitos": [
+      1568,
+      992
+    ],
+    "financas": [
+      1568,
+      992
+    ],
+    "assinaturas": [
+      1568,
+      992
+    ],
+    "projecao": [
+      1568,
+      992
+    ],
+    "agenda": [
+      1568,
+      992
+    ],
+    "viagens": [
+      1568,
+      992
+    ],
+    "clientes": [
+      1568,
+      992
+    ],
+    "revisao": [
+      1568,
+      992
+    ],
+    "hoje-escuro": [
+      1568,
+      992
+    ],
+    "financas-escuro": [
+      1568,
+      992
+    ],
+    "app-hoje": [
+      600,
+      1298
+    ],
+    "app-tarefas": [
+      600,
+      1298
+    ],
+    "app-orq": [
+      600,
+      1298
+    ],
+    "app-conflito": [
+      600,
+      1298
+    ],
+    "app-assinaturas": [
+      600,
+      1298
+    ],
+    "app-habitos": [
+      600,
+      1298
+    ],
+    "app-viagens": [
+      600,
+      1298
+    ],
+    "app-hoje-escuro": [
+      600,
+      1298
+    ]
+  },
+  "pt": {
+    "intro": "O app no computador e no celular, tela a tela, com uma conta fictícia e dados de exemplo. Na conversa com o Orq, a resposta da IA foi simulada para a foto.",
+    "back": "Voltar ao portfólio",
+    "open": "Abrir em tamanho real",
+    "screens": "telas",
+    "jump": "Ir para",
+    "case": {
+      "title": "OrqSpace: estudo de caso",
+      "lead": "Tarefas, agenda, hábitos e gastos num só painel, no navegador, no Android e no Windows.",
+      "labels": {
+        "problem": "O problema",
+        "process": "Como foi o processo",
+        "decisions": "Decisões técnicas",
+        "result": "Resultado",
+        "code": "Código",
+        "screens": "Mais telas do app"
+      },
+      "problem": [
+        "Tarefas, agenda, hábitos e gastos costumam ficar em apps separados. Para saber como está o dia, é preciso abrir um por um.",
+        "Com o dinheiro é pior: anotar cada compra à mão cansa, e o controle acaba abandonado. Eu queria um painel só, que registrasse a compra sozinho e avisasse antes de uma conta vencer."
+      ],
+      "process": [
+        {
+          "title": "O contrato antes do código",
+          "text": "Comecei escrevendo a arquitetura, a API e as regras de segurança em um documento. Depois entreguei em etapas, e cada uma só terminava com os testes passando e o registro do que faltava."
+        },
+        {
+          "title": "Conectar em um botão",
+          "text": "Ligar outros serviços pedia códigos e chaves. Refiz a tela: cada conexão mostra o nome, a situação e um botão. No Telegram, o botão já abre a conversa com o código pronto. O que é técnico ficou em Avançado."
+        },
+        {
+          "title": "O Pix que não entrou",
+          "text": "Um Pix meu não apareceu no app, e nenhum erro foi mostrado. O aviso do banco nem tinha chegado ao servidor. Não consegui confirmar a causa no celular, então o app passou a religar a leitura, recuperar os avisos ainda na barra e mostrar o que fez com o último."
+        },
+        {
+          "title": "As falhas em silêncio",
+          "text": "Depois desse caso, revisei o app inteiro atrás do que podia parar sem avisar. Conexão com problema e acesso revogado agora aparecem na tela, e o lembrete que falha volta para a fila."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "Servidor a custo zero",
+          "text": "O plano gratuito do Cloudflare limita cada execução. Por isso as sincronizações entram numa fila: o que não couber em uma rodada continua na seguinte, e a falha de uma pessoa não atrasa as outras."
+        },
+        {
+          "title": "A pessoa escolhe a versão",
+          "text": "Sem internet, as edições esperam no aparelho. Se o mesmo item mudou em outro lugar, o app não decide sozinho: mostra as duas versões e pergunta qual fica."
+        },
+        {
+          "title": "Um app, três lugares",
+          "text": "O Android e o Windows abrem o mesmo app do navegador, então uma melhoria chega a todos. Só o que depende do aparelho é feito à parte, como a leitura dos avisos do banco e os widgets."
+        },
+        {
+          "title": "IA com consentimento",
+          "text": "A IA gratuita só funciona depois do aceite, e quem preferir usa a própria chave, guardada cifrada. O que o Orq, o assistente, cria aparece na conversa com um botão para desfazer."
+        }
+      ],
+      "result": [
+        "Em produção no navegador, no Android e no Windows, com os mesmos dados em todos. Os aplicativos são baixados pelo próprio site.",
+        "No Android, a compra pode ser lançada pelo aviso do banco. Também dá para importar o extrato, fotografar o comprovante ou escrever em uma linha.",
+        "O servidor funciona no plano gratuito do Cloudflare. A cada envio de código, testes automáticos conferem os cálculos e o uso no navegador."
+      ],
+      "code": "O código é privado. Posso mostrá-lo numa entrevista. O app está no ar e pode ser aberto pelo link."
+    },
+    "sections": [
+      {
+        "id": "computador",
+        "title": "No computador",
+        "intro": "O dia, o dinheiro e os projetos, com o mesmo menu em todas as telas.",
+        "layout": "desktop",
+        "groups": [
+          {
+            "title": "O dia",
+            "items": [
+              {
+                "slug": "hoje",
+                "title": "Hoje",
+                "text": "A tela que abre primeiro. Reúne as tarefas do dia, os hábitos e o saldo do mês, com atalhos para criar o que faltar. Um gasto pode ser escrito em uma linha, sem abrir formulário."
+              },
+              {
+                "slug": "planejamento",
+                "title": "Planejamento",
+                "text": "A semana dividida em manhã, tarde e noite. As tarefas podem ser arrastadas de um dia para outro."
+              },
+              {
+                "slug": "habitos",
+                "title": "Hábitos",
+                "text": "A semana, a sequência de dias seguidos e um mapa do ano para cada hábito."
+              }
+            ]
+          },
+          {
+            "title": "O dinheiro",
+            "items": [
+              {
+                "slug": "financas",
+                "title": "Finanças",
+                "text": "Saldo do mês, entradas, saídas e quanto dá para gastar por dia. O gráfico mostra se o ritmo atual cabe no orçamento."
+              },
+              {
+                "slug": "assinaturas",
+                "title": "Assinaturas",
+                "text": "Quanto ainda sai no mês e em que dia. O app avisa quando uma assinatura ficou mais cara."
+              },
+              {
+                "slug": "projecao",
+                "title": "Projeção",
+                "text": "O saldo previsto para os próximos meses. Em Posso comprar?, a linha do gráfico mostra o efeito de uma compra antes de ela ser feita."
+              }
+            ]
+          },
+          {
+            "title": "Compromissos, trabalho e viagens",
+            "items": [
+              {
+                "slug": "agenda",
+                "title": "Agenda",
+                "text": "Os compromissos do mês, com sincronização opcional com o Google Agenda nos dois sentidos."
+              },
+              {
+                "slug": "viagens",
+                "title": "Viagens",
+                "text": "Roteiro, reservas, checklist e despesas da viagem. A paisagem animada acompanha o destino e as datas."
+              },
+              {
+                "slug": "clientes",
+                "title": "Clientes",
+                "text": "Do primeiro contato ao cliente ativo. Marcar um pagamento cria a entrada em Finanças."
+              },
+              {
+                "slug": "revisao",
+                "title": "Revisão da semana",
+                "text": "O que foi feito, o que atrasou e quanto foi gasto, para planejar a semana seguinte."
+              }
+            ]
+          },
+          {
+            "title": "Tema escuro",
+            "items": [
+              {
+                "slug": "hoje-escuro",
+                "title": "Hoje no tema escuro",
+                "text": "A mesma tela em grafite, com o violeta só nos destaques."
+              },
+              {
+                "slug": "financas-escuro",
+                "title": "Finanças no tema escuro",
+                "text": "Verde para as entradas e cinza para as saídas, também legíveis no escuro."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "celular",
+        "title": "No celular",
+        "intro": "O mesmo app, com a navegação ao alcance do polegar e o Orq no centro da barra.",
+        "layout": "phone",
+        "groups": [
+          {
+            "items": [
+              {
+                "slug": "app-hoje",
+                "title": "Hoje",
+                "text": "O resumo do dia e as tarefas, com o botão para mudar de dia na própria linha."
+              },
+              {
+                "slug": "app-orq",
+                "title": "Conversa com o Orq",
+                "text": "Um pedido por texto vira compromisso ou gasto, e dá para desfazer."
+              },
+              {
+                "slug": "app-tarefas",
+                "title": "Planejamento",
+                "text": "Um dia por vez, com a semana no topo."
+              },
+              {
+                "slug": "app-conflito",
+                "title": "Duas versões",
+                "text": "O item mudou em outro aparelho, e a pessoa escolhe qual fica."
+              },
+              {
+                "slug": "app-assinaturas",
+                "title": "Assinaturas",
+                "text": "O calendário do que sai no mês, no tamanho da tela."
+              },
+              {
+                "slug": "app-habitos",
+                "title": "Hábitos",
+                "text": "Os sete dias da semana sem rolar para o lado."
+              },
+              {
+                "slug": "app-viagens",
+                "title": "Viagens",
+                "text": "A viagem em andamento, com a paisagem do destino."
+              },
+              {
+                "slug": "app-hoje-escuro",
+                "title": "Hoje no tema escuro",
+                "text": "O resumo do dia em grafite."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "intro": "The app on desktop and phone, screen by screen, with a fictional account and sample data. The app is in Portuguese. In the chat with Orq, the AI reply was simulated for the picture.",
+    "back": "Back to the portfolio",
+    "open": "Open full size",
+    "screens": "screens",
+    "jump": "Jump to",
+    "case": {
+      "title": "OrqSpace: case study",
+      "lead": "Tasks, calendar, habits and spending in one dashboard, in the browser, on Android and on Windows.",
+      "labels": {
+        "problem": "The problem",
+        "process": "How I built it",
+        "decisions": "Technical decisions",
+        "result": "Outcome",
+        "code": "Code",
+        "screens": "More app screens"
+      },
+      "problem": [
+        "Tasks, calendar, habits and spending usually live in separate apps. To know how the day looks, you have to open them one by one.",
+        "Money is worse: typing in every purchase gets tiring, and people give up on tracking. I wanted a single dashboard that logged the purchase by itself and warned me before a bill was due."
+      ],
+      "process": [
+        {
+          "title": "The contract before the code",
+          "text": "I started by writing the architecture, the API and the security rules in a document. Then I delivered in stages, and each one only ended with the tests passing and a record of what was left."
+        },
+        {
+          "title": "Connecting with one button",
+          "text": "Linking other services required codes and keys. I redid the screen: each connection shows its name, its status and one button. For Telegram, the button opens the chat with the code ready. The technical part moved to Advanced."
+        },
+        {
+          "title": "The Pix that never showed up",
+          "text": "One of my own Pix transfers did not appear in the app, and no error was shown. The bank notification had not even reached the server. I could not confirm the cause on the phone, so the app now restarts the reader, recovers notifications still in the tray and shows what it did with the last one."
+        },
+        {
+          "title": "Failures in silence",
+          "text": "After that case, I reviewed the whole app looking for anything that could stop without warning. Connection problems and revoked access now appear on screen, and a reminder that fails goes back to the queue."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "A server at zero cost",
+          "text": "The free Cloudflare plan limits each run. So syncs go into a queue: whatever does not fit in one round continues in the next, and one person's failure does not delay the others."
+        },
+        {
+          "title": "The person picks the version",
+          "text": "Offline edits wait on the device. If the same item changed somewhere else, the app does not decide by itself: it shows both versions and asks which one to keep."
+        },
+        {
+          "title": "One app, three places",
+          "text": "Android and Windows open the same app as the browser, so an improvement reaches everyone. Only what depends on the device is built separately, such as reading bank notifications and the widgets."
+        },
+        {
+          "title": "AI with consent",
+          "text": "The free AI only works after the person accepts it, and anyone can use their own key instead, stored encrypted. Whatever Orq, the assistant, creates appears in the chat with an undo button."
+        }
+      ],
+      "result": [
+        "Live in production in the browser, on Android and on Windows, with the same data everywhere. The apps are downloaded from the site itself.",
+        "On Android, a purchase can be logged from the bank notification. You can also import a statement, photograph a receipt or type it in one line.",
+        "The server runs on the free Cloudflare plan. On every code push, automated tests check the calculations and the use in the browser."
+      ],
+      "code": "The code is private. I can show it in an interview. The app is live and can be opened from the link."
+    },
+    "sections": [
+      {
+        "id": "computador",
+        "title": "On desktop",
+        "intro": "The day, the money and the projects, with the same menu on every screen.",
+        "layout": "desktop",
+        "groups": [
+          {
+            "title": "The day",
+            "items": [
+              {
+                "slug": "hoje",
+                "title": "Today",
+                "text": "The first screen to open. It brings together the day's tasks, the habits and the month balance, with shortcuts to create what is missing. An expense can be typed in one line, with no form."
+              },
+              {
+                "slug": "planejamento",
+                "title": "Planning",
+                "text": "The week split into morning, afternoon and evening. Tasks can be dragged from one day to another."
+              },
+              {
+                "slug": "habitos",
+                "title": "Habits",
+                "text": "The week, the streak of days in a row and a map of the year for each habit."
+              }
+            ]
+          },
+          {
+            "title": "The money",
+            "items": [
+              {
+                "slug": "financas",
+                "title": "Finances",
+                "text": "Month balance, income, expenses and how much can be spent per day. The chart shows whether the current pace fits the budget."
+              },
+              {
+                "slug": "assinaturas",
+                "title": "Subscriptions",
+                "text": "How much is still due this month and on which day. The app points out when a subscription got more expensive."
+              },
+              {
+                "slug": "projecao",
+                "title": "Forecast",
+                "text": "The expected balance for the coming months. In Posso comprar? (Can I buy it?), the chart line shows the effect of a purchase before it is made."
+              }
+            ]
+          },
+          {
+            "title": "Appointments, work and trips",
+            "items": [
+              {
+                "slug": "agenda",
+                "title": "Calendar",
+                "text": "The month's appointments, with optional two-way sync with Google Calendar."
+              },
+              {
+                "slug": "viagens",
+                "title": "Trips",
+                "text": "Itinerary, bookings, checklist and trip expenses. The animated landscape follows the destination and the dates."
+              },
+              {
+                "slug": "clientes",
+                "title": "Clients",
+                "text": "From first contact to active client. Marking a payment creates the income entry in Finances."
+              },
+              {
+                "slug": "revisao",
+                "title": "Weekly review",
+                "text": "What was done, what is late and how much was spent, to plan the next week."
+              }
+            ]
+          },
+          {
+            "title": "Dark theme",
+            "items": [
+              {
+                "slug": "hoje-escuro",
+                "title": "Today in the dark theme",
+                "text": "The same screen in graphite, with violet only on highlights."
+              },
+              {
+                "slug": "financas-escuro",
+                "title": "Finances in the dark theme",
+                "text": "Green for income and gray for expenses, readable in the dark too."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "celular",
+        "title": "On the phone",
+        "intro": "The same app, with navigation within thumb reach and Orq at the center of the bar.",
+        "layout": "phone",
+        "groups": [
+          {
+            "items": [
+              {
+                "slug": "app-hoje",
+                "title": "Today",
+                "text": "The day summary and the tasks, with a button on each line to move it to another day."
+              },
+              {
+                "slug": "app-orq",
+                "title": "Chat with Orq",
+                "text": "A written request becomes an appointment or an expense, and it can be undone."
+              },
+              {
+                "slug": "app-tarefas",
+                "title": "Planning",
+                "text": "One day at a time, with the week at the top."
+              },
+              {
+                "slug": "app-conflito",
+                "title": "Two versions",
+                "text": "The item changed on another device, and the person picks which one stays."
+              },
+              {
+                "slug": "app-assinaturas",
+                "title": "Subscriptions",
+                "text": "The calendar of what is due this month, sized for the screen."
+              },
+              {
+                "slug": "app-habitos",
+                "title": "Habits",
+                "text": "All seven days of the week without scrolling sideways."
+              },
+              {
+                "slug": "app-viagens",
+                "title": "Trips",
+                "text": "The trip in progress, with the landscape of the destination."
+              },
+              {
+                "slug": "app-hoje-escuro",
+                "title": "Today in the dark theme",
+                "text": "The day summary in graphite."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

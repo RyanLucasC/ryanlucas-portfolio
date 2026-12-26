@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import erpGallery from '../data/erp-gallery.json';
 import fansentryGallery from '../data/fansentry-gallery.json';
+import orqspaceGallery from '../data/orqspace-gallery.json';
 import travessiaGallery from '../data/travessia-gallery.json';
 import pt from '../data/resume.json';
 import en from '../data/resume.en.json';
@@ -15,6 +16,7 @@ type Section = { id: string; title: string; intro: string; layout: 'desktop' | '
 const CASES = {
   erp: { gallery: erpGallery, desktop: 'aspect-[1568/726]', phone: 'aspect-[455/726]', beside: false },
   fansentry: { gallery: fansentryGallery, desktop: 'aspect-[1568/1262]', phone: '', beside: true },
+  orqspace: { gallery: orqspaceGallery, desktop: 'aspect-[1568/992]', phone: 'aspect-[600/1298]', beside: false },
   travessia: { gallery: travessiaGallery, desktop: 'aspect-[1568/992]', phone: 'aspect-[600/1298]', beside: false },
 };
 const { lang, name } = Astro.props as { lang: 'pt' | 'en'; name: keyof typeof CASES };
@@ -22,7 +24,7 @@ const { gallery, desktop, phone, beside } = CASES[name];
 const page = `${name}/`;
 const t = UI[lang];
 const g = gallery[lang];
-// A primeira tela abre a página, ao lado dos números; as outras ficam na galeria.
+// A primeira tela abre a página, ao lado dos números, quando o projeto tem; as outras ficam na galeria.
 const [{ groups: [{ items: [hero] }] }] = g.sections as Section[];
 const sections = (g.sections as Section[]).map((section) => ({
   ...section,
@@ -69,17 +71,19 @@ const wide = (group: Group, i: number) => group.items.length % 2 === 1 && i === 
         </span>
       </a>
       <div class="flex flex-col gap-8">
-        <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-1">
-          {
-            project.metrics!.map((metric) => (
-              <div class="flex flex-col-reverse justify-end gap-2">
-                <dt class="max-w-[36ch] text-small text-muted">{metric.label}</dt>
-                <dd class="text-[clamp(2.5rem,4vw,3.5rem)] leading-none font-medium tracking-[-0.04em] tabular-nums">{metric.value}</dd>
-              </div>
-            ))
-          }
-        </dl>
-        <div class="border-t border-edge pt-4">
+        {
+          project.metrics && (
+            <dl class="grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-1">
+              {project.metrics.map((metric) => (
+                <div class="flex flex-col-reverse justify-end gap-2">
+                  <dt class="max-w-[36ch] text-small text-muted">{metric.label}</dt>
+                  <dd class="text-[clamp(2.5rem,4vw,3.5rem)] leading-none font-medium tracking-[-0.04em] tabular-nums">{metric.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )
+        }
+        <div class:list={[project.metrics && 'border-t border-edge pt-4']}>
           <h2 class="text-[clamp(1.25rem,1.8vw,1.5rem)]! leading-tight! font-medium tracking-tight!">{hero.title}</h2>
           <p class="mt-2 text-small text-body">{hero.text}</p>
         </div>

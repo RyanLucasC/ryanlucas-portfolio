@@ -219,6 +219,10 @@
         "Antigravity"
       ],
       "status": "active",
+      "gallery": {
+        "label": "Ver o estudo de caso e as telas",
+        "page": "orqspace/"
+      },
       "shots": {
         "name": "orqspace",
         "desktop": {
