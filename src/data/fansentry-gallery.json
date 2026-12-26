@@ -1,0 +1,282 @@
+{
+  "sizes": {
+    "principal": [
+      1568,
+      1262
+    ],
+    "principal-en": [
+      1568,
+      1262
+    ],
+    "gmode": [
+      1568,
+      1262
+    ],
+    "gmode-en": [
+      1568,
+      1262
+    ],
+    "resumo": [
+      1568,
+      1262
+    ],
+    "resumo-en": [
+      1568,
+      1262
+    ],
+    "alerta": [
+      1568,
+      1262
+    ],
+    "alerta-en": [
+      1568,
+      1262
+    ],
+    "luzes": [
+      1568,
+      1262
+    ],
+    "luzes-en": [
+      1568,
+      1262
+    ],
+    "claro": [
+      1568,
+      1262
+    ],
+    "claro-en": [
+      1568,
+      1262
+    ]
+  },
+  "pt": {
+    "intro": "As telas do programa, uma a uma, com um notebook simulado. Os números não são de um uso real.",
+    "back": "Voltar ao portfólio",
+    "open": "Abrir em tamanho real",
+    "screens": "telas",
+    "jump": "Ir para",
+    "case": {
+      "title": "FanSentry: estudo de caso",
+      "lead": "Uma alternativa leve ao Alienware Command Center para acompanhar temperatura e ventoinhas.",
+      "labels": {
+        "problem": "O problema",
+        "process": "Como foi o processo",
+        "decisions": "Decisões técnicas",
+        "result": "Resultado",
+        "code": "Código",
+        "screens": "Mais telas do programa"
+      },
+      "problem": [
+        "O programa oficial da Dell para notebooks gamer, o Alienware Command Center, faz muita coisa. No meu Dell G15, ele ocupava 1,1 GB em disco e pelo menos 340 MB de memória em segundo plano.",
+        "Eu só queria ver a temperatura e as ventoinhas, trocar o modo de vez em quando e ser avisado se algo desse errado."
+      ],
+      "process": [
+        {
+          "title": "Regras antes do código",
+          "text": "Um erro no controle das ventoinhas pode superaquecer o notebook. Por isso comecei estudando como o Windows lê os sensores da Dell e escrevi o que o programa pode e o que nunca pode fazer."
+        },
+        {
+          "title": "Primeiro, só leitura",
+          "text": "As primeiras versões não enviavam nenhum comando. Comparei as leituras com as do programa da Dell, em uso leve e com o processador no máximo, e as temperaturas bateram. Só depois veio a troca de modo."
+        },
+        {
+          "title": "O zero que não era parada",
+          "text": "Depois de cada troca de modo, o notebook informa 0 RPM por cerca de 6 segundos, mesmo sem sinal de que as ventoinhas pararam. Mostrar esse zero assustaria à toa. Nesse intervalo, a janela diz que a rotação está se ajustando."
+        },
+        {
+          "title": "As ventoinhas que paravam",
+          "text": "O histórico mostrou as ventoinhas em 0 RPM por quase 3 minutos depois de ligar o notebook no modo Equilibrado. Quando aconteceu de novo, reenviar o modo não resolveu, mas ligar o G-Mode fez as duas voltarem. Agora o programa faz isso sozinho."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "Lista fechada de comandos",
+          "text": "O programa só sabe trocar entre os dois modos que já são do notebook, e só no modelo testado. Definir a rotação das ventoinhas nem existe no código. Cada troca é conferida com uma nova leitura."
+        },
+        {
+          "title": "Um notebook simulado",
+          "text": "As regras não dependem do aparelho. Um simulador reproduz calor, ventoinha travada, sensor sem resposta e números sem sentido, e os testes exercitam essas falhas sem risco."
+        },
+        {
+          "title": "Janela separada do vigia",
+          "text": "Quem fica ligado é só um pequeno programa perto do relógio. A janela, feita em Slint, roda em outro processo e sai da memória quando é fechada."
+        },
+        {
+          "title": "Sem driver e sem internet",
+          "text": "A leitura usa a interface que o notebook já oferece ao Windows. O programa não instala driver, não acessa a rede e não coleta dados."
+        }
+      ],
+      "result": [
+        "6 MB de memória em segundo plano e 17 MB em disco, contra pelo menos 340 MB e 1,1 GB do programa da Dell no mesmo notebook. O dele também faz mais coisas, como overclock e curva de ventoinha.",
+        "Publicado no GitHub com licença MIT, em português, inglês e espanhol. Cada versão é montada e publicada pelo GitHub Actions.",
+        "Cerca de 200 testes automáticos. No aparelho real, foi testado só no Dell G15 5515; os outros modelos passaram apenas pela simulação."
+      ],
+      "code": "O código é aberto e está no GitHub, com o plano, as regras de segurança e o download. É um projeto não oficial, sem ligação com a Dell."
+    },
+    "sections": [
+      {
+        "id": "programa",
+        "title": "No Windows",
+        "layout": "desktop",
+        "intro": "A janela responde primeiro a uma pergunta: o resfriamento está em ordem?",
+        "groups": [
+          {
+            "title": "Temperatura e ventoinhas",
+            "items": [
+              {
+                "slug": "principal",
+                "title": "Tela inicial",
+                "text": "Temperatura do processador e da placa de vídeo, rotação das ventoinhas e gráficos de 10 minutos, 1 hora ou 24 horas. O dourado marca o valor de agora. Dados simulados."
+              },
+              {
+                "slug": "gmode",
+                "title": "G-Mode ligado",
+                "text": "Um clique troca entre Equilibrado e G-Mode, no Dell G15 5515. Os gráficos mostram as ventoinhas acelerando e a temperatura caindo."
+              },
+              {
+                "slug": "resumo",
+                "title": "Últimas 24 horas",
+                "text": "A temperatura mais alta, as médias e o tempo em cada faixa. O programa também compara com os primeiros dias de uso, para indicar quando o notebook pode precisar de limpeza."
+              }
+            ]
+          },
+          {
+            "title": "Avisos, teclado e aparência",
+            "items": [
+              {
+                "slug": "alerta",
+                "title": "Ventoinha travada",
+                "text": "O vermelho só aparece quando há um problema. O aviso diz o que está acontecendo e o que fazer, passo a passo."
+              },
+              {
+                "slug": "luzes",
+                "title": "Luz do teclado",
+                "text": "Cores por zona, sete efeitos e temas salvos. É uma função experimental, desligada de fábrica."
+              },
+              {
+                "slug": "claro",
+                "title": "Tema claro",
+                "text": "O tema pode seguir o do Windows ou ficar fixo em claro ou escuro."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "intro": "The program, screen by screen, with a simulated laptop. The numbers are not from real use.",
+    "back": "Back to the portfolio",
+    "open": "Open full size",
+    "screens": "screens",
+    "jump": "Jump to",
+    "case": {
+      "title": "FanSentry: case study",
+      "lead": "A lightweight alternative to Alienware Command Center for following temperature and fans.",
+      "labels": {
+        "problem": "The problem",
+        "process": "How I built it",
+        "decisions": "Technical decisions",
+        "result": "Outcome",
+        "code": "Code",
+        "screens": "More program screens"
+      },
+      "problem": [
+        "Dell's official program for gaming laptops, Alienware Command Center, does a lot. On my Dell G15 it took 1.1 GB on disk and at least 340 MB of memory in the background.",
+        "I only wanted to see the temperature and the fans, switch modes now and then, and get a warning if something went wrong."
+      ],
+      "process": [
+        {
+          "title": "Rules before code",
+          "text": "A mistake in fan control can overheat the laptop. So I started by studying how Windows reads Dell's sensors and wrote down what the program may do and what it must never do."
+        },
+        {
+          "title": "Reading only, at first",
+          "text": "The first versions sent no commands. I compared the readings with Dell's program, in light use and with the CPU at full load, and the temperatures matched. Mode switching came only after that."
+        },
+        {
+          "title": "The zero that was not a stop",
+          "text": "After each mode switch, the laptop reports 0 RPM for about 6 seconds, even with no sign that the fans stopped. Showing that zero would cause a false scare. During that time, the window says the speed is adjusting."
+        },
+        {
+          "title": "The fans that stopped",
+          "text": "The history showed the fans at 0 RPM for almost 3 minutes after turning the laptop on in Balanced mode. When it happened again, resending the mode did not help, but turning G-Mode on got both going. The program now does this by itself."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "A closed list of commands",
+          "text": "The program can only switch between two modes the laptop already has, and only on the tested model. Setting a fan speed does not even exist in the code. Every switch is checked with a new reading."
+        },
+        {
+          "title": "A simulated laptop",
+          "text": "The rules do not depend on the device. A simulator reproduces heat, a stuck fan, a silent sensor and nonsense numbers, and the tests exercise those failures without risk."
+        },
+        {
+          "title": "Window apart from the watcher",
+          "text": "Only a small program near the clock stays on. The window, made with Slint, runs in another process and leaves memory when it is closed."
+        },
+        {
+          "title": "No driver, no network",
+          "text": "Readings use the interface the laptop already offers to Windows. The program installs no driver, does not use the network and collects no data."
+        }
+      ],
+      "result": [
+        "6 MB of memory in the background and 17 MB on disk, against at least 340 MB and 1.1 GB for Dell's program on the same laptop. Dell's also does more, such as overclocking and fan curves.",
+        "Released on GitHub under the MIT license, in English, Portuguese and Spanish. GitHub Actions builds and publishes each version.",
+        "About 200 automated tests. On real hardware it was tested only on the Dell G15 5515; other models went through simulation only."
+      ],
+      "code": "The code is open and lives on GitHub, with the plan, the safety rules and the download. It is an unofficial project, not affiliated with Dell."
+    },
+    "sections": [
+      {
+        "id": "programa",
+        "title": "On Windows",
+        "layout": "desktop",
+        "intro": "The window answers one question first: is the cooling fine?",
+        "groups": [
+          {
+            "title": "Temperature and fans",
+            "items": [
+              {
+                "slug": "principal-en",
+                "title": "Home",
+                "text": "CPU and graphics card temperature, fan speeds and charts of 10 minutes, 1 hour or 24 hours. Gold marks the current value. Simulated data."
+              },
+              {
+                "slug": "gmode-en",
+                "title": "G-Mode on",
+                "text": "One click switches between Balanced and G-Mode, on the Dell G15 5515. The charts show the fans speeding up and the temperature dropping."
+              },
+              {
+                "slug": "resumo-en",
+                "title": "Last 24 hours",
+                "text": "The highest temperature, the averages and the time in each range. The program also compares with the first days of use, to suggest when the laptop may need cleaning."
+              }
+            ]
+          },
+          {
+            "title": "Alerts, keyboard and appearance",
+            "items": [
+              {
+                "slug": "alerta-en",
+                "title": "Stuck fan",
+                "text": "Red only appears when there is a problem. The alert says what is happening and what to do, step by step."
+              },
+              {
+                "slug": "luzes-en",
+                "title": "Keyboard light",
+                "text": "Colors by zone, seven effects and saved themes. It is an experimental feature, off by default."
+              },
+              {
+                "slug": "claro-en",
+                "title": "Light theme",
+                "text": "The theme can follow Windows or stay light or dark."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

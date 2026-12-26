@@ -286,7 +286,11 @@
         "Claude Code"
       ],
       "status": "active",
-      "deployment": "Versão 0.5.1 publicada no GitHub com licença MIT, em português, inglês e espanhol",
+      "deployment": "Versão 0.5.2 publicada no GitHub com licença MIT, em português, inglês e espanhol",
+      "gallery": {
+        "label": "Ver o estudo de caso e as telas",
+        "page": "fansentry/"
+      },
       "link": {
         "label": "Código e download no GitHub",
         "url": "https://github.com/RyanLucasC/FanSentry"
