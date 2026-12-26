@@ -183,7 +183,7 @@
               {
                 "slug": "assinaturas",
                 "title": "Assinaturas",
-                "text": "Quanto ainda sai no mês e em que dia. O app avisa quando uma assinatura ficou mais cara."
+                "text": "Quanto ainda sai no mês e em que dia. O app reconhece o serviço pelo nome, mostra o logo e avisa quando uma assinatura ficou mais cara."
               },
               {
                 "slug": "projecao",
@@ -390,7 +390,7 @@
               {
                 "slug": "assinaturas",
                 "title": "Subscriptions",
-                "text": "How much is still due this month and on which day. The app points out when a subscription got more expensive."
+                "text": "How much is still due this month and on which day. The app recognizes the service by name, shows its logo and points out when a subscription got more expensive."
               },
               {
                 "slug": "projecao",
